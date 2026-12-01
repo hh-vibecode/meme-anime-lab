@@ -4,6 +4,8 @@ Làm việc bằng tiếng Việt, gọi người dùng là **anh** (anh Hải).
 Thư mục trên máy: `0.van-phong-ao/meme-anime-lab`, nằm CẠNH `0.van-phong-ao/chaos-battle-lab` (repo game) — công cụ ở đây mượn `chaos-battle-lab/tools/x/cdp.js`.
 
 ## 🧪 LAB RIÊNG (anh chốt 01/12/2026) — ĐỌC ĐẦU TIÊN
+📁 (anh 01/12) PHIÊN ĐẦU TIÊN trên máy mới, khi KÉO (clone) repo về: đặt tên thư mục bắt đầu bằng `#` (vd `#chaos-battle-lab`, `#meme-anime-lab`) để tự xếp lên đầu.
+   Thư mục đã có sẵn (PC `D:\0.van-phong-ao\…`, Mac `~/Projects/chaos-battle-lab`) GIỮ NGUYÊN, không tự đổi tên. Lab tìm được repo game cả 2 kiểu tên.
 Repo này giờ là LAB RIÊNG của anh: game (`chaos-battle-lab`) CHỈ CÒN ĐÁNH NHAU, mọi thứ phim + VFX Lab chuyển sang đây.
 - Chạy: Windows `ELECTRON_RUN_AS_NODE=1 "D:/Microsoft VS Code/Code.exe" lab/server.js` · Mac `node lab/server.js` → http://localhost:8790 · tắt `lab/server.js --stop`
   (luật: tiến trình nền không dùng nữa thì tắt).

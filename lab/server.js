@@ -9,7 +9,9 @@
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
 const WIN = process.platform === 'win32', HOME = os.homedir(), PORT = 8790;
 // 💻 mọi máy (anh 01/12: "giữa các thiết bị dùng đều"): repo game = GAME_DIR, hoặc nằm cạnh repo này, hoặc ~/Projects/chaos-battle-lab (Mac)
-const LAB = __dirname, GAME = [process.env.GAME_DIR, path.resolve(LAB, '..', '..', 'chaos-battle-lab'), path.join(HOME, 'Projects', 'chaos-battle-lab')]
+//    (anh 01/12) clone mới đặt tên thư mục có # ở đầu (#chaos-battle-lab) để tự xếp lên đầu → tìm cả 2 kiểu tên
+const LAB = __dirname, PAR = path.resolve(LAB, '..', '..'), GAME = [process.env.GAME_DIR, path.join(PAR, 'chaos-battle-lab'), path.join(PAR, '#chaos-battle-lab'),
+  path.join(HOME, 'Projects', 'chaos-battle-lab'), path.join(HOME, 'Projects', '#chaos-battle-lab')]
   .find(p => p && fs.existsSync(path.join(p, 'js', 'game.js')));
 if (!GAME) { console.log('❌ không thấy repo game chaos-battle-lab (đặt cạnh meme-anime-lab, hoặc GAME_DIR=...)'); process.exit(2); }
 const SDIR = path.join(GAME, 'out', 'status'), PIDF = path.join(os.tmpdir(), 'meme-lab-server.pid');
