@@ -69,6 +69,13 @@
   .legend { display:flex; gap:14px; font-size:12px; color:var(--mu); margin:6px 0 2px; } .legend i { display:inline-block; width:10px; height:10px; border:2px solid #000; margin-right:5px; }
   table.kt { width:100%; border-collapse:collapse; font-size:13px; } table.kt th, table.kt td { padding:6px 8px; border-bottom:2px dashed #33333f; text-align:left; }
   table.kt td.n, table.kt th.n { text-align:right; font-variant-numeric:tabular-nums; } table.kt th { color:var(--mu); font-weight:800; font-size:12px; } table.kt a { color:var(--tx); text-decoration:none; } table.kt a:hover { color:var(--ac); }
+  .r2 { position:relative; display:flex; align-items:center; gap:8px; background:#fffdf3; color:#000; border:3px solid #000; border-radius:12px; padding:4px 10px 4px 6px; box-shadow:3px 3px 0 #000; font-weight:800; font-size:12px; cursor:pointer; transform:rotate(1deg); white-space:nowrap; }
+  .r2 img { width:30px; height:30px; border-radius:8px; border:2px solid #000; object-fit:cover; }
+  .r2 .m { display:grid; gap:2px; } .r2 .m div { display:flex; align-items:center; gap:6px; } .r2 .m i { display:block; width:70px; height:6px; border:1.5px solid #000; border-radius:4px; overflow:hidden; background:#ddd; }
+  .r2 .m i b { display:block; height:100%; background:var(--ok); } .r2.warn { background:#ffe9a8; } .r2.warn .m i b { background:var(--ac); } .r2.bad { background:#ffb3b3; animation:shake .5s infinite; } .r2.bad .m i b { background:var(--bad); }
+  @keyframes shake { 0%,100%{transform:rotate(1deg)} 50%{transform:rotate(-2deg)} }
+  .r2 .tip { display:none; position:absolute; top:110%; right:0; width:340px; white-space:normal; background:#fffdf3; border:3px solid #000; border-radius:12px; padding:10px 12px; box-shadow:5px 5px 0 #000; font-weight:600; line-height:1.5; z-index:9; }
+  .r2:hover .tip { display:block; }
   .advice h2 { font-size:18px; } .advice p, .advice li { line-height:1.6; }
 
 </style>
@@ -82,6 +89,7 @@
     <div class="tab" data-k="vfx"><img src="/game/assets/avatars/gigachadcat/avatarUrl.webp" alt="">Kho VFX</div>
   </div>
   <div class="ticker"><span id="tick"></span></div>
+  <div class="r2" id="r2" title="" style="display:none"><img src="/game/assets/avatars/breadcat/avatarUrl.png" alt=""><div class="m" id="r2m"></div><div class="tip" id="r2tip"></div></div>
   <div id="clock"></div>
 </header>
 <main>
@@ -218,6 +226,17 @@ const QUIP = ['Stonks chỉ lên khi ở lại xem ≥ 72%', 'Huh? Cat.exe đã 
   'Pop Cat mở miệng = 1 view', 'Chill Guy: deadline là gì?', 'Impact frame: 1 khung, nhớ cả đời', 'Bánh mì Bread Cat nở 10 GB miễn phí trên R2', 'Mỗi meme 1 VFX riêng — YouTube ghét đồ lặp',
   'Video dưới 30s thôi anh nhé', 'Đánh nhau ở game, nấu phim ở lab'];
 $('#tick').textContent = QUIP.sort(() => Math.random() - .5).join('   ✦   ');
+// 💸 ô báo Cloudflare R2: dung lượng + lượt gọi so với hạn MIỄN PHÍ (≥50% vàng, ≥80% đỏ + rung). Kho dùng chung cho cả repo game + lab (1 bucket kho-vfx).
+const fmtB = b => b >= 1073741824 ? (b / 1073741824).toFixed(2) + ' GB' : (b / 1048576).toFixed(1) + ' MB', fmtN = n => n >= 1e6 ? (n / 1e6).toFixed(2) + ' tr' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(n);
+async function loadR2(force) { const u = await api('/api/r2-usage' + (force ? '?f=1' : '')).catch(() => null); const el = $('#r2'); if (!u || !u.ok) { el.style.display = 'none'; return; } el.style.display = '';
+  const rows = [['Lưu', u.bytes, u.free.bytes, fmtB], ['Ghi', u.ops.a, u.free.a, fmtN], ['Đọc', u.ops.b, u.free.b, fmtN]], mx = Math.max(...rows.map(r => r[1] / r[2]));
+  el.className = 'r2' + (mx >= .8 ? ' bad' : mx >= .5 ? ' warn' : '');
+  $('#r2m').innerHTML = rows.map(r => `<div>${r[0]} <i><b style="width:${Math.max(2, Math.min(100, 100 * r[1] / r[2]))}%"></b></i> ${r[3](r[1])}</div>`).join('');
+  $('#r2tip').innerHTML = `<b>Cloudflare R2 · tháng ${u.month}</b> (bucket kho-vfx, dùng chung repo game + lab)<br>`
+    + `Lưu trữ: <b>${fmtB(u.bytes)}</b> / free 10 GB · ${u.files} file · trần tự đặt ${fmtB(u.cap)} (tools/x/r2.js tự dừng khi tải lên vượt)<br>`
+    + `Lượt ghi (Class A): <b>~${fmtN(u.ops.a)}</b> / free 1 triệu<br>Lượt đọc (Class B): <b>~${fmtN(u.ops.b)}</b> / free 10 triệu<br>`
+    + `<span style="color:#666">Dung lượng đếm chính xác. Lượt gọi là số ƯỚC TÍNH do công cụ tự đếm trên máy này (máy khác đếm riêng). Vượt hạn free mới bị tính tiền. Cập nhật ${new Date(u.at).toLocaleTimeString('vi')} · bấm để làm mới.</span>`; }
+$('#r2').onclick = () => loadR2(true); loadR2(); setInterval(loadR2, 300000);
 setInterval(() => { $('#clock').textContent = new Date().toLocaleTimeString('vi'); pollFilm(); }, 1500);
 show();
 </script>

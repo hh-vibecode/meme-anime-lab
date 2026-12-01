@@ -52,7 +52,8 @@ function kho() {
     }
     return { ...m, src, may: !!(loc && fs.existsSync(loc)) }; });
 }
-http.createServer((req, res) => {
+let R2c = null;
+http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x'), q = Object.fromEntries(u.searchParams);
   try {
     if (u.pathname === '/') return serveFile(req, res, path.join(LAB, 'index.html'));
@@ -62,6 +63,9 @@ http.createServer((req, res) => {
     if (u.pathname === '/api/phim') { const d = readJ(path.join(LAB, 'danh-muc.json')) || {}; const F = films(), noi = (d.phim && d.phim.noi) || {}; return send(res, 200, { ten: d.phim && d.phim.ten, muc: withUrl(d.phim && d.phim.muc).map(x => noi[x.id] ? { ...x, list: noi[x.id].map(k => F[k] && F[k].file).filter(Boolean) } : x), moi: filmVideos() }); }
     if (u.pathname === '/api/film-status') { const j = readJ(path.join(SDIR, 'film.json')); if (j) { j.alive = j.pid ? alive(j.pid) : false; j.hasLive = fs.existsSync(path.join(SDIR, 'film-live.jpg')); } return send(res, 200, j || {}); }
     if (u.pathname === '/api/film-live') return serveFile(req, res, path.join(SDIR, 'film-live.jpg'));
+    // 💸 (anh 01/12) mức dùng Cloudflare R2 so với hạn MIỄN PHÍ — dung lượng chính xác, lượt gọi ước tính (máy này). Đệm 5 phút (mỗi lần đếm file = 1 lượt Class A)
+    if (u.pathname === '/api/r2-usage') { if (!R2.ok) return send(res, 200, { ok: false });
+      if (!R2c || Date.now() - R2c.at > 300000 || q.f) R2c = await R2.usage(); return send(res, 200, { ok: true, ...R2c }); }
     if (u.pathname === '/api/vfx') { const d = readJ(path.join(LAB, 'danh-muc.json')) || {}; return send(res, 200, { test: withUrl(d.vfxTest), tieuBan: withUrl(d.vfxTieuBan), kho: kho(), r2: !!R2.ok, khoD: KHO_D }); }
     // 📊 BÁO CÁO KÊNH (anh 29/11) — out/bao-cao-kenh/<ngày>/report.json + advice.md của repo game (riêng tư, gitignore)
     if (u.pathname === '/api/kenh') {
