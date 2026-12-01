@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lab · Meme Anime Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  @font-face { font-family: Anton; src: url('/lab/fonts/Anton-Regular.ttf'); }
+  @font-face { font-family: Mont; src: url('/game/tools/x/fonts/Montserrat.ttf'); font-weight: 100 900; }
+  :root { --bg:#101014; --card:#1b1b22; --tx:#f4f2ea; --mu:#a5a3b5; --ac:#ffd21f; --ok:#43e08f; --bad:#ff4d4d; --blue:#4fb4ff; --meme:"Anton",Impact,"Arial Black",sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--tx); font:14px/1.45 Mont,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1.2px, transparent 1.4px) 0 0/14px 14px, radial-gradient(1200px 600px at 85% -10%, #3a1d4d 0, transparent 60%), radial-gradient(900px 500px at -10% 110%, #123a3a 0, transparent 60%), var(--bg); background-attachment:fixed; }
+  .cap { font-family:var(--meme); text-transform:uppercase; letter-spacing:.5px; color:#fff; -webkit-text-stroke:1.6px #000; paint-order:stroke fill; text-shadow:0 2px 0 #000, 2px 0 0 #000, -2px 0 0 #000, 0 -2px 0 #000; }
+  header { display:flex; align-items:center; gap:18px; padding:10px 22px; position:sticky; top:0; z-index:5; background:linear-gradient(#101014 72%, rgba(16,16,20,0)); }
+  header .logo { display:flex; align-items:center; gap:10px; } header .logo img { height:46px; filter:drop-shadow(3px 3px 0 #000); }
+  header h1 { margin:0; font-size:34px; font-weight:400; transform:rotate(-2deg); line-height:1; }
+  header h1 small { font-size:13px; display:block; -webkit-text-stroke:.8px #000; color:var(--ac); }
+  .tabs { display:flex; gap:12px; margin-left:12px; }
+  .tab { position:relative; display:flex; align-items:center; gap:8px; padding:6px 14px 6px 6px; border-radius:14px; cursor:pointer; user-select:none; background:#26262f; border:3px solid #000; box-shadow:4px 4px 0 #000; transition:transform .15s; font-weight:800; }
+  .tab:nth-child(1) { transform:rotate(-2deg); } .tab:nth-child(2) { transform:rotate(1.5deg); } .tab:nth-child(3) { transform:rotate(-1deg); }
+  .tab img { width:38px; height:38px; object-fit:cover; border-radius:10px; border:2px solid #000; background:#fff; }
+  .tab:hover { transform:rotate(0) scale(1.07); }
+  .tab.on { background:var(--ac); color:#000; transform:rotate(0) scale(1.06); } .tab.on img { animation:boing .6s ease; }
+  @keyframes boing { 0%{transform:scale(1)} 30%{transform:scale(1.3,.8)} 55%{transform:scale(.85,1.2)} 80%{transform:scale(1.08,.95)} 100%{transform:scale(1)} }
+  .ticker { flex:1; overflow:hidden; white-space:nowrap; margin-left:10px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+  .ticker span { display:inline-block; padding-left:100%; animation:tick 45s linear infinite; color:var(--mu); font-weight:700; }
+  @keyframes tick { to { transform:translateX(-100%); } }
+  #clock { font-family:var(--meme); font-size:20px; color:var(--ac); -webkit-text-stroke:1px #000; }
+  main { padding:12px 22px 60px; }
+  section { display:none; } section.on { display:block; animation:pop .25s ease; }
+  @keyframes pop { from { opacity:0; transform:translateY(8px) scale(.99); } }
+  .card { background:var(--card); border:3px solid #000; border-radius:16px; padding:14px 16px; margin-bottom:22px; box-shadow:6px 6px 0 #000; position:relative; }
+  .card h2 { font-family:var(--meme); text-transform:uppercase; font-size:22px; font-weight:400; letter-spacing:.6px; margin:-4px 0 12px; color:#fff; -webkit-text-stroke:1.2px #000; paint-order:stroke fill; text-shadow:2px 2px 0 #000; }
+  .card .peek { position:absolute; right:14px; top:-24px; width:52px; height:52px; border-radius:50%; border:3px solid #000; object-fit:cover; background:#fff; box-shadow:3px 3px 0 #000; transform:rotate(8deg); }
+  .sub { color:var(--mu); font-size:12px; } .empty { color:var(--mu); font-style:italic; display:flex; align-items:center; gap:10px; }
+  .empty img { width:44px; height:44px; border-radius:10px; border:2px solid #000; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; } @media (max-width:1000px){ .grid3 { grid-template-columns:1fr 1fr; } }
+  .item { background:#fffdf3; color:#141414; border:3px solid #000; border-radius:12px; padding:10px 12px; cursor:pointer; box-shadow:4px 4px 0 #000; transition:transform .15s, box-shadow .15s; }
+  .item:nth-child(3n+1) { transform:rotate(-1.2deg); } .item:nth-child(3n+2) { transform:rotate(.8deg); } .item:nth-child(3n) { transform:rotate(-.4deg); }
+  .item:hover { transform:rotate(0) translate(-2px,-3px) scale(1.03); box-shadow:7px 8px 0 #000; }
+  .item.on { background:var(--ac); transform:rotate(0) scale(1.03); }
+  .item b { display:block; margin-bottom:3px; font-weight:800; } .item p { margin:4px 0 0; color:#4a4a55; font-size:12px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .item .meta { display:flex; gap:8px; align-items:center; color:#55556a; font-size:11px; margin-top:6px; flex-wrap:wrap; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:8px; font-size:11px; font-weight:800; border:2px solid #000; transform:rotate(-2deg); }
+  .pill.g { background:var(--ok); color:#000; } .pill.r { background:var(--bad); color:#fff; } .pill.y { background:var(--ac); color:#000; } .pill.b { background:var(--blue); color:#000; }
+  .player { position:sticky; top:84px; }
+  video.v { width:100%; max-height:60vh; border-radius:8px; background:#000; display:block; border:3px solid #000; }
+  .two { display:grid; grid-template-columns:minmax(380px,1.15fr) minmax(360px,1fr); gap:18px; align-items:start; } @media (max-width:1100px){ .two { grid-template-columns:1fr; } }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  button, select { background:#fffdf3; color:#000; border:3px solid #000; border-radius:10px; padding:5px 12px; font:inherit; font-weight:800; cursor:pointer; box-shadow:3px 3px 0 #000; }
+  button:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 #000; } button:active { transform:translate(2px,2px); box-shadow:1px 1px 0 #000; }
+  button.on { background:var(--ac); }
+  .bar { height:14px; background:#26262f; border:2px solid #000; border-radius:8px; overflow:hidden; margin:10px 0 4px; }
+  .bar > i { display:block; height:100%; width:0; background:repeating-linear-gradient(45deg,var(--ac) 0 10px,#ffb100 10px 20px); }
+  pre.log { background:#0b0b0e; border:2px solid #000; border-radius:8px; padding:8px 10px; max-height:220px; overflow:auto; font:12px/1.4 ui-monospace,Menlo,monospace; color:#c9ccd6; margin:8px 0 0; white-space:pre-wrap; }
+  img.live { width:100%; border-radius:8px; border:3px solid #000; margin-top:10px; }
+  .vids a { display:flex; justify-content:space-between; gap:10px; color:var(--tx); text-decoration:none; padding:7px 4px; border-bottom:2px dashed #33333f; font-size:13px; } .vids a:hover { color:var(--ac); } .vids small { color:var(--mu); white-space:nowrap; }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .kpi { background:#fffdf3; color:#141414; border:3px solid #000; border-radius:12px; padding:10px 12px; box-shadow:4px 4px 0 #000; position:relative; overflow:hidden; }
+  .kpi .l { color:#55556a; font-size:12px; font-weight:700; padding-right:70px; } .kpi .v { font-family:var(--meme); font-size:32px; margin:2px 0; font-variant-numeric:tabular-nums; } .kpi .p { color:#55556a; font-size:12px; }
+  .stonks { position:absolute; right:-8px; top:10px; font-family:var(--meme); font-size:13px; padding:1px 12px; border:2px solid #000; transform:rotate(12deg); }
+  .stonks.u { background:var(--ok); } .stonks.d { background:var(--bad); color:#fff; }
+  .up { color:#0d9a55; font-weight:800; } .down { color:#d62828; font-weight:800; } .card table .up { color:var(--ok); } .card table .down { color:var(--bad); }
+  .bars { display:flex; align-items:flex-end; gap:3px; height:150px; padding-top:6px; border-bottom:3px solid #000; }
+  .bars > div { flex:1; border:2px solid #000; border-bottom:0; border-radius:5px 5px 0 0; background:#4b5063; position:relative; min-height:2px; } .bars > div.w { background:var(--blue); }
+  .bars > div:hover::after { content:attr(data-tip); position:absolute; bottom:100%; left:50%; transform:translate(-50%,-6px); background:#000; color:#fff; padding:4px 8px; border-radius:6px; font-size:12px; white-space:nowrap; z-index:3; }
+  .barlbl { display:flex; gap:3px; font-size:11px; color:var(--mu); } .barlbl > span { flex:1; text-align:center; }
+  .legend { display:flex; gap:14px; font-size:12px; color:var(--mu); margin:6px 0 2px; } .legend i { display:inline-block; width:10px; height:10px; border:2px solid #000; margin-right:5px; }
+  table.kt { width:100%; border-collapse:collapse; font-size:13px; } table.kt th, table.kt td { padding:6px 8px; border-bottom:2px dashed #33333f; text-align:left; }
+  table.kt td.n, table.kt th.n { text-align:right; font-variant-numeric:tabular-nums; } table.kt th { color:var(--mu); font-weight:800; font-size:12px; } table.kt a { color:var(--tx); text-decoration:none; } table.kt a:hover { color:var(--ac); }
+  .advice h2 { font-size:18px; } .advice p, .advice li { line-height:1.6; }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="/game/assets/ui/GAME_LOGO_IMG.webp" alt=""><h1 class="cap">Meme Lab<small>phòng thí nghiệm hỗn loạn</small></h1></div>
+  <div class="tabs">
+    <div class="tab" data-k="yt"><img src="/game/assets/avatars/huhcat/avatarUrl.webp" alt="">YouTube</div>
+    <div class="tab" data-k="phim"><img src="/game/assets/avatars/popcat/avatarUrl.webp" alt="">Phim</div>
+    <div class="tab" data-k="vfx"><img src="/game/assets/avatars/gigachadcat/avatarUrl.webp" alt="">Kho VFX</div>
+  </div>
+  <div class="ticker"><span id="tick"></span></div>
+  <div id="clock"></div>
+</header>
+<main>
+  <!-- 📊 YOUTUBE -->
+  <section id="s-yt">
+    <div class="row" style="margin-bottom:12px"><b style="font-size:16px">Báo cáo kênh hằng tuần</b><span id="kWeek" class="sub"></span><span style="flex:1"></span>
+      <select id="kDay"></select><button id="kRun" title="Lấy số mới qua vidIQ (~40 credit) + lời khuyên — chỉ chạy trên Mac">Làm lại báo cáo</button></div>
+    <div class="card" id="kRunCard" style="display:none"><h2>Đang làm báo cáo</h2><pre class="log" id="kLog"></pre></div>
+    <div class="card"><img class="peek" src="/game/assets/avatars/gigachadcat/avatarUrl.webp" alt=""><h2>Tuần này vs tuần trước</h2><div class="kpis" id="kKpi"></div></div>
+    <div class="two" id="kBody">
+      <div>
+        <div class="card"><h2>View thật từng ngày</h2><div class="legend"><span><i style="background:#4b5063"></i>Tuần trước</span><span><i style="background:var(--blue)"></i>Tuần này</span></div><div class="bars" id="kBars"></div><div class="barlbl" id="kBarL"></div></div>
+        <div class="card"><h2>View theo nước · 10 nước nhiều nhất</h2><table class="kt" id="kGeo"></table><h2 style="margin-top:14px">Short người Mỹ xem nhiều nhất</h2><table class="kt" id="kUsV"></table></div>
+        <div class="card"><h2>Nguồn view</h2><table class="kt" id="kTraffic"></table></div>
+        <div class="card"><h2>Short trong tuần · ở lại xem (mốc kênh 72%)</h2><table class="kt" id="kShorts"></table></div>
+      </div>
+      <div>
+        <div class="card advice"><img class="peek" src="/game/assets/avatars/smartguy/avatarUrl.webp" alt=""><h2>Quân sư phán</h2><div id="kAdvice"></div></div>
+        <div class="card advice" id="kIdeasCard" style="display:none"><h2>Ý tưởng người xem (bình luận)</h2><div id="kIdeas"></div></div>
+      </div>
+    </div>
+  </section>
+  <!-- 🎬 PHIM -->
+  <section id="s-phim">
+    <div class="two">
+      <div>
+        <div class="card"><img class="peek" src="/game/assets/avatars/popcat/avatarUrl.webp" alt=""><h2 id="pTen">Rạp phim</h2><div class="grid3" id="pList"></div></div>
+        <div class="card"><img class="peek" src="/game/assets/avatars/chillguy/avatarUrl.webp" alt=""><h2>Bếp đang nấu phim</h2><div id="fPhase" style="font-size:18px;font-weight:700">—</div><div class="sub" id="fSub"></div><div class="bar"><i id="fBar"></i></div><div class="sub" id="fProg"></div>
+          <img class="live" id="fLive" style="display:none"><pre class="log" id="fLog"></pre></div>
+        <div class="card"><h2>Phim mới ra lò (trên máy này)</h2><div class="vids" id="pMoi"></div></div>
+      </div>
+      <div class="player"><div class="card"><h2 id="pNow">Chọn phim đi anh</h2><video class="v" id="pV" controls playsinline></video><p class="sub" id="pDesc"></p></div></div>
+    </div>
+  </section>
+  <!-- 🧪 KHO VFX -->
+  <section id="s-vfx">
+    <div class="two">
+      <div>
+        <div class="card"><img class="peek" src="/game/assets/avatars/huhcat/avatarUrl.webp" alt=""><h2>Cảnh test · chờ anh duyệt</h2><div class="grid3" id="vTest"></div></div>
+        <div class="card"><img class="peek" src="/game/assets/avatars/boxingcat/avatarUrl.webp" alt=""><h2>Tiêu bản đã duyệt · đang chạy trong game</h2><div class="grid3" id="vTb"></div></div>
+        <div class="card"><img class="peek" src="/game/assets/avatars/gigachadcat/avatarUrl.webp" alt=""><h2>Kho khung VFX · cắt từ video mẫu</h2><div class="sub" id="vKhoSub" style="margin-bottom:8px"></div><div class="grid3" id="vKho"></div></div>
+      </div>
+      <div class="player"><div class="card"><h2 id="vNow">Chọn 1 hiệu ứng</h2>
+        <div class="row" id="vSw" style="margin-bottom:8px;display:none"><button data-f="cat.mp4">Đoạn cắt gốc</button><button data-f="plate.mp4">Bản máy xoá nhân vật</button></div>
+        <video class="v" id="vV" controls loop playsinline></video><p class="sub" id="vDesc"></p></div></div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s), api = u => fetch(u).then(r => r.json());
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let tab = localStorage.getItem('labTab') || 'yt';
+function show() { document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.k === tab)); document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 's-' + tab));
+  if (tab === 'yt') loadKenh(); if (tab === 'phim') loadPhim(); if (tab === 'vfx') loadVfx(); }
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { tab = t.dataset.k; localStorage.setItem('labTab', tab); show(); });
+const card = (x, extra) => `<div class="item" data-id="${esc(x.id)}"><b>${esc(x.ic || '')} ${esc(x.name || x.ten)}</b>${extra || ''}<p>${esc(x.desc || x.chat || '')}</p></div>`;
+// ===== 📊 YOUTUBE =====
+const nf = (x, d = 0) => x == null ? '—' : (+x).toLocaleString('vi-VN', { maximumFractionDigits: d, minimumFractionDigits: d });
+const fmtK = (x, f) => f === 'usd' ? '$' + nf(x, 2) : f === 'usd3' ? '$' + nf(x, 3) : nf(x);
+const dl = (d, good = 1) => d == null ? '' : `<span class="${(d >= 0) === (good > 0) ? 'up' : 'down'}">${d >= 0 ? '▲' : '▼'} ${nf(Math.abs(d), 1)}%</span>`;
+const stwPill = v => v == null ? '—' : `<span class="pill ${v >= 72 ? 'g' : v < 65 ? 'r' : 'y'}">${nf(v, 1)}%</span>`;
+const yt = (id, t) => `<a href="https://www.youtube.com/shorts/${esc(id)}" target="_blank">${esc(t)}</a>`;
+const ddmm = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '';
+function md(src) { const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); let h = '', list = null; const close = () => { if (list) { h += `</${list}>`; list = null; } };
+  for (const ln of src.split('\n')) { let m;
+    if ((m = ln.match(/^##\s+(.*)/))) { close(); h += `<h2>${inl(m[1])}</h2>`; } else if ((m = ln.match(/^>\s?(.*)/))) { close(); h += `<p class="sub">${inl(m[1])}</p>`; }
+    else if ((m = ln.match(/^\s*[-*]\s+(.*)/))) { if (list !== 'ul') { close(); h += '<ul>'; list = 'ul'; } h += `<li>${inl(m[1])}</li>`; }
+    else if ((m = ln.match(/^\s*\d+\.\s+(.*)/))) { if (list !== 'ol') { close(); h += '<ol>'; list = 'ol'; } h += `<li>${inl(m[1])}</li>`; }
+    else if (ln.trim()) { close(); h += `<p>${inl(ln)}</p>`; } else close(); } close(); return h; }
+let kTimer = null;
+async function loadKenh(d) {
+  const j = await api('/api/kenh' + (d ? '?d=' + d : ''));
+  $('#kDay').innerHTML = (j.days || []).map(x => `<option ${x === j.d ? 'selected' : ''}>${x}</option>`).join('');
+  $('#kRunCard').style.display = j.run && j.run.alive ? '' : 'none'; if (j.run) $('#kLog').textContent = j.run.log || '';
+  clearTimeout(kTimer); if (j.run && j.run.alive) kTimer = setTimeout(() => tab === 'yt' && loadKenh(), 4000);
+  const r = j.report; $('#kBody').style.display = r ? '' : 'none'; if (!r) { $('#kKpi').innerHTML = '<span class="empty"><img src="/game/assets/avatars/huhcat/avatarUrl.webp" alt="">Huh? Máy này chưa có báo cáo nào — báo cáo làm trên Mac (out/bao-cao-kenh của repo game).</span>'; return; }
+  $('#kWeek').textContent = `tuần ${ddmm(r.week.start)}–${ddmm(r.week.end)} so với ${ddmm(r.prev.start)}–${ddmm(r.prev.end)} · YouTube trả số chậm ~3 ngày`;
+  const st = r.stw || {};
+  $('#kKpi').innerHTML = `<div class="kpi"><div class="l">Ở lại xem (Shorts feed) — mốc tốt ≥72%</div><div class="v">${st.this == null ? '—' : nf(st.this, 1) + '%'}</div><div class="p">tuần trước ${st.prev == null ? '—' : nf(st.prev, 1) + '%'}</div></div>`
+    + `<div class="kpi"><div class="l">Lần hiện trên feed Shorts</div><div class="v">${nf(st.impThis)}</div><div class="p">tuần trước ${nf(st.impPrev)} · ${dl(st.impDelta)}</div></div>`
+    + (r.us ? `<div class="kpi"><div class="l">View thật từ Mỹ — hạng ${r.us.rankThis || '—'}</div><div class="v">${nf(r.us.this)}</div><div class="p">${nf(r.us.shareThis, 1)}% kênh · trước ${nf(r.us.prev)} · ${dl(r.us.delta)}</div></div>` : '')
+    + r.kpi.map(k => `<div class="kpi">${k.delta == null ? '' : `<span class="stonks ${k.delta >= 0 ? 'u' : 'd'}">${k.delta >= 0 ? 'STONKS' : 'NOT STONKS'}</span>`}<div class="l">${esc(k.label)}</div><div class="v">${fmtK(k.this, k.fmt)}</div><div class="p">trước ${fmtK(k.prev, k.fmt)} · ${dl(k.delta)}</div></div>`).join('');
+  const mx = Math.max(...r.daily.map(x => x.engagedViews));
+  $('#kBars').innerHTML = r.daily.map((x, i) => `<div class="${i >= r.daily.length - 7 ? 'w' : ''}" style="height:${100 * x.engagedViews / mx}%" data-tip="${ddmm(x.day)}: ${nf(x.engagedViews)} view thật"></div>`).join('');
+  $('#kBarL').innerHTML = r.daily.map(x => `<span>${ddmm(x.day).slice(0, 2)}</span>`).join('');
+  $('#kGeo').innerHTML = (r.geo || []).length ? '<tr><th class="n">#</th><th>Nước</th><th class="n">Tuần này</th><th class="n">% kênh</th><th class="n">Đổi</th></tr>' + r.geo.map(g => `<tr><td class="n">${g.rank}</td><td>${esc(g.c)}</td><td class="n">${nf(g.this)}</td><td class="n">${nf(g.share, 1)}%</td><td class="n">${dl(g.delta)}</td></tr>`).join('') : '<span class="empty">Chưa có số nước.</span>';
+  $('#kUsV').innerHTML = (r.usVideos || []).length ? '<tr><th>Short</th><th class="n">View Mỹ</th><th class="n">% từ Mỹ</th><th class="n">Ở lại xem</th></tr>' + r.usVideos.map(v => `<tr><td>${yt(v.id, v.title)}</td><td class="n">${nf(v.us)}</td><td class="n">${v.usShare == null ? '—' : nf(v.usShare, 0) + '%'}</td><td class="n">${stwPill(v.stw)}</td></tr>`).join('') : '';
+  $('#kTraffic').innerHTML = '<tr><th>Nguồn</th><th class="n">Tuần này</th><th class="n">Tuần trước</th><th class="n">Đổi</th></tr>' + r.traffic.map(t => `<tr><td>${esc(t.label)}</td><td class="n">${nf(t.this)}</td><td class="n">${nf(t.prev)}</td><td class="n">${dl(t.delta)}</td></tr>`).join('');
+  $('#kShorts').innerHTML = '<tr><th>Short</th><th class="n">Ở lại xem</th><th class="n">Lần hiện</th><th class="n">View</th></tr>' + r.shorts.map(x => `<tr><td>${yt(x.id, x.title)}</td><td class="n">${stwPill(x.stw)}</td><td class="n">${nf(x.imp)}</td><td class="n">${nf(x.views)}</td></tr>`).join('');
+  $('#kAdvice').innerHTML = j.advice ? md(j.advice) : '<span class="empty">Chưa có lời khuyên.</span>';
+  $('#kIdeasCard').style.display = j.ideas ? '' : 'none'; $('#kIdeas').innerHTML = j.ideas ? md(j.ideas) : '';
+}
+$('#kDay').onchange = e => loadKenh(e.target.value);
+$('#kRun').onclick = async () => { if (!confirm('Làm lại báo cáo? Tốn ~40 credit vidIQ + 1 lượt Claude, cần Chrome đang mở (tiện ích vidIQ). Chỉ chạy trên Mac.')) return;
+  const r = await fetch('/api/kenh/run', { method: 'POST' }).then(x => x.json()); if (r.err) alert(r.err); loadKenh(); };
+// ===== 🎬 PHIM =====
+let P = null, PL = null;
+$('#pV').onended = () => { if (PL && PL.length) { $('#pV').src = PL.shift(); $('#pV').play(); } };
+async function loadPhim() {
+  P = await api('/api/phim'); $('#pTen').textContent = 'Rạp phim · ' + (P.ten || '');
+  $('#pList').innerHTML = P.muc.map(x => card(x, `<div class="meta"><span>${x.dur ? Math.round(x.dur) + 's' : ''}</span>${x.list ? `<span class="pill b">nối ${x.list.length} phần</span>` : x.url ? '' : '<span class="pill r">chưa xuất</span>'}</div>`)).join('');
+  $('#pList').querySelectorAll('.item').forEach(el => el.onclick = () => { const x = P.muc.find(m => m.id === el.dataset.id); if (!x.url && !x.list) return; PL = x.list ? x.list.slice() : null;
+    $('#pList').querySelectorAll('.item').forEach(e => e.classList.toggle('on', e === el)); $('#pNow').textContent = x.name; $('#pDesc').textContent = x.desc; $('#pV').src = PL ? PL.shift() : x.url; $('#pV').play(); });
+  $('#pMoi').innerHTML = P.moi.length ? P.moi.map(x => `<a href="#" data-p="${esc(x.p)}"><span>${esc(x.name)}</span><small>${(x.size / 1048576).toFixed(0)} MB · ${new Date(x.mt).toLocaleString('vi')}</small></a>`).join('') : '<span class="empty"><img src="/game/assets/avatars/cryingcat/avatarUrl.webp" alt="">Chưa có phim nào ra lò trên máy này.</span>';
+  $('#pMoi').querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); PL = null; $('#pNow').textContent = a.textContent; $('#pDesc').textContent = ''; $('#pV').src = '/file?p=' + encodeURIComponent(a.dataset.p); $('#pV').play(); });
+}
+let lastLive = 0;
+async function pollFilm() {
+  if (tab !== 'phim') return; const j = await api('/api/film-status').catch(() => ({}));
+  if (!j.phase) { $('#fPhase').textContent = 'Bếp nguội — không phim nào đang xuất'; $('#fSub').textContent = 'Chạy công cụ xuất phim (render-cine / film-video) ở repo game là trang tự hiện tiến độ.'; $('#fBar').style.width = '0'; $('#fLog').textContent = ''; $('#fLive').style.display = 'none'; return; }
+  const run = j.alive && !/xong|lỗi/.test(j.phase); $('#fPhase').textContent = (run ? '⏳ ' : /lỗi/.test(j.phase) ? '❌ ' : '✅ ') + j.phase;
+  $('#fSub').textContent = (j.tool || '') + ' ' + (j.args || ''); const pct = /xong/.test(j.phase) ? 100 : j.steps ? 100 * (j.step || 0) / j.steps : 0; $('#fBar').style.width = pct + '%';
+  $('#fProg').textContent = j.steps ? `bước ${j.step || 0}/${j.steps}` : ''; $('#fLog').textContent = (j.log || []).join('\n');
+  if (j.hasLive && run) { if (Date.now() - lastLive > 2500) { $('#fLive').src = '/api/film-live?t=' + Date.now(); lastLive = Date.now(); } $('#fLive').style.display = ''; } else $('#fLive').style.display = 'none';
+}
+// ===== 🧪 KHO VFX =====
+let V = null, cur = null;
+const NHOM = { 'sach': ['g', 'máy đã xoá nhân vật'], 'khong-nguoi': ['b', 'không có nhân vật'], 'hon-loan': ['y', 'cần xoá tay khi dùng'] };
+async function loadVfx() {
+  V = await api('/api/vfx');
+  $('#vTest').innerHTML = V.test.length ? V.test.map(x => card(x)).join('') : '<span class="empty"><img src="/game/assets/avatars/chillguy/avatarUrl.webp" alt="">Không có cảnh nào chờ duyệt. Chill thôi.</span>';
+  $('#vTb').innerHTML = V.tieuBan.map(x => card(x)).join('');
+  $('#vKhoSub').textContent = `${V.kho.length} đoạn · ${V.khoD ? 'file trên máy: ' + V.khoD : 'máy này không có file — xem qua R2'} · R2 ${V.r2 ? 'đã nối (bucket kho-vfx riêng tư)' : 'chưa có khoá trên máy này'}`;
+  $('#vKho').innerHTML = V.kho.map(x => card(x, `<div class="meta"><span class="pill ${NHOM[x.nhom][0]}">${NHOM[x.nhom][1]}</span><span>${esc(x.doan)}</span></div>`)).join('');
+  document.querySelectorAll('#s-vfx .item').forEach(el => el.onclick = () => pickVfx(el));
+}
+function pickVfx(el) { document.querySelectorAll('#s-vfx .item').forEach(e => e.classList.toggle('on', e === el)); const id = el.dataset.id;
+  const k = V.kho.find(m => m.id === id), x = k || V.test.find(m => m.id === id) || V.tieuBan.find(m => m.id === id);
+  $('#vNow').textContent = x.name || x.ten; $('#vDesc').textContent = k ? `${k.nguon} · ${k.doan} · ${k.chat}` : x.desc;
+  if (k) { cur = k; $('#vSw').style.display = k.src['plate.mp4'] ? '' : 'none'; playKho('cat.mp4'); } else { cur = null; $('#vSw').style.display = 'none'; $('#vV').src = x.url || ''; if (x.url) $('#vV').play(); } }
+function playKho(f) { if (!cur || !cur.src[f]) return; document.querySelectorAll('#vSw button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); $('#vV').src = cur.src[f]; $('#vV').play(); }
+document.querySelectorAll('#vSw button').forEach(b => b.onclick = () => playKho(b.dataset.f));
+const QUIP = ['Stonks chỉ lên khi ở lại xem ≥ 72%', 'Huh? Cat.exe đã ngừng hoạt động… à không, vẫn chạy', 'Gigacat không cần hiệu ứng, hiệu ứng cần Gigacat', 'This is fine. Render chạy, quạt máy kêu.',
+  'Pop Cat mở miệng = 1 view', 'Chill Guy: deadline là gì?', 'Impact frame: 1 khung, nhớ cả đời', 'Bánh mì Bread Cat nở 10 GB miễn phí trên R2', 'Mỗi meme 1 VFX riêng — YouTube ghét đồ lặp',
+  'Video dưới 30s thôi anh nhé', 'Đánh nhau ở game, nấu phim ở lab'];
+$('#tick').textContent = QUIP.sort(() => Math.random() - .5).join('   ✦   ');
+setInterval(() => { $('#clock').textContent = new Date().toLocaleTimeString('vi'); pollFilm(); }, 1500);
+show();
+</script>
+</body>
+</html>

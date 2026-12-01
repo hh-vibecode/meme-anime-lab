@@ -3,6 +3,22 @@
 Làm việc bằng tiếng Việt, gọi người dùng là **anh** (anh Hải). Repo `hh-vibecode/meme-anime-lab` (CÔNG KHAI — anh chọn 9/11/2026), nhánh `main`.
 Thư mục trên máy: `0.van-phong-ao/meme-anime-lab`, nằm CẠNH `0.van-phong-ao/chaos-battle-lab` (repo game) — công cụ ở đây mượn `chaos-battle-lab/tools/x/cdp.js`.
 
+## 🧪 LAB RIÊNG (anh chốt 01/12/2026) — ĐỌC ĐẦU TIÊN
+Repo này giờ là LAB RIÊNG của anh: game (`chaos-battle-lab`) CHỈ CÒN ĐÁNH NHAU, mọi thứ phim + VFX Lab chuyển sang đây.
+- Chạy: Windows `ELECTRON_RUN_AS_NODE=1 "D:/Microsoft VS Code/Code.exe" lab/server.js` · Mac `node lab/server.js` → http://localhost:8790 · tắt `lab/server.js --stop`
+  (luật: tiến trình nền không dùng nữa thì tắt).
+- 3 tab: **YouTube** (báo cáo kênh hằng tuần — số RIÊNG TƯ ở `chaos-battle-lab/out/bao-cao-kenh/`, chỉ làm lại được trên Mac) ·
+  **Phim** (rạp Final Part 1 + tiến độ xuất phim + phim vừa xuất) · **Kho VFX** (cảnh test, tiêu bản cutscene đã duyệt, kho khung VFX cắt từ video mẫu).
+- NỐI VỚI GAME: lab tự tìm repo game (`GAME_DIR` → nằm cạnh repo này → `~/Projects/chaos-battle-lab`), đọc thẳng `video/films.json`, `out/status/film.json`,
+  và mọi tài nguyên game qua `/game/<đường dẫn>` (ảnh meme, tiếng, cine-kit). LÀM PHIM VẪN BẰNG CÔNG CỤ TRONG REPO GAME (render-cine, film-video, lab-video…) như cũ.
+- Danh mục: `lab/danh-muc.json` (phim / vfxTest / vfxTieuBan — mục mới = 1 dòng; video lấy theo id trong films.json; `phim.noi` = tập nối nhiều phần).
+  Kho khung VFX: `lab/kho-vfx.json` + file ở `D:\meme-anime-lab-videos\kho-vfx\<id>\` và Cloudflare R2 bucket `kho-vfx` (RIÊNG TƯ, link tạm 1 giờ qua `chaos-battle-lab/tools/x/r2.js`).
+  Khoá R2: Windows `D:\tools\kho-vfx-r2.txt` · Mac `~/.config/chaos-battle-lab/kho-vfx-r2.txt` — KHÔNG in, KHÔNG commit. Máy chưa có khoá: lab vẫn chạy, chỉ không mở được kho qua R2.
+- Cần hiệu ứng trong kho cho meme nào: ANH BẢO → Claude nối sang game bằng lệnh (skill `ghep-canh` repo game + `KHO_VFX`). KHÔNG có nút tự động.
+- Video mẫu VFX anh gửi: ≤30s. Chỉ lấy cảnh giao tranh dồn dập / hiệu ứng đẹp (đoạn 2–10s quanh khung impact), bỏ cảnh thường, bỏ video kiến thức.
+- Giao diện kiểu MEME (anh 01/12: "hay ho, sáng tạo, meme hài hước"): thẻ truyện tranh viền đen lệch nghiêng, meme của game làm linh vật, chữ caption.
+  ⛔ Chữ tiêu đề dùng font **Anton** (`lab/fonts/`, OFL, đủ tiếng Việt) — KHÔNG dùng Impact (thiếu dấu tiếng Việt, anh đã nhắc). Chữ thường: Montserrat của game.
+
 ## ⚠️ ĐỌC TRƯỚC — luồng này dựng trên máy PC Windows (9/11/2026), anh dùng 1 PC + 1 Mac
 - Anh làm trên **2 máy: PC Windows + MacBook**, đẩy chung lên `main`. Đầu mỗi phiên: `git pull` repo này (và repo game nếu dựng phim).
 - Bộ nhớ Claude của từng máy KHÔNG sang máy kia → mọi luật / cách làm / ghi nhớ phải nằm trong FILE của repo này.

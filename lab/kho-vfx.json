@@ -1,0 +1,20 @@
+{
+ "ghi": "Kho khung VFX (anh 01/12): doan 2-10s quanh khung impact, cat tu video mau ngan (<=60s; tu nay anh gui video <30s). File nam o D:/meme-anime-lab-videos/kho-vfx/<id>/ va Cloudflare R2 bucket kho-vfx (rieng tu), key kho/<id>/... · cat.mp4 = doan cat goc · plate.mp4 + plate/NNN.webp + mask/NNN.png + slot.json = ban may tu xoa nhan vat (chi nhom sach). Can dung cho meme nao: anh bao, Claude noi sang game bang lenh (skill ghep-canh + KHO_VFX).",
+ "muc": [
+  { "id": "if-cheo", "ten": "Impact frames · chém kiếm", "nguon": "YouTube CtO_XE2Nrho ([ IMPACT FRAMES ] — ian zhang)", "doan": "14.2–19.4s", "nhom": "sach", "xoa": "tu-dong", "chat": "vệt xám nhoè chỗ người, vài khung vá nhầm nền — cần xoá tay (ghep-canh) trước khi dùng" },
+  { "id": "in-phac", "ten": "Impact phác thảo + nổ nhỏ", "nguon": "YouTube XWLX25o650c (IMPACT FRAME X EXPLOSION PRACTICE — Animaniac)", "doan": "0.0–2.7s", "nhom": "sach", "xoa": "tu-dong", "chat": "tạm ổn" },
+  { "id": "in-no", "ten": "Nổ lớn + impact đen trắng", "nguon": "YouTube XWLX25o650c (Animaniac)", "doan": "11.6–16.0s", "nhom": "sach", "xoa": "tu-dong", "chat": "cảnh nổ ổn; khung cận mặt tím còn sót mảng tím" },
+  { "id": "eb-tay", "ten": "Phóng năng lượng từ bàn tay", "nguon": "YouTube ian6Ui6YQW4 (Energy Blast Animation Test — Golden Gecko)", "doan": "11.1–14.2s", "nhom": "sach", "xoa": "tu-dong", "chat": "máy xoá cả hiệu ứng gắn trên tay — dùng cat.mp4 làm mẫu, xoá tay khi cần" },
+  { "id": "eb-cau", "ten": "Cầu tím → chớp → hố đen → tia → vòm nổ", "nguon": "YouTube ian6Ui6YQW4 (Golden Gecko)", "doan": "18.9–26.3s", "nhom": "sach", "xoa": "tu-dong", "chat": "đoạn tia + vòm nổ sạch; khúc người phát sáng còn sót nửa người" },
+  { "id": "vn-vang", "ten": "Nổ vàng + đá văng", "nguon": "YouTube aVvT_--q7Ow", "doan": "7.8–11.5s", "nhom": "khong-nguoi", "xoa": "khong-can", "chat": "không có nhân vật" },
+  { "id": "vn-tam", "ten": "Vụ nổ lan từ tâm (vòm → tường bụi → đá nhấc)", "nguon": "YouTube aVvT_--q7Ow", "doan": "21.3–26.4s", "nhom": "khong-nguoi", "xoa": "khong-can", "chat": "không có nhân vật — mẫu của js/vfx-boom.js" },
+  { "id": "mu-lua", "ten": "Lửa + impact đỏ vàng (Demon Slayer)", "nguon": "YouTube XIu0l8dQZvs (AnimeDeathBattles)", "doan": "6.0–12.8s", "nhom": "hon-loan", "xoa": "chua", "chat": "nhân vật hoà vào lửa — máy không tách được, xoá tay khi dùng" },
+  { "id": "uno-do", "ten": "UNO · sét đỏ trong bóng tối", "nguon": "YouTube Shorts RVmUx9FERDE (When you win in UNO — Legendary Jay)", "doan": "34.9–40.8s", "nhom": "hon-loan", "xoa": "chua", "chat": "người thật qua hiệu ứng nặng — xoá tay khi dùng" },
+  { "id": "uno-chop", "ten": "UNO · chớp trắng vàng, impact", "nguon": "YouTube Shorts RVmUx9FERDE", "doan": "40.8–46.7s", "nhom": "hon-loan", "xoa": "chua", "chat": "xoá tay khi dùng" },
+  { "id": "uno-xanh", "ten": "UNO · nổ xanh / trắng", "nguon": "YouTube Shorts RVmUx9FERDE", "doan": "46.7–53.4s", "nhom": "hon-loan", "xoa": "chua", "chat": "xoá tay khi dùng" },
+  { "id": "unm-vo", "ten": "UNO No Mercy · vỡ đỏ", "nguon": "YouTube Shorts smcNfL89brM (When you win in UNO No Mercy — Legendary Jay)", "doan": "36.5–42.2s", "nhom": "hon-loan", "xoa": "chua", "chat": "xoá tay khi dùng" },
+  { "id": "unm-set", "ten": "UNO No Mercy · mắt + sét", "nguon": "YouTube Shorts smcNfL89brM", "doan": "42.2–47.2s", "nhom": "hon-loan", "xoa": "chua", "chat": "xoá tay khi dùng" },
+  { "id": "unm-khoi", "ten": "UNO No Mercy · khói tối + impact", "nguon": "YouTube Shorts smcNfL89brM", "doan": "47.2–53.2s", "nhom": "hon-loan", "xoa": "chua", "chat": "xoá tay khi dùng" },
+  { "id": "unm-trang", "ten": "UNO No Mercy · impact trắng, bóng đen", "nguon": "YouTube Shorts smcNfL89brM", "doan": "54.2–59.9s", "nhom": "hon-loan", "xoa": "chua", "chat": "xoá tay khi dùng" }
+ ]
+}

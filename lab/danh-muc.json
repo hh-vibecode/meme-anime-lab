@@ -1,0 +1,108 @@
+{
+ "ghi": "Danh muc Lab (anh 01/12: rap phim + VFX Lab chuyen khoi game sang lab rieng). Video lay tu chaos-battle-lab/video/films.json theo id. Muc moi = them 1 dong o day. \"noi\" = tap noi nhieu phan (phat lan luot).",
+ "phim": {
+  "ten": "Final Part 1",
+  "muc": [
+   {
+    "id": "fin1full",
+    "ic": "🎞️",
+    "name": "Full episode · Final Part 1",
+    "desc": "The whole episode in one go: Friend returns, the Meowkatsuki on the rooftop, the guardians land, and Chill Guy meets Gojo, four fights joined end to end, Gojo vs Pain, and the betrayal that ends it. (16:9)",
+    "dur": 359.3
+   },
+   {
+    "id": "fin1",
+    "ic": "🎬",
+    "name": "Story · Friend returns",
+    "desc": "A peaceful city, an ice cream, a shadow over the sky. Friend has returned, and the Meowkatsuki appear on a rooftop. (16:9)",
+    "dur": 66.4
+   },
+   {
+    "id": "fin1c5",
+    "ic": "♾️",
+    "name": "Bridge · The guardians land",
+    "desc": "An infinity sign seals the planet, Bread Cat spins and pillars of light fall across the city: the guardians of the meme multiverse have arrived. (16:9)",
+    "dur": 21.6
+   },
+   {
+    "id": "fin1c6",
+    "ic": "😎",
+    "name": "Story · Chill Guy",
+    "desc": "In the burning ruined city Chill Guy pulls Banana Cat from a falling building, dodges a car and a barrage thrown by Pain, takes half a building to the face and snaps like Gon, until Gojo steps in between. (16:9)",
+    "dur": 27.64
+   },
+   {
+    "id": "fin1f2",
+    "ic": "🦇",
+    "name": "Fight · Bat Cat vs Pop Cat + Huh Cat",
+    "desc": "On a suspension bridge, Pop Cat opens up like a minigun while Bat Cat rolls from car to car along a cover route he mapped in advance; a giant HUH corners him, his batarangs blow it up and leave a ring of bombs. (16:9)",
+    "dur": 36
+   },
+   {
+    "id": "fin1f3",
+    "ic": "🗡️",
+    "name": "Fight · Ninja Cat vs Berserk Cat",
+    "desc": "A sword duel down a ruined avenue: Kusanagi against the Dragonslayer, Kamui, a Mangekyou genjutsu, and an illusion that shatters like glass. Every blow is blocked, dodged or lands. (16:9)",
+    "dur": 48.1
+   },
+   {
+    "id": "fin1f1",
+    "ic": "⛓️",
+    "name": "Fight · Chud vs Buff Doge",
+    "desc": "Ambushed in a night park the moment they land: red-hot chains and a freezing lick. Buff Doge breaks out and the chains-versus-fists brawl moves into the ruins, until Armament Haki snaps the chains. (16:9)",
+    "dur": 47.4
+   },
+   {
+    "id": "fin1c4",
+    "ic": "⚔️",
+    "name": "Fight · Gojo Cat vs Pain Cat",
+    "desc": "Close combat, Shinra Tensei, Domain Expansion: Infinite Void and Hollow Purple. (16:9)",
+    "dur": 54.1
+   },
+   {
+    "id": "fin1c7",
+    "ic": "🌌",
+    "name": "Ending · The betrayal",
+    "desc": "Pain is left gasping while Gojo gathers three purple orbs above his head, until a red lightsaber runs him through from behind. as his top half falls away Catvader is standing right behind him. Catvader senses Buff Doge coming and raises a Force shield, but the Haki punch shatters it and sends him flying next to Pain; Ninja Cat summons the demon legion, Friend tears through the clouds and hangs over the battlefield, and Chill Guy, alone, erupts in a black and red rage. To be continued. (16:9)",
+    "dur": 59.3
+   },
+   {
+    "id": "fin1tr",
+    "ic": "📱",
+    "name": "Trailer 9:16",
+    "desc": "Vertical teaser: Friend rises over the city, Banana Cat screams, the Meowkatsuki step into the light.",
+    "dur": 18
+   }
+  ],
+  "noi": {
+   "fin1full": [
+    "fin1",
+    "fin1c5",
+    "fin1c6",
+    "fin1f2",
+    "fin1f3",
+    "fin1f1",
+    "fin1c4",
+    "fin1c7"
+   ]
+  }
+ },
+ "vfxTest": [
+  {
+   "id": "lab-tran-larry-bx",
+   "ic": "🥊",
+   "name": "Boxing Cat vs Evil Larry · 1000 charge",
+   "desc": "A real match: they meet twice naturally, then only a few wall bounces are nudged and Boxing Cat dodges a few extra times instead of punching early, until the 1000 charge and the DEATH PUNCH. (9:16)",
+   "dur": 27
+  }
+ ],
+ "vfxTieuBan": [
+  {
+   "id": "lab-bxdeath",
+   "ic": "🥊",
+   "name": "Punch impact · Boxing Cat DEATH PUNCH",
+   "desc": "Template: anime impact scene (crosshair, black frame, posterized 4-tone frame with lightning). The puncher is drawn in, the target slot takes ANY opponent at runtime. Then shockwave, silence, the arena shatters. (9:16)",
+   "dur": 7
+  }
+ ]
+}
