@@ -1,3 +1,8 @@
+# ⚡ ĐỌC TRƯỚC NỮA (02/12/2026): SHORT CỦA KÊNH ≠ ANIME TV
+Số nhịp anime TV bên dưới (shot TB 1.3–1.8s, giữ hậu quả 2.5–4s, lặng 0.3–0.7s, nhạc epic dài) chỉ còn cho phim DÀI 16:9.
+Short / cutscene trong trận: trống sự kiện ≤ 2s, bỏ lấy đà (mỗi cảnh 1–1.5s), THANH MÁU không biến mất, tiếng meme đúng điểm chạm
+→ chaos-battle-lab `docs/notes/nhip-don-dap-kenh.md`.
+
 # ⚠️ ĐỌC TRƯỚC (12/11/2026): TRẬN ĐÁNH THẬT ≠ AMV
 Số "shot đánh nhau 0.2–0.9s" bên dưới học từ fight-1 = AMV fan ghép (cắt theo nhạc) → dùng cho trận phụ Final 1 thì anh chê
 "rush, quá nhanh liên tục, đau mắt, không rõ cách đánh nhau; sound không có lực, lộn xộn". Đo lại bằng 4 trận GỐC còn tiếng gốc (máy cắt cảnh hoc-clip, 6 khung/giây):
