@@ -1,7 +1,6 @@
 // ☁️ Đẩy LAB ONLINE lên Cloudflare (anh 01/12, cách B)
 //   node lab/day-len.js            → đẩy trang + danh mục + font lên R2 (lab/…) — làm mỗi khi sửa index.html / danh-muc.json / kho-vfx.json
 //   node lab/day-len.js --worker   → (lần đầu / khi sửa worker.js) cài Worker `meme-lab` gắn bucket kho-vfx + đặt bí mật + bật link workers.dev
-//   node lab/day-len.js --kenh <thư mục báo cáo ngày>   → đẩy báo cáo kênh (report.json, advice.md, y-tuong.md) lên R2 kenh/<ngày>/ (weekly.sh trên Mac gọi)
 // File bí mật (KHÔNG in, KHÔNG commit) — Windows D:\tools\ · Mac ~/.config/chaos-battle-lab/ :
 //   kho-vfx-r2.txt (khoá R2: acc= id= secret=) · cf-api-token.txt (token Cloudflare: Workers Scripts Edit, Workers R2 Storage Edit, Account Analytics Read, Account Settings Read) · meme-lab-pass.txt (mật khẩu lab)
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -19,11 +18,6 @@ async function cf(method, p, body, isForm) {
 }
 (async () => {
   const a = process.argv.slice(2);
-  if (a[0] === '--kenh') {   // báo cáo kênh (số RIÊNG TƯ — chỉ vào bucket riêng tư, không vào repo)
-    const d = path.resolve(a[1]), day = path.basename(d); if (!/^\d{4}-\d\d-\d\d$/.test(day)) throw new Error('thư mục phải tên YYYY-MM-DD');
-    for (const f of ['report.json', 'advice.md', 'y-tuong.md']) if (fs.existsSync(path.join(d, f))) await R2.put(path.join(d, f), `kenh/${day}/${f}`);
-    return console.log('✅ đã đẩy báo cáo kênh ' + day);
-  }
   for (const f of ['index.html', 'danh-muc.json', 'kho-vfx.json', 'sw.js']) await R2.put(path.join(LAB, f), 'lab/' + f);
   await R2.put(path.join(LAB, 'fonts'), 'lab/fonts/');
   // 🎞️ (anh 01/12 "phim trên lab tải sẵn, xem đỡ lag") chép bản MỚI NHẤT của mỗi phim (films.json repo game) sang R2 phim/<id>-<h>.mp4 — R2 châu Á gần VN hơn GitHub Releases.

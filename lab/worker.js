@@ -65,12 +65,6 @@ export default {
       const kho = ((k && k.muc) || []).map(m => { const src = {}; for (const f of ['cat.mp4', 'plate.mp4']) if (have.has(`kho/${m.id}/${f}`)) src[f] = `/r2/kho/${m.id}/${f}`; return { ...m, src }; });
       return json({ online: true, test: await withUrl(d.vfxTest, F), tieuBan: await withUrl(d.vfxTieuBan, F), kho, r2: true, khoD: null }); }
     if (p === '/api/film-status') return json({ online: true });
-    if (p === '/api/kenh') {   // báo cáo kênh: Mac đẩy lên R2 kenh/<ngày>/ (report.json, advice.md, y-tuong.md)
-      const days = [...new Set((await listAll(env, 'kenh/')).map(o => o.key.split('/')[1]).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)))].sort().reverse();
-      const d = days.includes(u.searchParams.get('d')) ? u.searchParams.get('d') : days[0]; if (!d) return json({ days, online: true });
-      const tx = async f => { const o = await env.KHO.get(`kenh/${d}/${f}`); return o ? o.text() : ''; };
-      return json({ online: true, days, d, report: await r2json(env, `kenh/${d}/report.json`), advice: await tx('advice.md'), ideas: await tx('y-tuong.md'), run: {} }); }
-    if (p === '/api/kenh/run') return json({ err: 'Làm lại báo cáo chỉ chạy ở lab trên máy Mac.' }, 400);
     if (p === '/api/r2-usage') return json(await usage(env));
     return new Response('không có', { status: 404 });
   }

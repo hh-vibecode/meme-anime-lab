@@ -56,19 +56,7 @@
   pre.log { background:#0b0b0e; border:2px solid #000; border-radius:8px; padding:8px 10px; max-height:220px; overflow:auto; font:12px/1.4 ui-monospace,Menlo,monospace; color:#c9ccd6; margin:8px 0 0; white-space:pre-wrap; }
   img.live { width:100%; border-radius:8px; border:3px solid #000; margin-top:10px; }
   .vids a { display:flex; justify-content:space-between; gap:10px; color:var(--tx); text-decoration:none; padding:7px 4px; border-bottom:2px dashed #33333f; font-size:13px; } .vids a:hover { color:var(--ac); } .vids small { color:var(--mu); white-space:nowrap; }
-  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .kpi { background:#fffdf3; color:#141414; border:3px solid #000; border-radius:12px; padding:10px 12px; box-shadow:4px 4px 0 #000; position:relative; overflow:hidden; }
-  .kpi .l { color:#55556a; font-size:12px; font-weight:700; padding-right:70px; } .kpi .v { font-family:var(--meme); font-size:32px; margin:2px 0; font-variant-numeric:tabular-nums; } .kpi .p { color:#55556a; font-size:12px; }
-  .stonks { position:absolute; right:-8px; top:10px; font-family:var(--meme); font-size:13px; padding:1px 12px; border:2px solid #000; transform:rotate(12deg); }
   .stonks.u { background:var(--ok); } .stonks.d { background:var(--bad); color:#fff; }
-  .up { color:#0d9a55; font-weight:800; } .down { color:#d62828; font-weight:800; } .card table .up { color:var(--ok); } .card table .down { color:var(--bad); }
-  .bars { display:flex; align-items:flex-end; gap:3px; height:150px; padding-top:6px; border-bottom:3px solid #000; }
-  .bars > div { flex:1; border:2px solid #000; border-bottom:0; border-radius:5px 5px 0 0; background:#4b5063; position:relative; min-height:2px; } .bars > div.w { background:var(--blue); }
-  .bars > div:hover::after { content:attr(data-tip); position:absolute; bottom:100%; left:50%; transform:translate(-50%,-6px); background:#000; color:#fff; padding:4px 8px; border-radius:6px; font-size:12px; white-space:nowrap; z-index:3; }
-  .barlbl { display:flex; gap:3px; font-size:11px; color:var(--mu); } .barlbl > span { flex:1; text-align:center; }
-  .legend { display:flex; gap:14px; font-size:12px; color:var(--mu); margin:6px 0 2px; } .legend i { display:inline-block; width:10px; height:10px; border:2px solid #000; margin-right:5px; }
-  table.kt { width:100%; border-collapse:collapse; font-size:13px; } table.kt th, table.kt td { padding:6px 8px; border-bottom:2px dashed #33333f; text-align:left; }
-  table.kt td.n, table.kt th.n { text-align:right; font-variant-numeric:tabular-nums; } table.kt th { color:var(--mu); font-weight:800; font-size:12px; } table.kt a { color:var(--tx); text-decoration:none; } table.kt a:hover { color:var(--ac); }
   .r2 { position:relative; display:flex; align-items:center; gap:8px; background:#fffdf3; color:#000; border:3px solid #000; border-radius:12px; padding:4px 10px 4px 6px; box-shadow:3px 3px 0 #000; font-weight:800; font-size:12px; cursor:pointer; transform:rotate(1deg); white-space:nowrap; }
   .r2 img { width:30px; height:30px; border-radius:8px; border:2px solid #000; object-fit:cover; }
   .r2 .m { display:grid; gap:2px; } .r2 .m div { display:flex; align-items:center; gap:6px; } .r2 .m i { display:block; width:70px; height:6px; border:1.5px solid #000; border-radius:4px; overflow:hidden; background:#ddd; }
@@ -76,7 +64,6 @@
   @keyframes shake { 0%,100%{transform:rotate(1deg)} 50%{transform:rotate(-2deg)} }
   .r2 .tip { display:none; position:absolute; top:110%; right:0; width:340px; white-space:normal; background:#fffdf3; border:3px solid #000; border-radius:12px; padding:10px 12px; box-shadow:5px 5px 0 #000; font-weight:600; line-height:1.5; z-index:9; }
   .r2:hover .tip { display:block; }
-  .advice h2 { font-size:18px; } .advice p, .advice li { line-height:1.6; }
 
 </style>
 </head>
@@ -84,7 +71,6 @@
 <header>
   <div class="logo"><img src="/game/assets/ui/GAME_LOGO_IMG.webp" alt=""><h1 class="cap">Meme Lab<small>phòng thí nghiệm hỗn loạn</small></h1></div>
   <div class="tabs">
-    <div class="tab" data-k="yt"><img src="/game/assets/avatars/huhcat/avatarUrl.webp" alt="">YouTube</div>
     <div class="tab" data-k="phim"><img src="/game/assets/avatars/popcat/avatarUrl.webp" alt="">Phim</div>
     <div class="tab" data-k="vfx"><img src="/game/assets/avatars/gigachadcat/avatarUrl.webp" alt="">Kho VFX</div>
   </div>
@@ -93,25 +79,6 @@
   <div id="clock"></div>
 </header>
 <main>
-  <!-- 📊 YOUTUBE -->
-  <section id="s-yt">
-    <div class="row" style="margin-bottom:12px"><b style="font-size:16px">Báo cáo kênh hằng tuần</b><span id="kWeek" class="sub"></span><span style="flex:1"></span>
-      <select id="kDay"></select><button id="kRun" title="Lấy số mới qua vidIQ (~40 credit) + lời khuyên — chỉ chạy trên Mac">Làm lại báo cáo</button></div>
-    <div class="card" id="kRunCard" style="display:none"><h2>Đang làm báo cáo</h2><pre class="log" id="kLog"></pre></div>
-    <div class="card"><img class="peek" src="/game/assets/avatars/gigachadcat/avatarUrl.webp" alt=""><h2>Tuần này vs tuần trước</h2><div class="kpis" id="kKpi"></div></div>
-    <div class="two" id="kBody">
-      <div>
-        <div class="card"><h2>View thật từng ngày</h2><div class="legend"><span><i style="background:#4b5063"></i>Tuần trước</span><span><i style="background:var(--blue)"></i>Tuần này</span></div><div class="bars" id="kBars"></div><div class="barlbl" id="kBarL"></div></div>
-        <div class="card"><h2>View theo nước · 10 nước nhiều nhất</h2><table class="kt" id="kGeo"></table><h2 style="margin-top:14px">Short người Mỹ xem nhiều nhất</h2><table class="kt" id="kUsV"></table></div>
-        <div class="card"><h2>Nguồn view</h2><table class="kt" id="kTraffic"></table></div>
-        <div class="card"><h2>Short trong tuần · ở lại xem (mốc kênh 72%)</h2><table class="kt" id="kShorts"></table></div>
-      </div>
-      <div>
-        <div class="card advice"><img class="peek" src="/game/assets/avatars/smartguy/avatarUrl.webp" alt=""><h2>Quân sư phán</h2><div id="kAdvice"></div></div>
-        <div class="card advice" id="kIdeasCard" style="display:none"><h2>Ý tưởng người xem (bình luận)</h2><div id="kIdeas"></div></div>
-      </div>
-    </div>
-  </section>
   <!-- 🎬 PHIM -->
   <section id="s-phim">
     <div class="two">
@@ -141,50 +108,11 @@
 <script>
 const $ = s => document.querySelector(s), api = u => fetch(u).then(r => r.json());
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-let tab = localStorage.getItem('labTab') || 'yt';
+let tab = localStorage.getItem('labTab'); if (tab !== 'phim' && tab !== 'vfx') tab = 'phim';   // (anh 07/12) bỏ tab YouTube
 function show() { document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.k === tab)); document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 's-' + tab));
-  if (tab === 'yt') loadKenh(); if (tab === 'phim') loadPhim(); if (tab === 'vfx') loadVfx(); }
+  if (tab === 'phim') loadPhim(); if (tab === 'vfx') loadVfx(); }
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => { tab = t.dataset.k; localStorage.setItem('labTab', tab); show(); });
 const card = (x, extra) => `<div class="item" data-id="${esc(x.id)}"><b>${esc(x.ic || '')} ${esc(x.name || x.ten)}</b>${extra || ''}<p>${esc(x.desc || x.chat || '')}</p></div>`;
-// ===== 📊 YOUTUBE =====
-const nf = (x, d = 0) => x == null ? '—' : (+x).toLocaleString('vi-VN', { maximumFractionDigits: d, minimumFractionDigits: d });
-const fmtK = (x, f) => f === 'usd' ? '$' + nf(x, 2) : f === 'usd3' ? '$' + nf(x, 3) : nf(x);
-const dl = (d, good = 1) => d == null ? '' : `<span class="${(d >= 0) === (good > 0) ? 'up' : 'down'}">${d >= 0 ? '▲' : '▼'} ${nf(Math.abs(d), 1)}%</span>`;
-const stwPill = v => v == null ? '—' : `<span class="pill ${v >= 72 ? 'g' : v < 65 ? 'r' : 'y'}">${nf(v, 1)}%</span>`;
-const yt = (id, t) => `<a href="https://www.youtube.com/shorts/${esc(id)}" target="_blank">${esc(t)}</a>`;
-const ddmm = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '';
-function md(src) { const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); let h = '', list = null; const close = () => { if (list) { h += `</${list}>`; list = null; } };
-  for (const ln of src.split('\n')) { let m;
-    if ((m = ln.match(/^##\s+(.*)/))) { close(); h += `<h2>${inl(m[1])}</h2>`; } else if ((m = ln.match(/^>\s?(.*)/))) { close(); h += `<p class="sub">${inl(m[1])}</p>`; }
-    else if ((m = ln.match(/^\s*[-*]\s+(.*)/))) { if (list !== 'ul') { close(); h += '<ul>'; list = 'ul'; } h += `<li>${inl(m[1])}</li>`; }
-    else if ((m = ln.match(/^\s*\d+\.\s+(.*)/))) { if (list !== 'ol') { close(); h += '<ol>'; list = 'ol'; } h += `<li>${inl(m[1])}</li>`; }
-    else if (ln.trim()) { close(); h += `<p>${inl(ln)}</p>`; } else close(); } close(); return h; }
-let kTimer = null;
-async function loadKenh(d) {
-  const j = await api('/api/kenh' + (d ? '?d=' + d : '')); $('#kRun').style.display = j.online ? 'none' : '';
-  $('#kDay').innerHTML = (j.days || []).map(x => `<option ${x === j.d ? 'selected' : ''}>${x}</option>`).join('');
-  $('#kRunCard').style.display = j.run && j.run.alive ? '' : 'none'; if (j.run) $('#kLog').textContent = j.run.log || '';
-  clearTimeout(kTimer); if (j.run && j.run.alive) kTimer = setTimeout(() => tab === 'yt' && loadKenh(), 4000);
-  const r = j.report; $('#kBody').style.display = r ? '' : 'none'; if (!r) { $('#kKpi').innerHTML = '<span class="empty"><img src="/game/assets/avatars/huhcat/avatarUrl.webp" alt="">Huh? Máy này chưa có báo cáo nào — báo cáo làm trên Mac (out/bao-cao-kenh của repo game).</span>'; return; }
-  $('#kWeek').textContent = `tuần ${ddmm(r.week.start)}–${ddmm(r.week.end)} so với ${ddmm(r.prev.start)}–${ddmm(r.prev.end)} · YouTube trả số chậm ~3 ngày`;
-  const st = r.stw || {};
-  $('#kKpi').innerHTML = `<div class="kpi"><div class="l">Ở lại xem (Shorts feed) — mốc tốt ≥72%</div><div class="v">${st.this == null ? '—' : nf(st.this, 1) + '%'}</div><div class="p">tuần trước ${st.prev == null ? '—' : nf(st.prev, 1) + '%'}</div></div>`
-    + `<div class="kpi"><div class="l">Lần hiện trên feed Shorts</div><div class="v">${nf(st.impThis)}</div><div class="p">tuần trước ${nf(st.impPrev)} · ${dl(st.impDelta)}</div></div>`
-    + (r.us ? `<div class="kpi"><div class="l">View thật từ Mỹ — hạng ${r.us.rankThis || '—'}</div><div class="v">${nf(r.us.this)}</div><div class="p">${nf(r.us.shareThis, 1)}% kênh · trước ${nf(r.us.prev)} · ${dl(r.us.delta)}</div></div>` : '')
-    + r.kpi.map(k => `<div class="kpi">${k.delta == null ? '' : `<span class="stonks ${k.delta >= 0 ? 'u' : 'd'}">${k.delta >= 0 ? 'STONKS' : 'NOT STONKS'}</span>`}<div class="l">${esc(k.label)}</div><div class="v">${fmtK(k.this, k.fmt)}</div><div class="p">trước ${fmtK(k.prev, k.fmt)} · ${dl(k.delta)}</div></div>`).join('');
-  const mx = Math.max(...r.daily.map(x => x.engagedViews));
-  $('#kBars').innerHTML = r.daily.map((x, i) => `<div class="${i >= r.daily.length - 7 ? 'w' : ''}" style="height:${100 * x.engagedViews / mx}%" data-tip="${ddmm(x.day)}: ${nf(x.engagedViews)} view thật"></div>`).join('');
-  $('#kBarL').innerHTML = r.daily.map(x => `<span>${ddmm(x.day).slice(0, 2)}</span>`).join('');
-  $('#kGeo').innerHTML = (r.geo || []).length ? '<tr><th class="n">#</th><th>Nước</th><th class="n">Tuần này</th><th class="n">% kênh</th><th class="n">Đổi</th></tr>' + r.geo.map(g => `<tr><td class="n">${g.rank}</td><td>${esc(g.c)}</td><td class="n">${nf(g.this)}</td><td class="n">${nf(g.share, 1)}%</td><td class="n">${dl(g.delta)}</td></tr>`).join('') : '<span class="empty">Chưa có số nước.</span>';
-  $('#kUsV').innerHTML = (r.usVideos || []).length ? '<tr><th>Short</th><th class="n">View Mỹ</th><th class="n">% từ Mỹ</th><th class="n">Ở lại xem</th></tr>' + r.usVideos.map(v => `<tr><td>${yt(v.id, v.title)}</td><td class="n">${nf(v.us)}</td><td class="n">${v.usShare == null ? '—' : nf(v.usShare, 0) + '%'}</td><td class="n">${stwPill(v.stw)}</td></tr>`).join('') : '';
-  $('#kTraffic').innerHTML = '<tr><th>Nguồn</th><th class="n">Tuần này</th><th class="n">Tuần trước</th><th class="n">Đổi</th></tr>' + r.traffic.map(t => `<tr><td>${esc(t.label)}</td><td class="n">${nf(t.this)}</td><td class="n">${nf(t.prev)}</td><td class="n">${dl(t.delta)}</td></tr>`).join('');
-  $('#kShorts').innerHTML = '<tr><th>Short</th><th class="n">Ở lại xem</th><th class="n">Lần hiện</th><th class="n">View</th></tr>' + r.shorts.map(x => `<tr><td>${yt(x.id, x.title)}</td><td class="n">${stwPill(x.stw)}</td><td class="n">${nf(x.imp)}</td><td class="n">${nf(x.views)}</td></tr>`).join('');
-  $('#kAdvice').innerHTML = j.advice ? md(j.advice) : '<span class="empty">Chưa có lời khuyên.</span>';
-  $('#kIdeasCard').style.display = j.ideas ? '' : 'none'; $('#kIdeas').innerHTML = j.ideas ? md(j.ideas) : '';
-}
-$('#kDay').onchange = e => loadKenh(e.target.value);
-$('#kRun').onclick = async () => { if (!confirm('Làm lại báo cáo? Tốn ~40 credit vidIQ + 1 lượt Claude, cần Chrome đang mở (tiện ích vidIQ). Chỉ chạy trên Mac.')) return;
-  const r = await fetch('/api/kenh/run', { method: 'POST' }).then(x => x.json()); if (r.err) alert(r.err); loadKenh(); };
 // ===== 🎬 PHIM =====
 let P = null, PL = null;
 // 🎞️ TẢI SẴN PHIM (anh 01/12 "xem đỡ lag"): lưu phim vào bộ nhớ trình duyệt (Cache Storage, sw.js phát lại + tua được) — chỉ ở link online (phim phát từ R2)

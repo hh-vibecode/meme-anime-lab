@@ -1,10 +1,10 @@
 // 🧪 LAB RIÊNG (anh 01/12) — chạy LOCAL trên máy anh: http://localhost:8790
 //   Windows: ELECTRON_RUN_AS_NODE=1 "D:/Microsoft VS Code/Code.exe" lab/server.js   ·   Mac: node lab/server.js
 //   tắt: ... lab/server.js --stop   (luật: tiến trình nền không dùng nữa thì tắt)
-// 3 phần: 📊 YouTube (báo cáo kênh) · 🎬 Phim (rạp Final Part 1 + tiến độ làm phim) · 🧪 Kho VFX (cảnh test, tiêu bản, kho khung VFX trên R2).
+// 2 phần (anh 07/12 bỏ tab YouTube / báo cáo kênh): 🎬 Phim (rạp Final Part 1 + tiến độ làm phim) · 🧪 Kho VFX (cảnh test, tiêu bản, kho khung VFX trên R2).
 // Thay Studio cũ của repo game (đã xoá: tab Trận đấu, Commenter vs 3 meme, leaderboard tự động).
 // NỐI VỚI GAME: repo game nằm CẠNH repo này (../chaos-battle-lab) — lab đọc thẳng: video/films.json (link phim), out/status (tiến độ xuất phim),
-//   out/bao-cao-kenh (báo cáo kênh, riêng tư), và mọi tài nguyên game qua /game/<đường dẫn> (ảnh meme, tiếng, cine-kit… để làm phim như cũ).
+//   và mọi tài nguyên game qua /game/<đường dẫn> (ảnh meme, tiếng, cine-kit… để làm phim như cũ).
 // Kho VFX: file ở D:\meme-anime-lab-videos\kho-vfx\<id>\ (máy đang giữ) hoặc Cloudflare R2 bucket kho-vfx (riêng tư, link tạm 1 giờ qua chaos-battle-lab/tools/x/r2.js).
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
 const WIN = process.platform === 'win32', HOME = os.homedir(), PORT = 8790;
@@ -67,21 +67,6 @@ http.createServer(async (req, res) => {
     if (u.pathname === '/api/r2-usage') { if (!R2.ok) return send(res, 200, { ok: false });
       if (!R2c || Date.now() - R2c.at > 300000 || q.f) R2c = await R2.usage(); return send(res, 200, { ok: true, ...R2c }); }
     if (u.pathname === '/api/vfx') { const d = readJ(path.join(LAB, 'danh-muc.json')) || {}; return send(res, 200, { test: withUrl(d.vfxTest), tieuBan: withUrl(d.vfxTieuBan), kho: kho(), r2: !!R2.ok, khoD: KHO_D }); }
-    // 📊 BÁO CÁO KÊNH (anh 29/11) — out/bao-cao-kenh/<ngày>/report.json + advice.md của repo game (riêng tư, gitignore)
-    if (u.pathname === '/api/kenh') {
-      const KD = path.join(GAME, 'out', 'bao-cao-kenh'); let days = []; try { days = fs.readdirSync(KD).filter(d => /^\d{4}-\d\d-\d\d$/.test(d) && fs.existsSync(path.join(KD, d, 'report.json'))).sort().reverse(); } catch (e) {}
-      const d = days.includes(q.d) ? q.d : days[0]; if (!d) return send(res, 200, { days });
-      const rd = f => { try { return fs.readFileSync(path.join(KD, d, f), 'utf8'); } catch (e) { return ''; } };
-      const j = readJ(path.join(SDIR, 'kenh.json')); let log = ''; try { log = fs.readFileSync(path.join(SDIR, 'kenh-run.log'), 'utf8').split('\n').slice(-30).join('\n'); } catch (e) {}
-      return send(res, 200, { days, d, report: readJ(path.join(KD, d, 'report.json')), advice: rd('advice.md'), ideas: rd('y-tuong.md'), run: { pid: j && j.pid, alive: !!(j && j.pid && alive(j.pid)), log } });
-    }
-    if (u.pathname === '/api/kenh/run' && req.method === 'POST') {   // làm lại báo cáo (vidIQ ~40 credit + lời khuyên) — tools/kenh/weekly.sh, CHỈ Mac
-      if (WIN) return send(res, 400, { err: 'Báo cáo kênh chỉ chạy trên Mac (cần Chrome + tiện ích vidIQ + Claude CLI).' });
-      const j = readJ(path.join(SDIR, 'kenh.json')); if (j && j.pid && alive(j.pid)) return send(res, 409, { err: 'báo cáo đang chạy (pid ' + j.pid + ')' });
-      fs.mkdirSync(SDIR, { recursive: true }); const fd = fs.openSync(path.join(SDIR, 'kenh-run.log'), 'w');
-      const ch = spawn('nice', ['-n', '10', '/bin/bash', 'tools/kenh/weekly.sh'], { cwd: GAME, detached: true, stdio: ['ignore', fd, fd] }); ch.unref();
-      fs.writeFileSync(path.join(SDIR, 'kenh.json'), JSON.stringify({ pid: ch.pid, started: Date.now() })); return send(res, 200, { pid: ch.pid });
-    }
     send(res, 404, 'không có', 'text/plain');
   } catch (e) { send(res, 500, { err: String(e.message || e) }); }
 }).listen(PORT, '127.0.0.1', () => { fs.writeFileSync(PIDF, String(process.pid)); console.log(`🧪 Lab: http://localhost:${PORT}  (tắt: lab/server.js --stop)`); });
