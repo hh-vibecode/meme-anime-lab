@@ -21,7 +21,7 @@ async function serveR2(req, env, key) {   // stream có Range (tua video)
   const rg = req.headers.get('range'), m = rg && rg.match(/bytes=(\d*)-(\d*)/);
   const opt = m ? { range: m[1] ? { offset: +m[1], ...(m[2] ? { length: +m[2] - +m[1] + 1 } : {}) } : { suffix: +m[2] } } : {};
   const o = await env.KHO.get(key, opt); if (!o) return new Response('không có', { status: 404 });
-  const h = new Headers(); o.writeHttpMetadata(h); h.set('etag', o.httpEtag); h.set('accept-ranges', 'bytes'); h.set('cache-control', 'private, max-age=3600');
+  const h = new Headers(); o.writeHttpMetadata(h); h.set('etag', o.httpEtag); h.set('accept-ranges', 'bytes'); h.set('cache-control', key.startsWith('phim/') ? 'private, max-age=31536000, immutable' : 'private, max-age=3600');   // (anh 08/12 "tăng tốc tải") phim/<id>-<mã>.mp4: mỗi bản 1 mã riêng → trình duyệt nhớ hẳn, xem lại không tải lại
   if (m && o.range) { const off = o.range.offset ?? (o.size - o.range.suffix), len = o.range.length ?? (o.size - off); h.set('content-range', `bytes ${off}-${off + len - 1}/${o.size}`); h.set('content-length', String(len)); return new Response(o.body, { status: 206, headers: h }); }
   h.set('content-length', String(o.size)); return new Response(o.body, { headers: h });
 }
@@ -38,6 +38,8 @@ async function usage(env) {   // dung lượng: đếm thẳng bucket · lượt
   } catch (e) { ops.err = 'chưa lấy được số Cloudflare: ' + String(e.message || e).slice(0, 80); }
   return { ok: true, online: true, exact: ops.a != null, bytes, files: objs.length, byPrefix: by, ops, month: start.slice(0, 7), free: { bytes: 10 * 1024 ** 3, a: 1e6, b: 1e7 }, cap: 5 * 1024 ** 3, at: Date.now() };
 }
+const MEM = {};   // (anh 08/12 "tăng tốc tải") nhớ tạm trong Worker 60s: danh sách phim GitHub + phim đã chép sang R2 → mở trang không phải đi hỏi lại mỗi lần
+const memo = async (k, fn) => { const c = MEM[k]; if (c && Date.now() - c.t < 60000) return c.v; const v = await fn(); MEM[k] = { t: Date.now(), v }; return v; };
 export default {
   async fetch(req, env) {
     const u = new URL(req.url), p = u.pathname;
@@ -52,8 +54,8 @@ export default {
     if (!(await authed(req, env))) return p.startsWith('/api/') || p.startsWith('/r2/') ? json({ err: 'chưa đăng nhập' }, 401) : LOGIN('');
     if (p === '/' ) { const o = await env.KHO.get('lab/index.html'); return new Response(o ? o.body : 'chưa đẩy lab lên', { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }); }
     if (p.startsWith('/r2/kho/') || p.startsWith('/r2/phim/')) return serveR2(req, env, decodeURIComponent(p.slice(4)));
-    const dm = () => r2json(env, 'lab/danh-muc.json'), films = () => fetch(env.GAME + 'video/films.json', { cf: { cacheTtl: 120 } }).then(r => r.json()).catch(() => ({}));
-    let PH = null; const phimR2 = async () => PH || (PH = new Set((await listAll(env, 'phim/')).map(o => o.key)));   // phim đã chép sang R2 (châu Á, gần VN) → ưu tiên hơn GitHub
+    const dm = () => r2json(env, 'lab/danh-muc.json'), films = () => memo('films', () => fetch(env.GAME + 'video/films.json', { cf: { cacheTtl: 120 } }).then(r => r.json()).catch(() => ({})));
+    let PH = null; const phimR2 = async () => PH || (PH = await memo('phimR2', async () => new Set((await listAll(env, 'phim/')).map(o => o.key))));   // phim đã chép sang R2 (châu Á, gần VN) → ưu tiên hơn GitHub
     const vurl = async (F, id) => { const v = F[id]; if (!v) return null; const k = `phim/${id}-${v.h}.mp4`; return (await phimR2()).has(k) ? '/r2/' + k : v.file; };
     const withUrl = async (l, F) => Promise.all((l || []).map(async x => ({ ...x, url: await vurl(F, x.id), at: F[x.id] ? F[x.id].at : null })));
     if (p === '/api/phim') { const [d, F] = await Promise.all([dm(), films()]); const noi = (d.phim && d.phim.noi) || {};

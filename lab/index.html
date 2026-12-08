@@ -88,7 +88,7 @@
           <img class="live" id="fLive" style="display:none"><pre class="log" id="fLog"></pre></div>
         <div class="card"><h2>Phim mới ra lò (trên máy này)</h2><div class="vids" id="pMoi"></div></div>
       </div>
-      <div class="player"><div class="card"><h2 id="pNow">Chọn phim đi anh</h2><video class="v" id="pV" controls playsinline></video><p class="sub" id="pDesc"></p></div></div>
+      <div class="player"><div class="card"><h2 id="pNow">Chọn phim đi anh</h2><video class="v" id="pV" controls playsinline preload="auto"></video><p class="sub" id="pDesc"></p></div></div>
     </div>
   </section>
   <!-- 🧪 KHO VFX -->
@@ -132,7 +132,8 @@ async function loadPhim() {
   const can = 'caches' in window && P.muc.some(x => (x.url || '').startsWith('/r2/')); $('#pCacheRow').style.display = can ? '' : 'none'; const done = can ? await cachedSet() : new Set();
   $('#pList').innerHTML = P.muc.map(x => card(x, `<div class="meta"><span>${x.dur ? Math.round(x.dur) + 's' : ''}</span>${can ? cacheBtn(x, done) : ''}${x.list ? `<span class="pill b">nối ${x.list.length} phần</span>` : x.url ? '' : '<span class="pill r">chưa xuất</span>'}</div>`)).join('');
   $('#pList').querySelectorAll('.item').forEach(el => el.onclick = () => { const x = P.muc.find(m => m.id === el.dataset.id); if (!x.url && !x.list) return; PL = x.list ? x.list.slice() : null;
-    $('#pList').querySelectorAll('.item').forEach(e => e.classList.toggle('on', e === el)); $('#pNow').textContent = x.name; $('#pDesc').textContent = x.desc; $('#pV').src = PL ? PL.shift() : x.url; $('#pV').play(); });
+    $('#pList').querySelectorAll('.item').forEach(e => e.classList.toggle('on', e === el)); $('#pNow').textContent = x.name; $('#pDesc').textContent = x.desc; $('#pV').src = PL ? PL.shift() : x.url; $('#pV').play();
+    if (PL && PL.length && 'caches' in window) (async () => { try { const c = await caches.open('lab-phim'); for (const u of PL.slice()) if (u.startsWith('/r2/') && !(await c.match(u))) { try { await c.add(u); } catch (e) {} } } catch (e) {} })(); });   // (anh 08/12 "tăng tốc tải") phim nối nhiều phần: tải trước LẦN LƯỢT mọi phần sau → chuyển phần không chờ
   $('#pList').querySelectorAll('[data-cache]').forEach(b => b.onclick = async e => { e.stopPropagation(); const x = P.muc.find(m => m.id === b.dataset.cache); b.textContent = 'đang tải…'; await cacheFilm(x); loadPhim(); });
   $('#pMoi').innerHTML = P.moi.length ? P.moi.map(x => `<a href="#" data-p="${esc(x.p)}"><span>${esc(x.name)}</span><small>${(x.size / 1048576).toFixed(0)} MB · ${new Date(x.mt).toLocaleString('vi')}</small></a>`).join('') : '<span class="empty"><img src="/game/assets/avatars/cryingcat/avatarUrl.webp" alt="">Chưa có phim nào ra lò trên máy này.</span>';
   $('#pMoi').querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); PL = null; $('#pNow').textContent = a.textContent; $('#pDesc').textContent = ''; $('#pV').src = '/file?p=' + encodeURIComponent(a.dataset.p); $('#pV').play(); });
