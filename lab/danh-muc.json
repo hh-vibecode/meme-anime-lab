@@ -6,9 +6,9 @@
    {
     "id": "fin1full",
     "ic": "🎞️",
-    "name": "Full episode · Final Part 1",
+    "name": "Full episode · Final Part 1 (edited, music)",
     "desc": "The whole episode in one go: Friend returns, the Meowkatsuki on the rooftop, the guardians land, and Chill Guy meets Gojo, four fights joined end to end, Gojo vs Pain, and the betrayal that ends it. (16:9)",
-    "dur": 359.3
+    "dur": 364.4
    },
    {
     "id": "fin1",
@@ -65,27 +65,9 @@
     "name": "Ending · The betrayal",
     "desc": "Pain is left gasping while Gojo gathers three purple orbs above his head, until a red lightsaber runs him through from behind. as his top half falls away Catvader is standing right behind him. Catvader senses Buff Doge coming and raises a Force shield, but the Haki punch shatters it and sends him flying next to Pain; Ninja Cat summons the demon legion, Friend tears through the clouds and hangs over the battlefield, and Chill Guy, alone, erupts in a black and red rage. To be continued. (16:9)",
     "dur": 59.3
-   },
-   {
-    "id": "fin1tr",
-    "ic": "📱",
-    "name": "Trailer 9:16",
-    "desc": "Vertical teaser: Friend rises over the city, Banana Cat screams, the Meowkatsuki step into the light.",
-    "dur": 18
    }
   ],
-  "noi": {
-   "fin1full": [
-    "fin1",
-    "fin1c5",
-    "fin1c6",
-    "fin1f2",
-    "fin1f3",
-    "fin1f1",
-    "fin1c4",
-    "fin1c7"
-   ]
-  }
+  "noi": {}
  },
  "vfxTest": [
   {
