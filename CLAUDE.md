@@ -9,8 +9,9 @@ Thư mục trên máy: `0.van-phong-ao/meme-anime-lab`, nằm CẠNH `0.van-phon
 Repo này giờ là LAB RIÊNG của anh: game (`chaos-battle-lab`) CHỈ CÒN ĐÁNH NHAU, mọi thứ phim + VFX Lab chuyển sang đây.
 - Chạy: Windows `ELECTRON_RUN_AS_NODE=1 "D:/Microsoft VS Code/Code.exe" lab/server.js` · Mac `node lab/server.js` → http://localhost:8790 · tắt `lab/server.js --stop`
   (luật: tiến trình nền không dùng nữa thì tắt).
-- 2 tab (anh 07/12 BỎ tab YouTube + báo cáo kênh hằng tuần, không dùng nữa):
+- 3 tab (anh 07/12 BỎ tab YouTube + báo cáo kênh hằng tuần, không dùng nữa):
   **Phim** (rạp Final Part 1 + tiến độ xuất phim + phim vừa xuất) · **Kho VFX** (cảnh test, tiêu bản cutscene đã duyệt, kho khung VFX cắt từ video mẫu).
+  · **Kho Sound** (anh 12/12: mọi tiếng của game, có tên — riêng từng meme · dùng chung theo nhóm hiệu ứng; đọc `/game/assets/audio/kho-sound.json`, danh mục sinh ở repo game bằng `tools/x/sfx-catalog.js && tools/x/kho-sound.js`).
 - NỐI VỚI GAME: lab tự tìm repo game (`GAME_DIR` → nằm cạnh repo này → `~/Projects/chaos-battle-lab`), đọc thẳng `video/films.json`, `out/status/film.json`,
   và mọi tài nguyên game qua `/game/<đường dẫn>` (ảnh meme, tiếng, cine-kit). LÀM PHIM VẪN BẰNG CÔNG CỤ TRONG REPO GAME (render-cine, film-video, lab-video…) như cũ.
 - Danh mục: `lab/danh-muc.json` (phim / vfxTest / vfxTieuBan — mục mới = 1 dòng; video lấy theo id trong films.json; `phim.noi` = tập nối nhiều phần).

@@ -64,6 +64,22 @@
   @keyframes shake { 0%,100%{transform:rotate(1deg)} 50%{transform:rotate(-2deg)} }
   .r2 .tip { display:none; position:absolute; top:110%; right:0; width:340px; white-space:normal; background:#fffdf3; border:3px solid #000; border-radius:12px; padding:10px 12px; box-shadow:5px 5px 0 #000; font-weight:600; line-height:1.5; z-index:9; }
   .r2:hover .tip { display:block; }
+  /* 🔊 KHO SOUND */
+  .sbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:16px; }
+  .sbar input { flex:1; min-width:240px; background:#fffdf3; color:#000; border:3px solid #000; border-radius:12px; padding:8px 12px; font:inherit; font-weight:700; box-shadow:3px 3px 0 #000; }
+  details.sg { background:#22222b; border:3px solid #000; border-radius:12px; margin:0 0 10px; box-shadow:3px 3px 0 #000; }
+  details.sg > summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; padding:7px 12px; font-family:var(--meme); font-size:18px; letter-spacing:.4px; text-transform:uppercase; }
+  details.sg > summary::-webkit-details-marker { display:none; }
+  details.sg > summary img { width:34px; height:34px; border-radius:9px; border:2px solid #000; object-fit:cover; background:#fff; }
+  details.sg > summary .n { margin-left:auto; font-family:Mont,sans-serif; font-size:12px; color:var(--mu); font-weight:800; }
+  details.sg[open] > summary { border-bottom:2px dashed #3a3a48; }
+  .snd { display:grid; grid-template-columns:34px 1fr auto auto; gap:10px; align-items:center; padding:6px 12px; border-bottom:1px solid #2c2c38; }
+  .snd:last-child { border-bottom:0; } .snd:hover { background:#2a2a35; } .snd.on { background:#3a3420; }
+  .snd button { width:30px; height:30px; padding:0; border-radius:50%; font-size:13px; box-shadow:2px 2px 0 #000; }
+  .snd .t b { display:block; font-weight:800; } .snd .t small { color:var(--mu); font-size:11px; }
+  .snd code { font:12px ui-monospace,Menlo,monospace; background:#0d0d12; color:var(--ac); border:1.5px solid #000; border-radius:6px; padding:2px 7px; cursor:copy; }
+  .snd .d { color:var(--mu); font-size:12px; min-width:42px; text-align:right; }
+  .sgrid { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; } @media (max-width:1100px){ .sgrid { grid-template-columns:1fr; } }
 
 </style>
 </head>
@@ -73,6 +89,7 @@
   <div class="tabs">
     <div class="tab" data-k="phim"><img src="/game/assets/avatars/popcat/avatarUrl.webp" alt="">Phim</div>
     <div class="tab" data-k="vfx"><img src="/game/assets/avatars/gigachadcat/avatarUrl.webp" alt="">Kho VFX</div>
+    <div class="tab" data-k="snd"><img src="/game/assets/avatars/bongocat/avatarUrl.webp" alt="">Kho Sound</div>
   </div>
   <div class="ticker"><span id="tick"></span></div>
   <div class="r2" id="r2" title="" style="display:none"><img src="/game/assets/avatars/breadcat/avatarUrl.png" alt=""><div class="m" id="r2m"></div><div class="tip" id="r2tip"></div></div>
@@ -104,13 +121,19 @@
         <video class="v" id="vV" controls loop playsinline></video><p class="sub" id="vDesc"></p></div></div>
     </div>
   </section>
+  <!-- 🔊 KHO SOUND (anh 12/12): mọi tiếng của game — riêng từng meme · dùng chung theo nhóm hiệu ứng. Danh mục sinh ở repo game: tools/x/kho-sound.js → assets/audio/kho-sound.json -->
+  <section id="s-snd">
+    <div class="sbar"><input id="sQ" placeholder="Tìm tiếng: tên, mã (vd punch, nổ, cy_), tên meme…" autocomplete="off"><span class="sub" id="sSum"></span></div>
+    <div class="card"><img class="peek" src="/game/assets/avatars/boxingcat/avatarUrl.webp" alt=""><h2>Tiếng dùng chung · hiệu ứng</h2><div class="sub" style="margin:-6px 0 10px">Va chạm, nổ, vỡ, vút… — meme nào cũng dùng được (luật game: không mượn tiếng SIGNATURE của meme khác).</div><div id="sChung"></div></div>
+    <div class="card"><img class="peek" src="/game/assets/avatars/popcat/avatarUrl.webp" alt=""><h2>Tiếng riêng từng meme</h2><div class="sub" style="margin:-6px 0 10px">Tiếng meme viral / chiêu riêng — của meme nào để meme đó.</div><div class="sgrid" id="sMeme"></div></div>
+  </section>
 </main>
 <script>
 const $ = s => document.querySelector(s), api = u => fetch(u).then(r => r.json());
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-let tab = localStorage.getItem('labTab'); if (tab !== 'phim' && tab !== 'vfx') tab = 'phim';   // (anh 07/12) bỏ tab YouTube
+let tab = localStorage.getItem('labTab'); if (!['phim', 'vfx', 'snd'].includes(tab)) tab = 'phim';   // (anh 07/12) bỏ tab YouTube · (anh 12/12) thêm Kho Sound
 function show() { document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.k === tab)); document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 's-' + tab));
-  if (tab === 'phim') loadPhim(); if (tab === 'vfx') loadVfx(); }
+  if (tab === 'phim') loadPhim(); if (tab === 'vfx') loadVfx(); if (tab === 'snd') loadSnd(); }
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => { tab = t.dataset.k; localStorage.setItem('labTab', tab); show(); });
 const card = (x, extra) => `<div class="item" data-id="${esc(x.id)}"><b>${esc(x.ic || '')} ${esc(x.name || x.ten)}</b>${extra || ''}<p>${esc(x.desc || x.chat || '')}</p></div>`;
 // ===== 🎬 PHIM =====
@@ -164,6 +187,21 @@ function pickVfx(el) { document.querySelectorAll('#s-vfx .item').forEach(e => e.
   if (k) { cur = k; $('#vSw').style.display = k.src['plate.mp4'] ? '' : 'none'; playKho('cat.mp4'); } else { cur = null; $('#vSw').style.display = 'none'; $('#vV').src = x.url || ''; if (x.url) $('#vV').play(); } }
 function playKho(f) { if (!cur || !cur.src[f]) return; document.querySelectorAll('#vSw button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); $('#vV').src = cur.src[f]; $('#vV').play(); }
 document.querySelectorAll('#vSw button').forEach(b => b.onclick = () => playKho(b.dataset.f));
+// ===== 🔊 KHO SOUND =====
+let S = null; const sAu = new Audio(); sAu.preload = 'none';
+const sRow = t => `<div class="snd" data-f="${esc(t.file)}"><button title="nghe">▶</button><div class="t"><b>${esc(t.ten)}</b><small>${esc([t.loai, t.phu].filter(Boolean).join(' · '))}</small></div><code title="bấm để chép mã">${esc(t.k)}</code><span class="d">${t.dai ? t.dai.toFixed(2) + 's' : ''}</span></div>`;
+const sBox = (head, L, open) => `<details class="sg"${open ? ' open' : ''}><summary>${head}<span class="n">${L.length} tiếng</span></summary>${L.map(sRow).join('')}</details>`;
+async function loadSnd() { if (!S) S = await api('/game/assets/audio/kho-sound.json?t=' + Math.floor(Date.now() / 600000)).catch(() => null); if (!S) { $('#sSum').textContent = 'chưa đọc được danh mục (assets/audio/kho-sound.json ở repo game)'; return; } drawSnd(); }
+function drawSnd() { const q = $('#sQ').value.trim().toLowerCase(), hit = t => !q || (t.ten + ' ' + t.k + ' ' + (t.loai || '') + ' ' + (t.phu || '')).toLowerCase().includes(q);
+  let n = 0; const C = S.chung.map(c => { const L = c.tieng.filter(hit); n += L.length; return L.length ? sBox(`<span style="font-size:22px">${c.ic}</span>${esc(c.ten)}`, L, !!q) : ''; }).join('');
+  const M = S.meme.map(m => { const L = (q && m.ten.toLowerCase().includes(q)) ? m.tieng : m.tieng.filter(hit); n += L.length; return L.length ? sBox(`${m.avatar ? `<img src="/game/${esc(m.avatar)}" alt="" loading="lazy">` : ''}${esc(m.ten)}`, L, !!q) : ''; }).join('');
+  $('#sChung').innerHTML = C || '<span class="empty">Không có tiếng nào khớp.</span>'; $('#sMeme').innerHTML = M || '<span class="empty">Không có tiếng nào khớp.</span>';
+  $('#sSum').textContent = (q ? `${n} tiếng khớp · ` : '') + `tổng ${S.tong} tiếng · cập nhật ${S.ngay}`;
+  document.querySelectorAll('#s-snd .snd').forEach(el => { el.querySelector('button').onclick = () => playSnd(el); el.querySelector('code').onclick = e => { navigator.clipboard && navigator.clipboard.writeText(e.target.textContent); e.target.textContent = 'đã chép ✓'; setTimeout(() => drawSnd(), 700); }; }); }
+function playSnd(el) { const f = '/game/' + el.dataset.f, same = sAu.dataset.f === f && !sAu.paused; document.querySelectorAll('#s-snd .snd').forEach(e => { e.classList.remove('on'); e.querySelector('button').textContent = '▶'; });
+  if (same) { sAu.pause(); return; } sAu.dataset.f = f; sAu.src = f; sAu.currentTime = 0; sAu.play().catch(() => {}); el.classList.add('on'); el.querySelector('button').textContent = '■';
+  sAu.onended = () => { el.classList.remove('on'); el.querySelector('button').textContent = '▶'; }; }
+$('#sQ').oninput = () => S && drawSnd();
 const QUIP = ['Stonks chỉ lên khi ở lại xem ≥ 72%', 'Huh? Cat.exe đã ngừng hoạt động… à không, vẫn chạy', 'Gigacat không cần hiệu ứng, hiệu ứng cần Gigacat', 'This is fine. Render chạy, quạt máy kêu.',
   'Pop Cat mở miệng = 1 view', 'Chill Guy: deadline là gì?', 'Impact frame: 1 khung, nhớ cả đời', 'Bánh mì Bread Cat nở 10 GB miễn phí trên R2', 'Mỗi meme 1 VFX riêng — YouTube ghét đồ lặp',
   'Video dưới 30s thôi anh nhé', 'Đánh nhau ở game, nấu phim ở lab'];
