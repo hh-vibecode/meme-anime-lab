@@ -112,9 +112,10 @@
   <section id="s-vfx">
     <div class="two">
       <div>
-        <div class="card"><img class="peek" src="/game/assets/avatars/huhcat/avatarUrl.webp" alt=""><h2>Cảnh test · chờ anh duyệt</h2><div class="grid3" id="vTest"></div></div>
-        <div class="card"><img class="peek" src="/game/assets/avatars/boxingcat/avatarUrl.webp" alt=""><h2>Tiêu bản đã duyệt · đang chạy trong game</h2><div class="grid3" id="vTb"></div></div>
-        <div class="card"><img class="peek" src="/game/assets/avatars/gigachadcat/avatarUrl.webp" alt=""><h2>Kho khung VFX · cắt từ video mẫu</h2><div class="sub" id="vKhoSub" style="margin-bottom:8px"></div><div class="grid3" id="vKho"></div></div>
+        <div class="row vsub" id="vSub" style="margin-bottom:16px"><button data-v="test">Cảnh test <span id="nTest"></span></button><button data-v="tb">Tiêu bản đã duyệt <span id="nTb"></span></button><button data-v="kho">Kho khung VFX <span id="nKho"></span></button></div>
+        <div class="card" data-v="test"><img class="peek" src="/game/assets/avatars/huhcat/avatarUrl.webp" alt=""><h2>Cảnh test · chờ anh duyệt</h2><div class="grid3" id="vTest"></div></div>
+        <div class="card" data-v="tb"><img class="peek" src="/game/assets/avatars/boxingcat/avatarUrl.webp" alt=""><h2>Tiêu bản đã duyệt · đang chạy trong game</h2><div class="grid3" id="vTb"></div></div>
+        <div class="card" data-v="kho"><img class="peek" src="/game/assets/avatars/gigachadcat/avatarUrl.webp" alt=""><h2>Kho khung VFX · cắt từ video mẫu</h2><div class="sub" id="vKhoSub" style="margin-bottom:8px"></div><div class="grid3" id="vKho"></div></div>
       </div>
       <div class="player"><div class="card"><h2 id="vNow">Chọn 1 hiệu ứng</h2>
         <div class="row" id="vSw" style="margin-bottom:8px;display:none"><button data-f="cat.mp4">Đoạn cắt gốc</button><button data-f="plate.mp4">Bản máy xoá nhân vật</button></div>
@@ -180,7 +181,11 @@ async function loadVfx() {
   $('#vKhoSub').textContent = `${V.kho.length} đoạn · ${V.khoD ? 'file trên máy: ' + V.khoD : 'máy này không có file — xem qua R2'} · R2 ${V.r2 ? 'đã nối (bucket kho-vfx riêng tư)' : 'chưa có khoá trên máy này'}`;
   $('#vKho').innerHTML = V.kho.map(x => card(x, `<div class="meta"><span class="pill ${NHOM[x.nhom][0]}">${NHOM[x.nhom][1]}</span><span>${esc(x.doan)}</span></div>`)).join('');
   document.querySelectorAll('#s-vfx .item').forEach(el => el.onclick = () => pickVfx(el));
-}
+  $('#nTest').textContent = '(' + V.test.length + ')'; $('#nTb').textContent = '(' + V.tieuBan.length + ')'; $('#nKho').textContent = '(' + V.kho.length + ')'; vSub(); }
+// (anh 12/12 "nhiều rồi, tách 3 phần VFX ra riêng") — mỗi lúc chỉ hiện 1 phần: Cảnh test · Tiêu bản · Kho khung
+let vPart = localStorage.getItem('labVfx') || 'test';
+function vSub() { document.querySelectorAll('#vSub button').forEach(b => b.classList.toggle('on', b.dataset.v === vPart)); document.querySelectorAll('#s-vfx .card[data-v]').forEach(c => c.style.display = c.dataset.v === vPart ? '' : 'none'); }
+document.querySelectorAll('#vSub button').forEach(b => b.onclick = () => { vPart = b.dataset.v; localStorage.setItem('labVfx', vPart); vSub(); });
 function pickVfx(el) { document.querySelectorAll('#s-vfx .item').forEach(e => e.classList.toggle('on', e === el)); const id = el.dataset.id;
   const k = V.kho.find(m => m.id === id), x = k || V.test.find(m => m.id === id) || V.tieuBan.find(m => m.id === id);
   $('#vNow').textContent = x.name || x.ten; $('#vDesc').textContent = k ? `${k.nguon} · ${k.doan} · ${k.chat}` : x.desc;
