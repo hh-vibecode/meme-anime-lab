@@ -4,17 +4,21 @@
 //   node lab/studio.js nap "<tên phim>" <danh-sach.json>                      -> chia cảnh: [{id, nhom, so, ten, ke, tt: xong|dang|chua}] (mẫu: chaos-battle-lab/prompts/kich-ban/fin2-canh.json). Chạy lại = cập nhật chữ, giữ nguyên ảnh + video
 //   node lab/studio.js viec "Đang vẽ khung cảnh 1F"  |  viec ""              -> dòng nhấp nháy trên đầu: Claude đang làm gì (xong việc / hết phiên thì đặt rỗng)
 //   node lab/studio.js tt <canh> <xong|dang|chua>                             -> đổi trạng thái
+//   node lab/studio.js hoc <canh> <lo-1,ban-1,…>                           -> khai cảnh này học từ thẻ nào trong KHO CẢNH KEY (lab/canh-key.js). 🔒 Chưa khai thì KHÔNG đẩy được khung (trừ ảnh mẫu mau-*, khung phác phac-*)
 //   node lab/studio.js dua <canh> <mục> <ảnh | video .mp4> [--ten "Khung đầu"] [--ghi "Kling 4.5 · nháp 480p"] [--usd 0.29]            -> thêm BẢN MỚI của 1 mục (mục: dau, cuoi, clip…)
+//   node lab/studio.js ten <canh> <mục> "tên mới"                                            -> đổi tên mục (vd ghi rõ là bản cũ)
 //   node lab/studio.js duyet <canh> <mục> [bản]  ·  sua <canh> <mục> "lời anh" [bản]           -> ghi lại ý anh nói trong chat
 //   node lab/studio.js xoa <canh>                                                              -> xoá cảnh + file của cảnh
 const fs = require('fs'), path = require('path'), os = require('os');
 const GAME = [process.env.GAME_DIR, ...['chaos-battle-lab', '#chaos-battle-lab'].flatMap(n => [path.resolve(__dirname, '..', '..', n), path.join(os.homedir(), 'Projects', n)])].find(p => p && fs.existsSync(path.join(p, 'tools', 'x', 'r2.js')));
 const R2 = require(path.join(GAME, 'tools', 'x', 'r2.js')), a = process.argv.slice(2), opt = k => { const i = a.indexOf('--' + k); return i > 0 ? a[i + 1] : undefined; };
 const die = m => { console.log('❌ ' + m); process.exit(2); }; if (!R2.ok) die('máy này chưa có khoá R2');
+const KEY = require('./canh-key.js');
 const TMP = path.join(fs.existsSync('D:/tools/tmp') ? 'D:/tools/tmp' : os.tmpdir(), `studio-${process.pid}.json`);
 const get = async k => { const r = await fetch(R2.presign(k, 60)); if (r.status === 404) return null; if (!r.ok) throw new Error(k + ' → ' + r.status); return r.json(); };
 const put = async (k, v) => { fs.writeFileSync(TMP, JSON.stringify(v)); try { await R2.put(TMP, k); } finally { fs.unlinkSync(TMP); } };
 const CK = id => `studio/canh/${id}.json`, MA = /^[a-z0-9-]{1,40}$/, TEN = { dau: 'Khung đầu', cuoi: 'Khung cuối', clip: 'Clip' };
+const HANG = m => /^key-/.test(m.id) ? 0 : /^mau-/.test(m.id) ? 2 : 1; // key-01, key-02… lên đầu theo số, ảnh mẫu xuống cuối
 (async () => {
   const [cmd, id, x, f] = a;
   if (cmd === 'doc') { let usd = 0;
@@ -28,11 +32,13 @@ const CK = id => `studio/canh/${id}.json`, MA = /^[a-z0-9-]{1,40}$/, TEN = { dau
   if (!c) die('chưa có cảnh ' + id + ' (tạo bằng lệnh nap)');
   if (cmd === 'tt') { if (!['xong', 'dang', 'chua'].includes(x)) die('tt: xong | dang | chua'); c.tt = x; return put(CK(id), c); }
   if (cmd === 'xoa') { for (const o of await R2.list(`studio/tep/${id}/`)) await R2.rm(o.key); return R2.rm(CK(id)); }
+  if (cmd === 'hoc') { const L = (x || '').split(',').filter(Boolean), sai = L.filter(i => !KEY.T.some(t => t.id === i && !t.che)); if (!L.length || sai.length) die('thẻ không có: ' + sai.join(', ') + ' (xem: node lab/canh-key.js <loại>)'); c.hoc = L; return put(CK(id), c); }
   if (!MA.test(x || '')) die('thiếu mã mục (dau, cuoi, clip…)'); let m = c.muc.find(q => q.id === x);
-  if (cmd === 'dua') { if (!f || !fs.existsSync(f)) die('dua <canh> <mục> <file>'); if (!m) c.muc.push(m = { id: x, ten: TEN[x] || x, ban: [] }); if (opt('ten')) m.ten = opt('ten');
+  if (cmd === 'dua') { if (!f || !fs.existsSync(f)) die('dua <canh> <mục> <file>'); if (!/^(mau|phac)-/.test(x) && !(c.hoc || []).length) die('🔒 cảnh ' + id + ' chưa khai học từ mẫu nào. Chạy `node lab/canh-key.js <loại tình huống>`, MỞ ẢNH MẪU xem, rồi `studio.js hoc ' + id + ' <thẻ>`'); if (!m) c.muc.push(m = { id: x, ten: TEN[x] || x, ban: [] }); if (opt('ten')) m.ten = opt('ten'); c.muc.sort((p, q) => HANG(p) - HANG(q) || (HANG(p) ? 0 : p.id < q.id ? -1 : 1));
     const v = (m.ban.at(-1)?.v || 0) + 1, file = `${x}-v${v}${path.extname(f).toLowerCase()}`; await R2.put(f, `studio/tep/${id}/${file}`);
     m.ban.push({ v, file, at: Date.now(), ...(opt('ghi') ? { ghi: opt('ghi') } : {}), ...(opt('usd') ? { usd: +opt('usd') } : {}) }); return put(CK(id), c); }
+  if (cmd === 'ten') { if (!m || !f) die('ten <canh> <mục> "tên mới"'); m.ten = f; return put(CK(id), c); }
   if (cmd === 'duyet' || cmd === 'sua') { if (!m) die('không có mục ' + x); const v = cmd === 'duyet' ? f : a[4], b = v && !v.startsWith('--') ? m.ban.find(q => q.v === +v) : m.ban.at(-1); if (!b) die('không có bản này');
-    b.tt = cmd === 'duyet' ? 'ok' : 'sua'; if (cmd === 'sua') b.loi = f || ''; else { delete b.loi; for (const q of m.ban) if (q !== b && q.tt === 'ok') delete q.tt; } return put(CK(id), c); }
-  die('lệnh: doc | viec | nap | tt | dua | duyet | sua | xoa');
+    b.tt = cmd === 'duyet' ? 'ok' : 'sua'; if (cmd === 'sua') b.loi = f || ''; else { delete b.loi; for (const q of m.ban) if (q !== b && q.tt === 'ok') delete q.tt; } KEY.ghi({ ngay: new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10), canh: id, muc: x, v: b.v, ok: cmd === 'duyet' ? 1 : 0, ...(b.loi ? { loi: b.loi } : {}), hoc: c.hoc || [] }); return put(CK(id), c); }
+  die('lệnh: doc | viec | nap | tt | hoc | dua | ten | duyet | sua | xoa');
 })().catch(e => { console.log('❌ ' + e.message); process.exit(1); });
