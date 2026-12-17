@@ -94,6 +94,10 @@
   @media (max-width:900px){ .sw { grid-template-columns:1fr; } .sl { position:static; max-height:230px; } }
   .kh { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(480px,100%),1fr)); gap:18px; align-items:start; } .kh img, .kh video { width:100%; display:block; border-radius:10px; border:3px solid #000; background:#000; } .kh img { cursor:zoom-in; }
   .kh .hd { min-height:30px; display:flex; gap:8px; align-items:center; margin-bottom:8px; font-weight:800; } .kh .hd .sp { flex:1; } .kh .hd button { padding:1px 9px; font-size:12px; box-shadow:2px 2px 0 #000; } .kh .gc { margin-top:8px; font-size:13px; color:var(--mu); }
+  .khp { border-top:1px solid rgba(255,255,255,.12); padding:12px 0; } .khp:first-of-type { border-top:0; padding-top:0; } .khp .t { font-weight:800; display:flex; gap:10px; flex-wrap:wrap; align-items:center; } .khp .t .m { color:var(--mu); font-weight:600; font-size:13px; }
+  .khp .an { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:10px 0; } .khp .an figure { margin:0; width:220px; } .khp .an img { width:100%; border-radius:8px; border:2px solid #000; cursor:zoom-in; display:block; } .khp .an figcaption { font-size:12px; color:var(--mu); margin-top:3px; } .khp .an .mui { font-size:26px; font-weight:800; color:var(--ac); }
+  .sl details.xo summary { list-style:none; cursor:pointer; } .sl details.xo summary h4 { display:inline; } .sl details.xo { opacity:.75; } details.khp > summary { cursor:pointer; list-style:none; opacity:.7; }
+  .khp details summary { cursor:pointer; font-weight:700; color:var(--ac); } .khp pre { white-space:pre-wrap; font:13px/1.55 ui-monospace,Menlo,monospace; background:rgba(0,0,0,.35); padding:12px; border-radius:8px; margin:8px 0 0; max-height:460px; overflow:auto; } .khp .gc { font-size:13px; color:var(--mu); margin-top:6px; }
   #tZoom { display:none; position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.9); place-items:center; cursor:zoom-out; } #tZoom.on { display:grid; } #tZoom img { max-width:98vw; max-height:98vh; }
 
 </style>
@@ -235,13 +239,26 @@ function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw'
   const html = JSON.stringify([T.canh, tPhim, tId, tVer, T.viec]); if (html === tH) return; tH = html;   // không có gì mới thì không vẽ lại (đang xem video không bị ngắt)
   $('#tTop').innerHTML = ph.map(p => `<button data-p="${esc(p)}" class="${p === tPhim ? 'on' : ''}">${esc(p)}</button>`).join('') + `<span>${C.filter(x => x.tt === 'xong').length}/${C.length} cảnh hoàn thiện</span>` + (T.viec && T.viec.t ? `<span class="viec">${esc(T.viec.t)}</span>` : '');
   $('#tTop').querySelectorAll('button').forEach(b => b.onclick = () => { tPhim = b.dataset.p; localStorage.setItem('labStudio', tPhim); tId = null; tVe(); });
-  $('#tList').innerHTML = C.map((x, i) => (x.nhom && x.nhom !== (C[i - 1] || {}).nhom ? `<h4>${esc(x.nhom)}</h4>` : '') + `<div class="it ${x === c ? 'on' : ''}" data-c="${x.id}"><i class="${x.tt}"></i>${esc(x.so)} · ${esc(x.ten)}</div>`).join('');
+  // (anh 17/12) cảnh xong ẩn riêng xuống cuối, gom cảnh chưa làm 1 chỗ
+  const dong = x => `<div class="it ${x === c ? 'on' : ''}" data-c="${x.id}"><i class="${x.tt}"></i>${esc(x.so)} · ${esc(x.ten)}</div>`, nh = (t, L) => L.length ? `<h4>${t} (${L.length})</h4>` + L.map(dong).join('') : '';
+  const XO = C.filter(x => x.tt === 'xong');
+  $('#tList').innerHTML = nh('Đang làm', C.filter(x => x.tt === 'dang')) + nh('Chưa làm', C.filter(x => x.tt !== 'dang' && x.tt !== 'xong'))
+    + (XO.length ? `<details class="xo" ${XO.includes(c) ? 'open' : ''}><summary><h4>Đã xong (${XO.length}) ▾</h4></summary>${XO.map(dong).join('')}</details>` : '');
   $('#tList').querySelectorAll('.it').forEach(b => b.onclick = () => { tId = b.dataset.c; localStorage.setItem('labCanh', tId); tVe(); });
   const la = b => /\.mp4$/.test(b.file), o = m => { const key = c.id + '/' + m.id, b = m.ban.find(x => x.v === tVer[key]) || m.ban[m.ban.length - 1], src = `/r2/studio/tep/${c.id}/${esc(b.file)}`;
     return `<div><div class="hd">${esc(m.ten)}${b.tt ? `<span class="pill ${b.tt === 'ok' ? 'g' : 'r'}">${b.tt === 'ok' ? 'đã duyệt' : 'làm lại'}</span>` : ''}<span class="sp"></span>${m.ban.length > 1 ? m.ban.map(x => `<button data-k="${key}" data-v="${x.v}" class="${x === b ? 'on' : ''}">bản ${x.v}</button>`).join('') : ''}</div>`
-      + (la(b) ? `<video src="${src}" controls loop playsinline preload="metadata"></video>` : `<img src="${src}" alt="">`) + (b.loi ? `<div class="gc">${esc(b.loi)}</div>` : '') + '</div>'; };
+      + (la(b) ? `<video src="${src}" controls loop playsinline preload="metadata"></video>` : `<img src="${src}" alt="">`) + (b.ghi ? `<div class="gc">${esc(b.ghi)}</div>` : '') + (b.loi ? `<div class="gc">${esc(b.loi)}</div>` : '') + '</div>'; };
   const khoi = (ten, M) => `<div class="card"><h3>${ten}</h3>${M.length ? `<div class="kh">${M.map(o).join('')}</div>` : '<span class="sub">Chưa có.</span>'}</div>`, s = TT[c.tt] || TT.chua;
-  $('#tDet').innerHTML = `<div class="ct"><h2 class="cap">${esc(c.so)}. ${esc(c.ten)}</h2><span class="pill ${s[1]}">${s[0]}</span></div><div class="card"><h3>Nội dung</h3><p class="ke">${esc(c.ke || '')}</p></div>` + khoi('Khung ảnh', c.muc.filter(m => !la(m.ban[0]))) + khoi('Video', c.muc.filter(m => la(m.ban[0])));
+  const KT = { chua: ['Chưa làm', ''], cho: ['Chờ anh duyệt', 'y'], dang: ['Đang tạo', 'y'], xong: ['Xong', 'g'], loai: ['Loại', 'r'] }, anh = id => { const m = c.muc.find(q => q.id === id); if (!m) return ''; const b = m.ban[m.ban.length - 1];
+    return /\.mp4$/.test(b.file) ? '' : `<figure><img src="/r2/studio/tep/${c.id}/${esc(b.file)}" alt=""><figcaption>${esc(m.ten)}</figcaption></figure>`; };
+  const khb = k => `<div class="gc">${k.giay ? esc(k.giay) + 's' : ''}${k.model ? ' · ' + esc(k.model) : ''}${k.usd ? ' · $' + (+k.usd).toFixed(2) : ''}</div>`
+    + `<div class="an">${anh(k.dau)}${k.dau && k.cuoi ? '<span class="mui">→</span>' : ''}${anh(k.cuoi)}${(k.anh || []).length ? '<span class="mui">+</span>' + k.anh.map(anh).join('') : ''}</div>`
+    + (k.cau ? `<details><summary>Câu lệnh gửi model</summary><pre>${esc(k.cau)}</pre></details>` : '') + (k.ghi ? `<div class="gc">${esc(k.ghi)}</div>` : '');
+  const kh = (c.kh || []).length ? `<div class="card"><h3>Kế hoạch triển khai · storyboard + câu lệnh (${c.kh.length} cảnh nhỏ, ${c.kh.reduce((t, k) => t + (+k.giay || 0), 0)}s${c.kh.some(k => k.usd) ? ' · ~$' + c.kh.reduce((t, k) => t + (+k.usd || 0), 0).toFixed(2) : ''})</h3>` + [...c.kh.filter(k => !['xong', 'loai'].includes(k.tt)), ...c.kh.filter(k => ['xong', 'loai'].includes(k.tt))].map(k => { const q = KT[k.tt] || KT.chua, gon = ['xong', 'loai'].includes(k.tt);
+    const tt = `${esc(k.so || '')}. ${esc(k.ten || '')}<span class="pill ${q[1]}">${q[0]}</span>`;
+    if (gon) return `<details class="khp"><summary class="t">${tt}</summary>` + khb(k) + '</details>';
+    return `<div class="khp"><div class="t">${tt}</div>` + khb(k) + '</div>'; }).join('') + '</div>' : '';
+  $('#tDet').innerHTML = `<div class="ct"><h2 class="cap">${esc(c.so)}. ${esc(c.ten)}</h2><span class="pill ${s[1]}">${s[0]}</span></div><div class="card"><h3>Nội dung</h3><p class="ke">${esc(c.ke || '')}</p></div>` + kh + khoi('Khung ảnh', c.muc.filter(m => !la(m.ban[0]))) + khoi('Video', c.muc.filter(m => la(m.ban[0])));
   $('#tDet').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { tVer[b.dataset.k] = +b.dataset.v; tVe(); });
   $('#tDet').querySelectorAll('img').forEach(g => g.onclick = () => { $('#tZoom img').src = g.src; $('#tZoom').classList.add('on'); }); }
 $('#tZoom').onclick = () => $('#tZoom').classList.remove('on');
