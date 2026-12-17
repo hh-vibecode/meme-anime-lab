@@ -8,7 +8,7 @@
 //   node lab/studio.js dua <canh> <mục> <ảnh | video .mp4> [--ten "Khung đầu"] [--ghi "Kling 4.5 · nháp 480p"] [--usd 0.29]            -> thêm BẢN MỚI của 1 mục (mục: dau, cuoi, clip…)
 //   node lab/studio.js ten <canh> <mục> "tên mới"                                            -> đổi tên mục (vd ghi rõ là bản cũ)
 //   node lab/studio.js duyet <canh> <mục> [bản]  ·  sua <canh> <mục> "lời anh" [bản]           -> ghi lại ý anh nói trong chat
-//   node lab/studio.js xoa <canh>                                                              -> xoá cảnh + file của cảnh
+//   node lab/studio.js xoa <canh> <mục>  |  xoa <canh> --ca-canh                              -> xoá 1 mục | xoá cả cảnh + file (17/12: từng xoá nhầm cả cảnh 1G vì lệnh cũ bỏ qua <mục>)
 const fs = require('fs'), path = require('path'), os = require('os');
 const GAME = [process.env.GAME_DIR, ...['chaos-battle-lab', '#chaos-battle-lab'].flatMap(n => [path.resolve(__dirname, '..', '..', n), path.join(os.homedir(), 'Projects', n)])].find(p => p && fs.existsSync(path.join(p, 'tools', 'x', 'r2.js')));
 const R2 = require(path.join(GAME, 'tools', 'x', 'r2.js')), a = process.argv.slice(2), opt = k => { const i = a.indexOf('--' + k); return i > 0 ? a[i + 1] : undefined; };
@@ -31,6 +31,8 @@ const HANG = m => /^key-/.test(m.id) ? 0 : /^mau-/.test(m.id) ? 2 : 1; // key-01
   const c = await get(CK(id));
   if (!c) die('chưa có cảnh ' + id + ' (tạo bằng lệnh nap)');
   if (cmd === 'tt') { if (!['xong', 'dang', 'chua'].includes(x)) die('tt: xong | dang | chua'); c.tt = x; return put(CK(id), c); }
+  if (cmd === 'xoa' && x && !x.startsWith('--')) { const q = c.muc.find(k => k.id === x); if (!q) die('không có mục ' + x); for (const b of q.ban) await R2.rm(`studio/tep/${id}/${b.file}`); c.muc = c.muc.filter(k => k !== q); return put(CK(id), c); }
+  if (cmd === 'xoa' && x !== '--ca-canh') die('xoá CẢ CẢNH phải gõ rõ: xoa ' + id + ' --ca-canh   (xoá 1 mục: xoa ' + id + ' <mục>)');
   if (cmd === 'xoa') { for (const o of await R2.list(`studio/tep/${id}/`)) await R2.rm(o.key); return R2.rm(CK(id)); }
   if (cmd === 'hoc') { const L = (x || '').split(',').filter(Boolean), sai = L.filter(i => !KEY.T.some(t => t.id === i && !t.che)); if (!L.length || sai.length) die('thẻ không có: ' + sai.join(', ') + ' (xem: node lab/canh-key.js <loại>)'); c.hoc = L; return put(CK(id), c); }
   if (!MA.test(x || '')) die('thiếu mã mục (dau, cuoi, clip…)'); let m = c.muc.find(q => q.id === x);
