@@ -1,4 +1,5 @@
 # Meme Anime Lab — thư viện cảnh anime cho Meme Cinema
+🎬 (anh 17/12) ĐỤNG TỚI PHIM / CẢNH / KEY / CLIP AI → đọc "CHECK TRƯỚC KHI LÀM PHIM" (10 dòng) ở đầu `../chaos-battle-lab/CLAUDE.md` TRƯỚC.
 
 Làm việc bằng tiếng Việt, gọi người dùng là **anh** (anh Hải). Repo `hh-vibecode/meme-anime-lab` (CÔNG KHAI — anh chọn 9/11/2026), nhánh `main`.
 Thư mục trên máy: `0.van-phong-ao/meme-anime-lab`, nằm CẠNH `0.van-phong-ao/chaos-battle-lab` (repo game) — công cụ ở đây mượn `chaos-battle-lab/tools/x/cdp.js`.
