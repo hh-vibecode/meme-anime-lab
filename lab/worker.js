@@ -53,6 +53,8 @@ export default {
     }
     if (!(await authed(req, env))) return p.startsWith('/api/') || p.startsWith('/r2/') ? json({ err: 'chưa đăng nhập' }, 401) : LOGIN('');
     if (p === '/' ) { const o = await env.KHO.get('lab/index.html'); return new Response(o ? o.body : 'chưa đẩy lab lên', { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }); }
+    if (p.startsWith('/r2/studio/tep/')) return serveR2(req, env, decodeURIComponent(p.slice(4)));   // 🎬 tab Studio: chỉ hiện, Claude ghi bằng lab/studio.js
+    if (p === '/api/studio') { const L = await Promise.all((await listAll(env, 'studio/canh/')).map(o => r2json(env, o.key))); return json({ viec: await r2json(env, 'studio/viec.json'), canh: L.filter(Boolean).sort((x, y) => x.id < y.id ? -1 : 1) }); }
     if (p.startsWith('/r2/kho/') || p.startsWith('/r2/phim/')) return serveR2(req, env, decodeURIComponent(p.slice(4)));
     const dm = () => r2json(env, 'lab/danh-muc.json'), films = () => memo('films', () => fetch(env.GAME + 'video/films.json', { cf: { cacheTtl: 120 } }).then(r => r.json()).catch(() => ({})));
     let PH = null; const phimR2 = async () => PH || (PH = await memo('phimR2', async () => new Set((await listAll(env, 'phim/')).map(o => o.key))));   // phim đã chép sang R2 (châu Á, gần VN) → ưu tiên hơn GitHub
