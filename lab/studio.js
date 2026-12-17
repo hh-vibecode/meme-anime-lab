@@ -8,7 +8,7 @@
 //   node lab/studio.js dua <canh> <mục> <ảnh | video .mp4> [--ten "Khung đầu"] [--ghi "Kling 4.5 · nháp 480p"] [--usd 0.29]            -> thêm BẢN MỚI của 1 mục (mục: dau, cuoi, clip…)
 //   node lab/studio.js ten <canh> <mục> "tên mới"                                            -> đổi tên mục (vd ghi rõ là bản cũ)
 //   node lab/studio.js duyet <canh> <mục> [bản]  ·  sua <canh> <mục> "lời anh" [bản]           -> ghi lại ý anh nói trong chat
-//   node lab/studio.js kehoach <canh> <ke-hoach.json>                       -> (anh 17/12 "t cần kiểm soát prompt của m") KẾ HOẠCH TRIỂN KHAI cảnh: [{so, ten, giay, dau, cuoi, anh:[mục ảnh mẫu], model, usd, cau (câu lệnh ĐẦY ĐỦ), tt: chua|cho|dang|xong|loai, ghi}]
+//   node lab/studio.js kehoach <canh> <ke-hoach.json>                       -> (anh 17/12 "t cần kiểm soát prompt của m") PHÂN ĐOẠN 3–5s của cảnh nhỏ: [{so, ten, giay, keys:[mục key theo thứ tự], anh:[mục ảnh mẫu], video:mục clip đoạn, model, usd, cau (câu lệnh TIẾNG VIỆT anh duyệt), cau_en (bản tiếng Anh gửi model, dịch SAU khi anh duyệt), tt: chua|cho|dang|xong|loai, ghi}] (dau/cuoi cũ vẫn đọc được)
 //        dau / cuoi / anh = mã MỤC ảnh đã `dua` lên cảnh này (vd key-01, mau-giga). Đưa TRƯỚC khi tốn tiền tạo clip → anh xem câu lệnh + ảnh trên Lab rồi duyệt trong chat. Chạy lại = thay cả kế hoạch.
 //   node lab/studio.js xoa <canh> <mục>  |  xoa <canh> --ca-canh                              -> xoá 1 mục | xoá cả cảnh + file (17/12: từng xoá nhầm cả cảnh 1G vì lệnh cũ bỏ qua <mục>)
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -33,7 +33,7 @@ const HANG = m => /^key-/.test(m.id) ? 0 : /^mau-/.test(m.id) ? 2 : 1; // key-01
   const c = await get(CK(id));
   if (!c) die('chưa có cảnh ' + id + ' (tạo bằng lệnh nap)');
   if (cmd === 'kehoach') { if (!x || !fs.existsSync(x)) die('kehoach <canh> <file.json>'); const K = JSON.parse(fs.readFileSync(x, 'utf8')); if (!Array.isArray(K)) die('file phải là mảng cảnh nhỏ');
-    const co = new Set(c.muc.map(m => m.id)), thieu = K.flatMap(k => [k.dau, k.cuoi, ...(k.anh || [])]).filter(v => v && !co.has(v)); if (thieu.length) die('chưa dua ảnh: ' + [...new Set(thieu)].join(', '));
+    const co = new Set(c.muc.map(m => m.id)), thieu = K.flatMap(k => [k.dau, k.cuoi, ...(k.keys || []), ...(k.anh || []), k.video]).filter(v => v && !co.has(v)); if (thieu.length) die('chưa dua ảnh: ' + [...new Set(thieu)].join(', '));
     c.kh = K; c.khAt = Date.now(); return put(CK(id), c); }
   if (cmd === 'tt') { if (!['xong', 'dang', 'chua'].includes(x)) die('tt: xong | dang | chua'); c.tt = x; return put(CK(id), c); }
   if (cmd === 'xoa' && x && !x.startsWith('--')) { const q = c.muc.find(k => k.id === x); if (!q) die('không có mục ' + x); for (const b of q.ban) await R2.rm(`studio/tep/${id}/${b.file}`); c.muc = c.muc.filter(k => k !== q); return put(CK(id), c); }

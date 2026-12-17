@@ -10,8 +10,9 @@ Thư mục trên máy: `0.van-phong-ao/meme-anime-lab`, nằm CẠNH `0.van-phon
 Repo này giờ là LAB RIÊNG của anh: game (`chaos-battle-lab`) CHỈ CÒN ĐÁNH NHAU, mọi thứ phim + VFX Lab chuyển sang đây.
 - Chạy: Windows `ELECTRON_RUN_AS_NODE=1 "D:/Microsoft VS Code/Code.exe" lab/server.js` · Mac `node lab/server.js` → http://localhost:8790 · tắt `lab/server.js --stop`
   (luật: tiến trình nền không dùng nữa thì tắt).
-- 🎬 (anh 17/12) Tab **STUDIO** = màn hình THEO DÕI phim đang làm, anh CHỈ XEM (không ô nhập, không nút duyệt, không chọn model, không hiện tiền); bàn + chốt + duyệt đều trong CHAT.
-  Anh chốt kịch bản → Claude chia SẴN cả kịch bản thành cảnh (hoàn thiện / đang làm / chưa làm), mỗi cảnh 3 phần: nội dung chữ · khung ảnh · video. Làm xong phần nào ĐẨY LÊN NGAY (trang tự hiện sau ~10 giây), kèm dòng `viec` báo đang làm gì; hết phiên đặt `viec ""`. Lệnh: `lab/studio.js` (đầu file).
+- 🎬 TAB **STUDIO** — CHỐT 17/12 tối (anh: "t cần kiểm soát prompt của m", "khoa học, tối giản") — XEM `lab/STUDIO.md` (đủ mọi thứ về Lab: tầng cảnh, lệnh, trạng thái, quy trình duyệt, soát giao diện).
+  Tóm tắt: Kịch bản (phim) → CẢNH LỚN (`nhom`) → CẢNH NHỎ (1 mục Studio, vd `f2-1c`) → PHÂN ĐOẠN 3–5s (`studio.js kehoach`: keyframe theo thứ tự + ảnh mẫu + câu lệnh TIẾNG VIỆT cho anh duyệt, bản tiếng Anh dịch sau).
+  Claude chuẩn bị XONG HẾT mọi cảnh → anh + Claude duyệt từng cảnh trên Lab → anh bảo "làm video" → chạy clip 1 lượt. Anh chỉ XEM trên Lab, bàn + duyệt trong chat.
 - 🎴 (anh 17/12) KHO CẢNH KEY: `lab/canh-key.js <tình huống>` + `playbook/canh-key.json` = những gì anh đã dạy, xếp theo TÌNH HUỐNG, thẻ nào cũng trỏ tới ảnh mẫu. Tra + mở ảnh TRƯỚC khi vẽ key; `studio.js` chặn đẩy khung nếu cảnh chưa khai `hoc`. Anh gửi mẫu / duyệt / chê → thêm thẻ ngay trong phiên (lời duyệt / chê qua `duyet` / `sua` tự ghi vào `playbook/anh-cham.json`).
   CÒN PHẢI PHÂN TÍCH thành thẻ: ds-rengoku-akaza, fight-2, hxh-kurapika-uvogin, jjk-gojo-toji, jjk-todo-hanami, naruto-final-cr.
 - 4 tab: Studio · Phim · Kho VFX · Kho Sound (anh 07/12 BỎ tab YouTube + báo cáo kênh hằng tuần, không dùng nữa):
@@ -24,8 +25,7 @@ Repo này giờ là LAB RIÊNG của anh: game (`chaos-battle-lab`) CHỈ CÒN �
   Khoá R2: Windows `D:\tools\kho-vfx-r2.txt` · Mac `~/.config/chaos-battle-lab/kho-vfx-r2.txt` — KHÔNG in, KHÔNG commit. Máy chưa có khoá: lab vẫn chạy, chỉ không mở được kho qua R2.
 - Cần hiệu ứng trong kho cho meme nào: ANH BẢO → Claude nối sang game bằng lệnh (skill `ghep-canh` repo game + `KHO_VFX`). KHÔNG có nút tự động.
 - Video mẫu VFX anh gửi: ≤30s. Chỉ lấy cảnh giao tranh dồn dập / hiệu ứng đẹp (đoạn 2–10s quanh khung impact), bỏ cảnh thường, bỏ video kiến thức.
-- Giao diện kiểu MEME (anh 01/12: "hay ho, sáng tạo, meme hài hước"): thẻ truyện tranh viền đen lệch nghiêng, meme của game làm linh vật, chữ caption.
-  ⛔ Chữ tiêu đề dùng font **Anton** (`lab/fonts/`, OFL, đủ tiếng Việt) — KHÔNG dùng Impact (thiếu dấu tiếng Việt, anh đã nhắc). Chữ thường: Montserrat của game.
+- 🧹 GIAO DIỆN TỐI GIẢN (anh 17/12, THAY kiểu meme 01/12): nền phẳng, chữ hệ thống thường (đủ tiếng Việt), thẻ viền mảnh không bóng / không nghiêng, tab chữ gạch chân, 1 màu nhấn cho trạng thái; KHÔNG chữ chạy, đồng hồ, ảnh linh vật trang trí, mô tả dài trong thẻ. Khối CSS "GIAO DIỆN TỐI GIẢN" cuối `<style>` của `lab/index.html` đè kiểu cũ.
 
 ## ⚠️ ĐỌC TRƯỚC — luồng này dựng trên máy PC Windows (9/11/2026), anh dùng 1 PC + 1 Mac
 - Anh làm trên **2 máy: PC Windows + MacBook**, đẩy chung lên `main`. Đầu mỗi phiên: `git pull` repo này (và repo game nếu dựng phim).

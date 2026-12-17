@@ -98,8 +98,60 @@
   .khp .an { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:10px 0; } .khp .an figure { margin:0; width:220px; } .khp .an img { width:100%; border-radius:8px; border:2px solid #000; cursor:zoom-in; display:block; } .khp .an figcaption { font-size:12px; color:var(--mu); margin-top:3px; } .khp .an .mui { font-size:26px; font-weight:800; color:var(--ac); }
   .sl details.xo summary { list-style:none; cursor:pointer; } .sl details.xo summary h4 { display:inline; } .sl details.xo { opacity:.75; } details.khp > summary { cursor:pointer; list-style:none; opacity:.7; }
   .khp details summary { cursor:pointer; font-weight:700; color:var(--ac); } .khp pre { white-space:pre-wrap; font:13px/1.55 ui-monospace,Menlo,monospace; background:rgba(0,0,0,.35); padding:12px; border-radius:8px; margin:8px 0 0; max-height:460px; overflow:auto; } .khp .gc { font-size:13px; color:var(--mu); margin-top:6px; }
+  /* 🧹 (anh 17/12 "lộn xộn, nhiều chữ linh tinh") bỏ chữ chạy, đồng hồ, khung dung lượng, ảnh trang trí góc thẻ */
+  .ticker, #clock, header .r2, .card > img.peek { display:none !important; } header { justify-content:flex-start; gap:28px; }
+  /* 🎬 Studio: Kịch bản → Cảnh lớn → Cảnh nhỏ → Phân đoạn */
+  .sl .lon { margin:14px 0 4px; font-size:12px; color:var(--mu); font-weight:800; text-transform:uppercase; letter-spacing:.04em; } .sl .lon:first-child { margin-top:0; }
+  .sl details.xo { margin-top:18px; border-top:1px solid rgba(255,255,255,.12); padding-top:10px; opacity:.7; } .sl details.xo > summary { cursor:pointer; font-weight:800; color:var(--mu); font-size:13px; }
+  .bc { color:var(--mu); font-weight:700; font-size:13px; margin-bottom:4px; }
+  .pd { display:grid; grid-template-columns:170px minmax(0,1fr); gap:16px; padding:14px 0; border-top:1px solid rgba(255,255,255,.1); } .pd:first-of-type { border-top:0; padding-top:4px; }
+  .pd .nh { font-weight:800; } .pd .nh small { display:block; color:var(--mu); font-weight:600; font-size:12px; margin-top:4px; } .pd .nh .pill { margin-top:6px; display:inline-block; }
+  .kf { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .kf figure { margin:0; width:200px; } .kf figure.mau { width:110px; opacity:.85; } .kf img, .kf video { width:100%; display:block; border-radius:8px; border:2px solid #000; cursor:zoom-in; background:#000; }
+  .kf figcaption { font-size:11px; color:var(--mu); margin-top:3px; } .kf .mui { font-size:20px; font-weight:800; color:var(--ac); } .kf .sep { width:1px; align-self:stretch; background:rgba(255,255,255,.15); margin:0 6px; }
+  .pd details { margin-top:10px; } .pd details summary { cursor:pointer; font-weight:700; font-size:13px; color:var(--ac); } .pd pre { white-space:pre-wrap; font:12.5px/1.55 ui-monospace,Menlo,monospace; background:rgba(0,0,0,.35); padding:12px; border-radius:8px; margin:8px 0 0; max-height:420px; overflow:auto; }
+  .pd .gc, .sd .gc { font-size:12px; color:var(--mu); margin-top:6px; } details.gon > summary { cursor:pointer; font:800 15px Montserrat,sans-serif; color:var(--mu); }
   #tZoom { display:none; position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.9); place-items:center; cursor:zoom-out; } #tZoom.on { display:grid; } #tZoom img { max-width:98vw; max-height:98vh; }
 
+
+  /* ===== 🧹 GIAO DIỆN TỐI GIẢN (anh 17/12: "khoa học, tối giản, dễ nhìn, sửa cả app") — đè lên kiểu meme cũ ở trên ===== */
+  :root { --bg:#0f1013; --card:#16171c; --line:#26272e; --tx:#e9e9ee; --mu:#8b8d98; --ac:#f2c94c; --ok:#3ecf8e; --bad:#f2555a; }
+  body { font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); }
+  .cap, .card h2, header h1, details.sg > summary, .sd h3 { font-family:inherit !important; text-transform:none !important; -webkit-text-stroke:0 !important; text-shadow:none !important; letter-spacing:0 !important; transform:none !important; color:var(--tx); }
+  section.on { animation:none; } .tab.on img { animation:none; }
+  header { background:var(--bg); border-bottom:1px solid var(--line); padding:0 24px; height:54px; gap:32px; }
+  header .logo img, header h1 small, .tab img, details.sg > summary img, .empty img { display:none !important; }
+  header h1 { font-size:16px; font-weight:700; }
+  .tabs { gap:4px; margin-left:0; height:100%; }
+  .tab, .tab:nth-child(n) { transform:none !important; background:none; border:0; box-shadow:none; border-radius:0; padding:0 14px; height:100%; color:var(--mu); font-weight:600; border-bottom:2px solid transparent; }
+  .tab:hover { color:var(--tx); } .tab.on { background:none; color:var(--tx); border-bottom-color:var(--ac); }
+  main { padding:20px 24px 60px; max-width:1500px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:none; padding:16px 18px; margin-bottom:16px; }
+  .card h2 { font-size:15px !important; font-weight:700; margin:0 0 12px !important; }
+  .item, .item:nth-child(n) { transform:none !important; background:#1c1d23; color:var(--tx); border:1px solid var(--line); border-radius:8px; box-shadow:none; padding:10px 12px; }
+  .item:hover { border-color:#3a3c46; box-shadow:none; } .item.on { background:#1c1d23; border-color:var(--ac); }
+  .item b { font-weight:600; } .item p { display:none; } .item .meta { color:var(--mu); }
+  .pill, .pill.g, .pill.r, .pill.y, .pill.b { transform:none; border:0; border-radius:999px; padding:1px 8px; font-weight:600; font-size:11px; background:#2a2b33; color:var(--mu); }
+  .pill.g { background:rgba(62,207,142,.15); color:var(--ok); } .pill.r { background:rgba(242,85,90,.15); color:var(--bad); } .pill.y { background:rgba(242,201,76,.15); color:var(--ac); }
+  button, select, button.on { background:#1c1d23; color:var(--tx); border:1px solid var(--line); border-radius:6px; box-shadow:none; font-weight:600; padding:4px 10px; }
+  button:hover, button:active { transform:none; box-shadow:none; border-color:#3a3c46; } button.on { border-color:var(--ac); color:var(--ac); }
+  video.v, .kh img, .kh video, .kf img, .kf video, img.live { border:1px solid var(--line) !important; border-radius:6px; }
+  .bar { border:1px solid var(--line); height:8px; } .bar > i { background:var(--ac); }
+  pre.log { border:1px solid var(--line); }
+  .sbar input { background:#1c1d23; color:var(--tx); border:1px solid var(--line); border-radius:6px; box-shadow:none; font-weight:400; }
+  details.sg { background:var(--card); border:1px solid var(--line); border-radius:8px; box-shadow:none; }
+  details.sg > summary { font-size:14px !important; font-weight:600; padding:10px 14px; } details.sg[open] > summary { border-bottom:1px solid var(--line); }
+  .snd { border-bottom:1px solid var(--line); } .snd button { box-shadow:none; } .snd code { border:0; background:#0b0c0f; }
+  /* Studio */
+  .stop { font-weight:600; margin-bottom:14px; } .stop button { font-size:13px; }
+  .sw { grid-template-columns:250px minmax(0,1fr); gap:20px; }
+  .sl { padding:12px 8px !important; } .sl .it { font-size:13px; font-weight:500; padding:5px 8px; border-radius:6px; } .sl .it.on { background:#2a2b33; color:var(--tx); }
+  .sl .it i { width:7px; height:7px; border-width:1.5px; } .sl .it.on i { border-color:var(--mu); }
+  .sl .lon { font-size:11px; letter-spacing:.06em; padding:0 8px; }
+  .sd h2 { font-size:20px !important; font-weight:700; } .sd h3 { font-size:12px !important; font-weight:700; color:var(--mu) !important; text-transform:uppercase !important; letter-spacing:.06em !important; margin:0 0 10px !important; }
+  .sd .ke { font-size:14px; line-height:1.65; color:#cfd0d6; }
+  .pd { grid-template-columns:150px minmax(0,1fr); } .pd .nh { font-weight:600; font-size:13px; }
+  .kf figure { width:180px; } .kf figure.mau { width:96px; } .kf .mui { font-size:16px; color:var(--mu); }
+  .pd details summary, details.gon > summary { color:var(--mu) !important; font-size:12px !important; font-weight:600; }
 </style>
 </head>
 <body>
@@ -166,7 +218,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 const urlsOf = x => x.list || (x.url ? [x.url] : []);
 async function cachedSet() { try { const c = await caches.open('lab-phim'); return new Set((await c.keys()).map(r => new URL(r.url).pathname)); } catch (e) { return new Set(); } }
 const cacheBtn = (x, done) => { const u = urlsOf(x).filter(v => v.startsWith('/r2/')); if (!u.length) return ''; const ok = u.every(v => done.has(v));
-  return ok ? '<span class="pill g">đã tải sẵn</span>' : `<button data-cache="${esc(x.id)}" style="padding:1px 8px;font-size:11px;box-shadow:2px 2px 0 #000">tải sẵn</button>`; };
+  return ok ? '<span class="pill g">đã tải sẵn</span>' : `<button data-cache="${esc(x.id)}" style="padding:0 8px;font-size:11px">tải sẵn</button>`; };
 async function cacheFilm(x) { const c = await caches.open('lab-phim'), have = await cachedSet(); for (const u of urlsOf(x)) if (u.startsWith('/r2/') && !have.has(u)) { try { await c.add(u); } catch (e) {} } }
 $('#pCacheAll').onclick = async () => { const n = P.muc.length; let i = 0; for (const x of P.muc) { $('#pCacheMsg').textContent = `đang tải ${++i}/${n}…`; await cacheFilm(x); } $('#pCacheMsg').textContent = 'xong — xem không cần chờ'; loadPhim(); };
 $('#pCacheClear').onclick = async () => { await caches.delete('lab-phim'); $('#pCacheMsg').textContent = 'đã xoá phim tải sẵn'; loadPhim(); };
@@ -239,26 +291,30 @@ function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw'
   const html = JSON.stringify([T.canh, tPhim, tId, tVer, T.viec]); if (html === tH) return; tH = html;   // không có gì mới thì không vẽ lại (đang xem video không bị ngắt)
   $('#tTop').innerHTML = ph.map(p => `<button data-p="${esc(p)}" class="${p === tPhim ? 'on' : ''}">${esc(p)}</button>`).join('') + `<span>${C.filter(x => x.tt === 'xong').length}/${C.length} cảnh hoàn thiện</span>` + (T.viec && T.viec.t ? `<span class="viec">${esc(T.viec.t)}</span>` : '');
   $('#tTop').querySelectorAll('button').forEach(b => b.onclick = () => { tPhim = b.dataset.p; localStorage.setItem('labStudio', tPhim); tId = null; tVe(); });
-  // (anh 17/12) cảnh xong ẩn riêng xuống cuối, gom cảnh chưa làm 1 chỗ
-  const dong = x => `<div class="it ${x === c ? 'on' : ''}" data-c="${x.id}"><i class="${x.tt}"></i>${esc(x.so)} · ${esc(x.ten)}</div>`, nh = (t, L) => L.length ? `<h4>${t} (${L.length})</h4>` + L.map(dong).join('') : '';
-  const XO = C.filter(x => x.tt === 'xong');
-  $('#tList').innerHTML = nh('Đang làm', C.filter(x => x.tt === 'dang')) + nh('Chưa làm', C.filter(x => x.tt !== 'dang' && x.tt !== 'xong'))
-    + (XO.length ? `<details class="xo" ${XO.includes(c) ? 'open' : ''}><summary><h4>Đã xong (${XO.length}) ▾</h4></summary>${XO.map(dong).join('')}</details>` : '');
+  // 🎬 (anh 17/12) Kịch bản → Cảnh lớn (nhom) → Cảnh nhỏ (cảnh) → Phân đoạn 3–5s (c.kh). Cảnh xong ẩn xuống cuối, cảnh chưa xong gom theo cảnh lớn.
+  const dong = x => `<div class="it ${x === c ? 'on' : ''}" data-c="${x.id}"><i class="${x.tt}"></i>${esc(x.so)} · ${esc(x.ten)}</div>`;
+  const theoLon = L => { let h = '', g = null; for (const x of L) { if ((x.nhom || '') !== g) { g = x.nhom || ''; h += `<div class="lon">${esc(g || 'Khác')}</div>`; } h += dong(x); } return h; };
+  const CHUA = C.filter(x => x.tt !== 'xong'), XO = C.filter(x => x.tt === 'xong');
+  $('#tList').innerHTML = theoLon(CHUA) + (XO.length ? `<details class="xo" ${XO.includes(c) ? 'open' : ''}><summary>Đã xong (${XO.length})</summary>${theoLon(XO)}</details>` : '');
   $('#tList').querySelectorAll('.it').forEach(b => b.onclick = () => { tId = b.dataset.c; localStorage.setItem('labCanh', tId); tVe(); });
-  const la = b => /\.mp4$/.test(b.file), o = m => { const key = c.id + '/' + m.id, b = m.ban.find(x => x.v === tVer[key]) || m.ban[m.ban.length - 1], src = `/r2/studio/tep/${c.id}/${esc(b.file)}`;
+  const la = b => /\.mp4$/.test(b.file), moi = m => m.ban[m.ban.length - 1], src = b => `/r2/studio/tep/${c.id}/${esc(b.file)}`;
+  const o = m => { const key = c.id + '/' + m.id, b = m.ban.find(x => x.v === tVer[key]) || moi(m);
     return `<div><div class="hd">${esc(m.ten)}${b.tt ? `<span class="pill ${b.tt === 'ok' ? 'g' : 'r'}">${b.tt === 'ok' ? 'đã duyệt' : 'làm lại'}</span>` : ''}<span class="sp"></span>${m.ban.length > 1 ? m.ban.map(x => `<button data-k="${key}" data-v="${x.v}" class="${x === b ? 'on' : ''}">bản ${x.v}</button>`).join('') : ''}</div>`
-      + (la(b) ? `<video src="${src}" controls loop playsinline preload="metadata"></video>` : `<img src="${src}" alt="">`) + (b.ghi ? `<div class="gc">${esc(b.ghi)}</div>` : '') + (b.loi ? `<div class="gc">${esc(b.loi)}</div>` : '') + '</div>'; };
-  const khoi = (ten, M) => `<div class="card"><h3>${ten}</h3>${M.length ? `<div class="kh">${M.map(o).join('')}</div>` : '<span class="sub">Chưa có.</span>'}</div>`, s = TT[c.tt] || TT.chua;
-  const KT = { chua: ['Chưa làm', ''], cho: ['Chờ anh duyệt', 'y'], dang: ['Đang tạo', 'y'], xong: ['Xong', 'g'], loai: ['Loại', 'r'] }, anh = id => { const m = c.muc.find(q => q.id === id); if (!m) return ''; const b = m.ban[m.ban.length - 1];
-    return /\.mp4$/.test(b.file) ? '' : `<figure><img src="/r2/studio/tep/${c.id}/${esc(b.file)}" alt=""><figcaption>${esc(m.ten)}</figcaption></figure>`; };
-  const khb = k => `<div class="gc">${k.giay ? esc(k.giay) + 's' : ''}${k.model ? ' · ' + esc(k.model) : ''}${k.usd ? ' · $' + (+k.usd).toFixed(2) : ''}</div>`
-    + `<div class="an">${anh(k.dau)}${k.dau && k.cuoi ? '<span class="mui">→</span>' : ''}${anh(k.cuoi)}${(k.anh || []).length ? '<span class="mui">+</span>' + k.anh.map(anh).join('') : ''}</div>`
-    + (k.cau ? `<details><summary>Câu lệnh gửi model</summary><pre>${esc(k.cau)}</pre></details>` : '') + (k.ghi ? `<div class="gc">${esc(k.ghi)}</div>` : '');
-  const kh = (c.kh || []).length ? `<div class="card"><h3>Kế hoạch triển khai · storyboard + câu lệnh (${c.kh.length} cảnh nhỏ, ${c.kh.reduce((t, k) => t + (+k.giay || 0), 0)}s${c.kh.some(k => k.usd) ? ' · ~$' + c.kh.reduce((t, k) => t + (+k.usd || 0), 0).toFixed(2) : ''})</h3>` + [...c.kh.filter(k => !['xong', 'loai'].includes(k.tt)), ...c.kh.filter(k => ['xong', 'loai'].includes(k.tt))].map(k => { const q = KT[k.tt] || KT.chua, gon = ['xong', 'loai'].includes(k.tt);
-    const tt = `${esc(k.so || '')}. ${esc(k.ten || '')}<span class="pill ${q[1]}">${q[0]}</span>`;
-    if (gon) return `<details class="khp"><summary class="t">${tt}</summary>` + khb(k) + '</details>';
-    return `<div class="khp"><div class="t">${tt}</div>` + khb(k) + '</div>'; }).join('') + '</div>' : '';
-  $('#tDet').innerHTML = `<div class="ct"><h2 class="cap">${esc(c.so)}. ${esc(c.ten)}</h2><span class="pill ${s[1]}">${s[0]}</span></div><div class="card"><h3>Nội dung</h3><p class="ke">${esc(c.ke || '')}</p></div>` + kh + khoi('Khung ảnh', c.muc.filter(m => !la(m.ban[0]))) + khoi('Video', c.muc.filter(m => la(m.ban[0])));
+      + (la(b) ? `<video src="${src(b)}" controls loop playsinline preload="metadata"></video>` : `<img src="${src(b)}" alt="">`) + (b.loi ? `<div class="gc">${esc(b.loi)}</div>` : '') + '</div>'; };
+  const KT = { chua: ['Chưa làm', ''], cho: ['Chờ duyệt', 'y'], dang: ['Đang tạo', 'y'], xong: ['Xong', 'g'], loai: ['Loại', 'r'] };
+  const hinh = (id, mau) => { const m = c.muc.find(q => q.id === id); if (!m) return ''; const b = moi(m);
+    return `<figure class="${mau ? 'mau' : ''}">${la(b) ? `<video src="${src(b)}" controls loop playsinline preload="metadata"></video>` : `<img src="${src(b)}" alt="">`}<figcaption>${esc(m.ten)}</figcaption></figure>`; };
+  const PD = (c.kh || []).map(k => ({ ...k, keys: k.keys || [k.dau, k.cuoi].filter(Boolean) })), dung = new Set(PD.flatMap(k => [...k.keys, ...(k.anh || []), k.video].filter(Boolean)));
+  const pd = (k, i) => { const q = KT[k.tt] || KT.chua;
+    return `<div class="pd"><div class="nh">Đoạn ${esc(k.so || i + 1)}${k.ten ? ` · ${esc(k.ten)}` : ''}<small>${[k.giay ? esc(k.giay) + 's' : '', esc(k.model || ''), k.usd ? '$' + (+k.usd).toFixed(2) : ''].filter(Boolean).join(' · ')}</small><span class="pill ${q[1]}">${q[0]}</span></div><div>`
+      + `<div class="kf">${k.keys.map(id => hinh(id)).join('<span class="mui">→</span>')}${(k.anh || []).length ? '<span class="sep"></span>' + k.anh.map(id => hinh(id, 1)).join('') : ''}${k.video ? '<span class="sep"></span>' + hinh(k.video) : ''}</div>`
+      + (k.cau ? `<details><summary>Câu lệnh (tiếng Việt, anh duyệt)</summary><pre>${esc(k.cau)}</pre></details>` : '') + (k.cau_en ? `<details><summary>Bản tiếng Anh gửi model</summary><pre>${esc(k.cau_en)}</pre></details>` : '') + (k.ghi ? `<div class="gc">${esc(k.ghi)}</div>` : '') + '</div></div>'; };
+  const VID = c.muc.filter(m => la(m.ban[0]) && !dung.has(m.id)), ANH = c.muc.filter(m => !la(m.ban[0]) && !dung.has(m.id)), s = TT[c.tt] || TT.chua;
+  $('#tDet').innerHTML = `<div class="bc">${esc(c.nhom || '')}</div><div class="ct"><h2 class="cap">${esc(c.so)} · ${esc(c.ten)}</h2><span class="pill ${s[1]}">${s[0]}</span></div>`
+    + `<div class="card"><h3>Kịch bản</h3><p class="ke">${esc(c.ke || '')}</p></div>`
+    + (PD.length ? `<div class="card"><h3>Phân đoạn (${PD.length} đoạn · ${PD.reduce((t, k) => t + (+k.giay || 0), 0)}s)</h3>${PD.map(pd).join('')}</div>` : '')
+    + (VID.length ? `<div class="card"><h3>Video</h3><div class="kh">${VID.map(o).join('')}</div></div>` : '')
+    + (ANH.length ? `<details class="card gon" ${PD.length ? '' : 'open'}><summary>Ảnh khác (${ANH.length})</summary><div class="kh" style="margin-top:12px">${ANH.map(o).join('')}</div></details>` : '');
   $('#tDet').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { tVer[b.dataset.k] = +b.dataset.v; tVe(); });
   $('#tDet').querySelectorAll('img').forEach(g => g.onclick = () => { $('#tZoom img').src = g.src; $('#tZoom').classList.add('on'); }); }
 $('#tZoom').onclick = () => $('#tZoom').classList.remove('on');
