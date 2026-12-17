@@ -27,5 +27,7 @@
 {"id":"bien-1","loai":"bien-than","y":"Gầm → sóng xung kích → xích đứt → mực đen loang trên người → bờm bung lên trong cột aura. Clip AI đầu + cuối, 5s mỗi clip","mau":"Studio cảnh 2B (Chill hoá Chaos)","anh":"DUYỆT 16/12"},
 {"id":"che-1","loai":"*","che":1,"y":"Nhân vật đứng giữa, nhìn chính diện, phẳng, không tiền cảnh","anh":"key frame có thể hấp dẫn hơn mà m nghĩ đơn giản quá (17/12)"},
 {"id":"che-2","loai":"*","che":1,"y":"Nhân vật đứng im trong khi chỉ có hiệu ứng chạy; quái không đủ to; lệch hình gốc","anh":"friend bất động quá, trông k chuẩn là friend, chưa kể n đủ to (17/12)"},
-{"id":"che-3","loai":"*","che":1,"y":"Cắt vụn 0.4s một shot, không hiểu ai đánh ai","anh":"rush, đau mắt, không rõ cách đánh nhau (12/11)"}
+{"id":"che-3","loai":"*","che":1,"y":"Cắt vụn 0.4s một shot, không hiểu ai đánh ai","anh":"rush, đau mắt, không rõ cách đánh nhau (12/11)"},
+{"id":"trieu-ai-1","loai":"trieu-hoi","y":"1 CLIP AI TRỌN CẢNH (HappyWan 10s): chỉ đưa ảnh mẫu nhân vật + nền, câu lệnh kể diễn biến theo thứ tự, AI tự chọn góc máy → khung đẹp hơn key Claude vẽ","giay":"10s liền","mau":"Studio f2-1e clip bản 1","anh":"DUYỆT 17/12: phần triệu hồi ok rồi cho luôn vào, không coi là test; storyboard của nó đẹp hơn m rất nhiều"},
+{"id":"che-key-gpt-1g","loai":"*","che":true,"y":"Bộ key GPT vẽ (cảnh 1G): tông nhạt bệt, tím hồng xỉn, mây trắng phồng mềm, Titan đỏ như nhựa, ít mảng đen → không ra chất; AI video tự dựng đẹp hơn","anh":"sao xấu thế nhỉ, trông k ra chất (17/12)"}
 ]
