@@ -197,7 +197,7 @@
       </div>
       <div class="player"><div class="card"><h2 id="vNow">Chọn 1 hiệu ứng</h2>
         <div class="row" id="vSw" style="margin-bottom:8px;display:none"><button data-f="cat.mp4">Đoạn cắt gốc</button><button data-f="plate.mp4">Bản máy xoá nhân vật</button></div>
-        <video class="v" id="vV" controls loop playsinline></video><p class="sub" id="vDesc"></p></div></div>
+        <video class="v" id="vV" controls playsinline></video><p class="sub" id="vDesc"></p></div></div>
     </div>
   </section>
   <!-- 🔊 KHO SOUND (anh 12/12): mọi tiếng của game — riêng từng meme · dùng chung theo nhóm hiệu ứng. Danh mục sinh ở repo game: tools/x/kho-sound.js → assets/audio/kho-sound.json -->
@@ -311,15 +311,15 @@ function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw'
   const la = b => /\.mp4$/.test(b.file), moi = m => m.ban[m.ban.length - 1], src = b => `/r2/studio/tep/${c.id}/${esc(b.file)}`;
   const o = m => { const key = c.id + '/' + m.id, b = m.ban.find(x => x.v === tVer[key]) || moi(m);
     return `<div><div class="hd">${esc(m.ten)}${b.tt ? `<span class="pill ${b.tt === 'ok' ? 'g' : 'r'}">${b.tt === 'ok' ? 'đã duyệt' : 'làm lại'}</span>` : ''}<span class="sp"></span>${m.ban.length > 1 ? m.ban.map(x => `<button data-k="${key}" data-v="${x.v}" class="${x === b ? 'on' : ''}">bản ${x.v}</button>`).join('') : ''}</div>`
-      + (la(b) ? `<video src="${src(b)}" controls loop playsinline preload="metadata"></video>` : `<img src="${src(b)}" alt="">`) + (b.loi ? `<div class="gc">${esc(b.loi)}</div>` : '') + '</div>'; };
+      + (la(b) ? `<video src="${src(b)}" controls playsinline preload="metadata"></video>` : `<img src="${src(b)}" alt="">`) + (b.loi ? `<div class="gc">${esc(b.loi)}</div>` : '') + '</div>'; };
   const KT = { chua: ['Chưa làm', ''], cho: ['Chờ duyệt', 'y'], dang: ['Đang tạo', 'y'], xong: ['Xong', 'g'], loai: ['Loại', 'r'] };
   const hinh = (id, mau) => { const m = c.muc.find(q => q.id === id); if (!m) return ''; const b = moi(m);
-    return `<figure class="${mau ? 'mau' : ''}">${la(b) ? `<video src="${src(b)}" controls loop playsinline preload="metadata"></video>` : `<img src="${src(b)}" alt="">`}<figcaption>${esc(m.ten)}</figcaption></figure>`; };
+    return `<figure class="${mau ? 'mau' : ''}">${la(b) ? `<video src="${src(b)}" controls playsinline preload="metadata"></video>` : `<img src="${src(b)}" alt="">`}<figcaption>${esc(m.ten)}</figcaption></figure>`; };
   // 🎬 (anh 18/12) trang cảnh GỌN: mỗi đoạn = ẢNH ĐẦU → ẢNH CUỐI + câu lệnh định dùng (không bày hết ảnh). Đoạn nối tiếp (k.noi) = khung cuối clip đoạn trước.
   //    Cảnh XONG: chỉ còn video hoàn thiện (ẩn ảnh + câu lệnh).
   const PD = (c.kh || []).map(k => ({ ...k, keys: k.keys || [k.dau, k.cuoi].filter(Boolean) }));
   const anh = (id, cap) => { const m = id && c.muc.find(q => q.id === id); if (!m) return `<figure class="trong"><div>chưa có</div><figcaption>${esc(cap)}</figcaption></figure>`; const b = moi(m);
-    return `<figure>${la(b) ? `<video src="${src(b)}" controls loop playsinline preload="metadata"></video>` : `<img src="${src(b)}" alt="">`}<figcaption>${esc(cap)}</figcaption></figure>`; };
+    return `<figure>${la(b) ? `<video src="${src(b)}" controls playsinline preload="metadata"></video>` : `<img src="${src(b)}" alt="">`}<figcaption>${esc(cap)}</figcaption></figure>`; };
   const pd = (k, i) => { const q = KT[k.tt] || KT.chua, tr = PD[i - 1], dau = k.noi ? (tr && tr.video && c.muc.some(m => m.id === tr.video) ? null : (tr ? tr.keys[tr.keys.length - 1] : k.keys[0])) : k.keys[0], cuoi = k.keys[k.keys.length - 1];
     // (anh 18/12 "ảnh đỡ tia đâu") đoạn NỐI TIẾP: ảnh đầu = khung cuối CLIP đoạn trước (chưa có clip thì ghi rõ, KHÔNG lấy ảnh của đoạn trước) · mọi ảnh trong keys là ẢNH CUỐI
     const coClip = tr && tr.video && c.muc.some(m => m.id === tr.video), coCuoi = k.noi ? k.keys.length > 0 : k.keys.length > 1;
@@ -330,7 +330,7 @@ function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw'
       + (k.cau ? `<div class="cau"><b>Câu lệnh</b><pre>${esc(k.cau)}</pre></div>` : '') + (k.cau_en ? `<details><summary>Bản tiếng Anh gửi model</summary><pre>${esc(k.cau_en)}</pre></details>` : '') + (k.ghi ? `<div class="gc">${esc(k.ghi)}</div>` : '') + '</div></div>'; };
   const s = TT[c.tt] || TT.chua, head = `<div class="bc">${esc(c.nhom || '')}</div><div class="ct"><h2 class="cap">${esc(c.so)} · ${esc(c.ten)}</h2><span class="pill ${s[1]}">${s[0]}</span></div>`;
   if (c.tt === 'xong') { const V = c.muc.find(m => m.id === 'video') || [...c.muc].reverse().find(m => la(moi(m)));
-    $('#tDet').innerHTML = head + `<div class="card">${V ? `<video class="xong" src="${src(moi(V))}" controls loop playsinline preload="metadata"></video>` : '<p class="ke">Chưa đưa video hoàn thiện.</p>'}</div>`; }
+    $('#tDet').innerHTML = head + `<div class="card">${V ? `<video class="xong" src="${src(moi(V))}" controls playsinline preload="metadata"></video>` : '<p class="ke">Chưa đưa video hoàn thiện.</p>'}</div>`; }
   else $('#tDet').innerHTML = head + `<div class="card"><h3>Kịch bản</h3><p class="ke">${esc(c.ke || '')}</p></div>`
     + (PD.length ? `<div class="card"><h3>Phân đoạn (${PD.length} đoạn · ${PD.reduce((t, k) => t + (+k.giay || 0), 0)}s)</h3>${PD.map(pd).join('')}</div>` : '<div class="card"><p class="ke">Chưa chia đoạn.</p></div>');
   $('#tDet').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { tVer[b.dataset.k] = +b.dataset.v; tVe(); });
