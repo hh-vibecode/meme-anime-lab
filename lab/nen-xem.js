@@ -14,6 +14,12 @@ function thongTin(f) {
   return { h: +(j.streams[0] || {}).height || 0, bps: +j.format.bit_rate || 0, dau: moov >= 0 && (mdat < 0 || moov < mdat) };
 }
 function nhe(f) {
+  if (/\.png$/i.test(f) && fs.statSync(f).size > 6e5) {   // (anh 18/12) ảnh GPT ~3 MB → JPG cùng cỡ; ảnh có nền trong suốt thì để nguyên
+    let pf = ''; try { pf = execFileSync(FP, ['-v', 'error', '-show_entries', 'stream=pix_fmt', '-of', 'csv=p=0', f]).toString(); } catch (e) { return f; }
+    if (/rgba|ya|pal/.test(pf)) return f;
+    const j = path.join(TMPD, `lab-nhe-${process.pid}-${Date.now()}.jpg`); execFileSync(FF, ['-v', 'error', '-y', '-i', f, '-q:v', '3', j]);
+    console.log(`⚡ ảnh xem nhẹ: ${(fs.statSync(f).size / 1e6).toFixed(1)} → ${(fs.statSync(j).size / 1e6).toFixed(1)} MB`); return j;
+  }
   if (!/\.mp4$/i.test(f)) return f;
   let t; try { t = thongTin(f); } catch (e) { console.log('⚠️ không có ffprobe → đưa nguyên file'); return f; }
   if (t.bps <= NGUONG && t.h <= 720 && t.dau) return f;

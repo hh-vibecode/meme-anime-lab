@@ -158,6 +158,12 @@
   .kf figure { width:180px; } .kf figure.mau { width:96px; } .kf .mui { font-size:16px; color:var(--mu); }
   .pd pre { font:13px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important; color:#d4d5db; }
   .pd details summary, details.gon > summary { color:var(--mu) !important; font-size:12px !important; font-weight:600; }
+  /* 🎞️ (anh 18/12 "t k cần đọc prompt, t cần timeline thôi") mỗi đoạn = ảnh đầu / clip + TIMELINE: dải nhịp (rộng theo giây) + bảng giây · việc · máy */
+  .tlb { display:flex; gap:2px; margin:14px 0 4px; } .tlb i { height:26px; min-width:0; font:700 12px/26px Montserrat,sans-serif; text-align:center; background:#34363f; color:var(--tx); } .tlb i:first-child { border-radius:6px 0 0 6px; } .tlb i:last-child { border-radius:0 6px 6px 0; } .tlb i.on { background:#f2c94c; color:#000; }
+  .tl { list-style:none; margin:0; padding:0; } .tl li { display:grid; grid-template-columns:26px 84px minmax(0,1.6fr) minmax(0,1fr); gap:12px; padding:9px 4px; border-top:1px solid rgba(255,255,255,.08); font-size:14px; line-height:1.5; } .tl li:first-child { border-top:0; } .tl li.on { background:rgba(242,201,76,.1); }
+  .tl b { color:var(--mu); font-weight:700; } .tl .s { color:#f2c94c; font-variant-numeric:tabular-nums; white-space:nowrap; } .tl .m { color:var(--mu); font-size:13px; }
+  .pd.ctl { grid-template-columns:minmax(0,1fr); gap:10px; } .pd.ctl .nh { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:15px; } .pd.ctl .nh small, .pd.ctl .nh .pill { margin:0; } .pd.ctl .kf.hai figure { width:min(640px,100%); }
+  @media (max-width:700px){ .tl li { grid-template-columns:20px 76px minmax(0,1fr); } .tl .m { grid-column:3; } }
 </style>
 </head>
 <body>
@@ -324,16 +330,22 @@ function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw'
     // (anh 18/12 "ảnh đỡ tia đâu") đoạn NỐI TIẾP: ảnh đầu = khung cuối CLIP đoạn trước (chưa có clip thì ghi rõ, KHÔNG lấy ảnh của đoạn trước) · mọi ảnh trong keys là ẢNH CUỐI
     const coClip = tr && tr.video && c.muc.some(m => m.id === tr.video), coCuoi = k.noi ? k.keys.length > 0 : k.keys.length > 1;
     const dauH = k.noi ? `<figure class="trong"><div>khung cuối clip đoạn ${esc((tr && tr.so) || i)}${coClip ? '' : ' (chạy đoạn đó xong mới có)'}</div><figcaption>Ảnh đầu · nối tiếp</figcaption></figure>` : anh(dau, 'Ảnh đầu');
-    return `<div class="pd"><div class="nh">Đoạn ${esc(k.so || i + 1)}${k.ten ? ` · ${esc(k.ten)}` : ''}<small>${[k.giay ? esc(k.giay) + 's' : '', esc(k.nhip || ''), esc(k.model || ''), k.usd ? '$' + (+k.usd).toFixed(2) : ''].filter(Boolean).join(' · ')}</small><span class="pill ${q[1]}">${q[0]}</span></div><div>`
+    const TL = k.tl || [], gi = x => (+x).toFixed(1).replace('.', ',');
+    const tlH = TL.length ? `<div class="tlb">${TL.map((t, j) => `<i data-n="${j}" style="flex:${t.den - t.tu}">${j + 1}</i>`).join('')}</div><ol class="tl">${TL.map((t, j) => `<li data-n="${j}" data-tu="${+t.tu}" data-den="${+t.den}"><b>${j + 1}</b><span class="s">${gi(t.tu)}–${gi(t.den)}s</span><span>${esc(t.ke)}</span><span class="m">${esc(t.may || '')}</span></li>`).join('')}</ol>` : '';
+    return `<div class="pd${TL.length ? ' ctl' : ''}"><div class="nh">Đoạn ${esc(k.so || i + 1)}${k.ten ? ` · ${esc(k.ten)}` : ''}<small>${[k.giay ? esc(k.giay) + 's' : '', esc(k.nhip || ''), esc(k.model || ''), k.usd ? '$' + (+k.usd).toFixed(2) : ''].filter(Boolean).join(' · ')}</small><span class="pill ${q[1]}">${q[0]}</span></div><div>`
       // (anh 18/12 "sao có tận 3 clip") 1 ảnh = chỉ ảnh đầu (Kling chỉ ảnh đầu) · 0 ảnh = chỉ clip · ảnh cuối chỉ hiện khi có ≥ 2 ảnh
       + `<div class="kf hai">${k.keys.length || k.noi ? dauH : ''}${coCuoi ? '<span class="mui">→</span>' + anh(cuoi, 'Ảnh cuối') : ''}${k.video ? ((k.keys.length || k.noi) ? '<span class="sep"></span>' : '') + anh(k.video, 'Clip') : ''}</div>`
-      + (k.cau ? `<div class="cau"><b>Câu lệnh</b><pre>${esc(k.cau)}</pre></div>` : '') + (k.cau_en ? `<details><summary>Bản tiếng Anh gửi model</summary><pre>${esc(k.cau_en)}</pre></details>` : '') + (k.ghi ? `<div class="gc">${esc(k.ghi)}</div>` : '') + '</div></div>'; };
+      + tlH + (k.ghi ? `<div class="gc">${esc(k.ghi)}</div>` : '') + '</div></div>'; };
   const s = TT[c.tt] || TT.chua, head = `<div class="bc">${esc(c.nhom || '')}</div><div class="ct"><h2 class="cap">${esc(c.so)} · ${esc(c.ten)}</h2><span class="pill ${s[1]}">${s[0]}</span></div>`;
   if (c.tt === 'xong') { const V = c.muc.find(m => m.id === 'video') || [...c.muc].reverse().find(m => la(moi(m)));
     $('#tDet').innerHTML = head + `<div class="card">${V ? `<video class="xong" src="${src(moi(V))}" controls playsinline preload="metadata"></video>` : '<p class="ke">Chưa đưa video hoàn thiện.</p>'}</div>`; }
   else $('#tDet').innerHTML = head + `<div class="card"><h3>Kịch bản</h3><p class="ke">${esc(c.ke || '')}</p></div>`
     + (PD.length ? `<div class="card"><h3>Phân đoạn (${PD.length} đoạn · ${PD.reduce((t, k) => t + (+k.giay || 0), 0)}s)</h3>${PD.map(pd).join('')}</div>` : '<div class="card"><p class="ke">Chưa chia đoạn.</p></div>');
   $('#tDet').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { tVer[b.dataset.k] = +b.dataset.v; tVe(); });
+  // clip đang chạy tới nhịp nào thì nhịp đó sáng; bấm nhịp = nhảy clip tới đó
+  $('#tDet').querySelectorAll('.pd.ctl').forEach(d => { const v = d.querySelector('video'), L = [...d.querySelectorAll('li')]; if (!v) return;
+    v.ontimeupdate = () => { const n = L.findIndex(l => v.currentTime < +l.dataset.den); d.querySelectorAll('[data-n]').forEach(e => e.classList.toggle('on', +e.dataset.n === n)); };
+    d.querySelectorAll('[data-n]').forEach(e => { e.style.cursor = 'pointer'; e.onclick = () => { v.currentTime = +L[+e.dataset.n].dataset.tu + .01; v.play(); }; }); });
   $('#tDet').querySelectorAll('img').forEach(g => g.onclick = () => { $('#tZoom img').src = g.src; $('#tZoom').classList.add('on'); }); }
 $('#tZoom').onclick = () => $('#tZoom').classList.remove('on');
 setInterval(() => { if (tab === 'studio' && !document.hidden) loadStudio(); }, 5000);   // Claude đưa gì mới lên thì tự hiện
