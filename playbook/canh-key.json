@@ -256,5 +256,12 @@
   "che": 1,
   "y": "Key cuối vẽ manga ĐEN TRẮNG (chỉ nhân vật có màu) → Kling KHÔNG tự tô, cuối clip trượt sang tranh đen trắng (thử 1F-1 18/12) → key vẽ NÉT manga nhưng TÔ MÀU ĐỦ theo bảng màu phim",
   "anh": "Claude tự soát clip thử 18/12"
+ },
+ {
+  "id": "che-khoa-dau-cuoi",
+  "loai": "*",
+  "che": 1,
+  "y": "Chia cảnh thành đoạn 2–3s, mỗi đoạn KHOÁ cả ảnh đầu + ảnh cuối cho Kling → Kling chỉ lo biến ảnh A sang ảnh B, máy gần như đứng, không cắt cảnh, không lấy đà → cả cảnh 1G 18/12 trông chán, bị nắn",
+  "anh": "không ổn m ạ, trông nó chán đời quá, kiểu bị giới hạn với phải nắn để ra khung đầu => cuối (18/12) · clear hết phần 1G, t k duyệt cái nào"
  }
 ]
