@@ -263,5 +263,12 @@
   "che": 1,
   "y": "Chia cảnh thành đoạn 2–3s, mỗi đoạn KHOÁ cả ảnh đầu + ảnh cuối cho Kling → Kling chỉ lo biến ảnh A sang ảnh B, máy gần như đứng, không cắt cảnh, không lấy đà → cả cảnh 1G 18/12 trông chán, bị nắn",
   "anh": "không ổn m ạ, trông nó chán đời quá, kiểu bị giới hạn với phải nắn để ra khung đầu => cuối (18/12) · clear hết phần 1G, t k duyệt cái nào"
+ },
+ {
+  "id": "dat-chi-anh-dau",
+  "loai": "*",
+  "y": "⭐ CÁCH ĐẠT 18/12: mỗi lần tạo Kling 4.5 10s CHỈ ẢNH ĐẦU, câu lệnh tả chi tiết danh sách cảnh có mốc giây + hướng màn hình + nhân vật → Kling tự cắt cảnh, đẩy máy, impact frame; nối lần sau bằng khung cuối nếu chuẩn",
+  "anh": "nó oke hơn đó, note lại hết cách làm nhé (18/12)",
+  "mau": "chaos-battle-lab/tools/anime2d/fin2_1fg/mau-cau-1g-c1.txt · Lab cảnh 1G clip-c1"
  }
 ]
