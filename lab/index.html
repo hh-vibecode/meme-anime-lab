@@ -147,6 +147,10 @@
   .sw { grid-template-columns:250px minmax(0,1fr); gap:20px; }
   .sl { padding:12px 8px !important; } .sl .it { font-size:13px; font-weight:500; padding:5px 8px; border-radius:6px; } .sl .it.on { background:#2a2b33; color:var(--tx); }
   .sl .it i { width:7px; height:7px; border-width:1.5px; } .sl .it.on i { border-color:var(--mu); }
+  /* (anh 18/12) chấm trạng thái: xong XANH · đang làm VÀNG · chưa sờ tới ĐEN */
+  .sl .it i, .sl .it.on i { width:9px; height:9px; background:#000; border:1.5px solid #4a4b55; } .sl .it i.xong { background:#3ecf8e; border-color:#3ecf8e; } .sl .it i.dang { background:#f2c94c; border-color:#f2c94c; }
+  .sl .loc { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; } .sl .loc button { font:600 12px Montserrat,sans-serif; padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:#1c1d23; color:var(--mu); cursor:pointer; }
+  .sl .loc button.on { color:#000; } .sl .loc button.on[data-l=''] { background:var(--tx); } .sl .loc button.on[data-l=xong] { background:#3ecf8e; } .sl .loc button.on[data-l=dang] { background:#f2c94c; } .sl .loc button.on[data-l=chua] { background:#8b8d98; }
   .sl .lon { font-size:11px; letter-spacing:.06em; padding:0 8px; }
   .sd h2 { font-size:20px !important; font-weight:700; } .sd h3 { font-size:12px !important; font-weight:700; color:var(--mu) !important; text-transform:uppercase !important; letter-spacing:.06em !important; margin:0 0 10px !important; }
   .sd .ke { font-size:14px; line-height:1.65; color:#cfd0d6; }
@@ -284,20 +288,25 @@ function playSnd(el) { const f = '/game/' + el.dataset.f, same = sAu.dataset.f =
   sAu.onended = () => { el.classList.remove('on'); el.querySelector('button').textContent = '▶'; }; }
 $('#sQ').oninput = () => S && drawSnd();
 // ===== 🎬 STUDIO =====
-let T = null, tPhim = localStorage.getItem('labStudio'), tId = localStorage.getItem('labCanh'), tVer = {}, tH = '';
+let tLoc = localStorage.getItem('labLoc') || '', T = null, tPhim = localStorage.getItem('labStudio'), tId = localStorage.getItem('labCanh'), tVer = {}, tH = '';
 const TT = { xong: ['Hoàn thiện', 'g'], dang: ['Đang làm', 'y'], chua: ['Chưa làm', ''] };
 async function loadStudio() {
   const r = await api('/api/studio').catch(() => null); if (!r || !r.canh) { if (!T) $('#tTop').textContent = 'Chưa tải được, thử lại sau.'; return; } T = r; tVe(); }
 function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw').style.display = ph.length ? '' : 'none'; if (!ph.length) { $('#tTop').textContent = 'Chưa có cảnh nào.'; return; } if (!ph.includes(tPhim)) tPhim = ph[0];
   const C = T.canh.filter(c => (c.phim || '') === tPhim), c = C.find(x => x.id === tId) || C.find(x => x.tt === 'dang') || C[0]; tId = c.id;
-  const html = JSON.stringify([T.canh, tPhim, tId, tVer, T.viec]); if (html === tH) return; tH = html;   // không có gì mới thì không vẽ lại (đang xem video không bị ngắt)
+  const html = JSON.stringify([T.canh, tPhim, tId, tVer, T.viec, tLoc]); if (html === tH) return; tH = html;   // không có gì mới thì không vẽ lại (đang xem video không bị ngắt)
   $('#tTop').innerHTML = ph.map(p => `<button data-p="${esc(p)}" class="${p === tPhim ? 'on' : ''}">${esc(p)}</button>`).join('') + `<span>${C.filter(x => x.tt === 'xong').length}/${C.length} cảnh hoàn thiện</span>` + (T.viec && T.viec.t ? `<span class="viec">${esc(T.viec.t)}</span>` : '');
   $('#tTop').querySelectorAll('button').forEach(b => b.onclick = () => { tPhim = b.dataset.p; localStorage.setItem('labStudio', tPhim); tId = null; tVe(); });
   // 🎬 (anh 17/12) Kịch bản → Cảnh lớn (nhom) → Cảnh nhỏ (cảnh) → Phân đoạn 3–5s (c.kh). Cảnh xong ẩn xuống cuối, cảnh chưa xong gom theo cảnh lớn.
   const dong = x => `<div class="it ${x === c ? 'on' : ''}" data-c="${x.id}"><i class="${x.tt}"></i>${esc(x.so)} · ${esc(x.ten)}</div>`;
   const theoLon = L => { let h = '', g = null; for (const x of L) { if ((x.nhom || '') !== g) { g = x.nhom || ''; h += `<div class="lon">${esc(g || 'Khác')}</div>`; } h += dong(x); } return h; };
+  // (anh 18/12) nút LỌC theo trạng thái: Tất cả · Hoàn thành · Đang làm · Chưa làm
+  const ttOf = x => x.tt === 'xong' || x.tt === 'dang' ? x.tt : 'chua', LOC = [['', 'Tất cả'], ['xong', 'Hoàn thành'], ['dang', 'Đang làm'], ['chua', 'Chưa làm']];
+  const locH = `<div class="loc">${LOC.map(([k, t]) => `<button data-l="${k}" class="${k === tLoc ? 'on' : ''}">${t} (${k ? C.filter(x => ttOf(x) === k).length : C.length})</button>`).join('')}</div>`;
   const CHUA = C.filter(x => x.tt !== 'xong'), XO = C.filter(x => x.tt === 'xong');
-  $('#tList').innerHTML = theoLon(CHUA) + (XO.length ? `<details class="xo" ${XO.includes(c) ? 'open' : ''}><summary>Đã xong (${XO.length})</summary>${theoLon(XO)}</details>` : '');
+  $('#tList').innerHTML = locH + (tLoc ? (theoLon(C.filter(x => ttOf(x) === tLoc)) || '<p class="ke">Không có cảnh nào.</p>')
+    : theoLon(CHUA) + (XO.length ? `<details class="xo" ${XO.includes(c) ? 'open' : ''}><summary>Đã xong (${XO.length})</summary>${theoLon(XO)}</details>` : ''));
+  $('#tList').querySelectorAll('.loc button').forEach(b => b.onclick = () => { tLoc = b.dataset.l; localStorage.setItem('labLoc', tLoc); tVe(); });
   $('#tList').querySelectorAll('.it').forEach(b => b.onclick = () => { tId = b.dataset.c; localStorage.setItem('labCanh', tId); tVe(); });
   const la = b => /\.mp4$/.test(b.file), moi = m => m.ban[m.ban.length - 1], src = b => `/r2/studio/tep/${c.id}/${esc(b.file)}`;
   const o = m => { const key = c.id + '/' + m.id, b = m.ban.find(x => x.v === tVer[key]) || moi(m);
