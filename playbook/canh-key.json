@@ -231,14 +231,14 @@
  },
  {
   "id": "che-don-doan",
-  "loai": "chung",
+  "loai": "*",
   "che": 1,
   "y": "Dồn nhiều hành động vào 1 đoạn clip (bắn + quét phố + lia tới Chill trong 3s; bốt đạp + trượt vào chắn trong 1 đoạn) → phải chia nhỏ: MỖI ĐOẠN 1 HÀNH ĐỘNG, 2–3s",
   "anh": "đã bảo chia ra các cảnh nhỏ r mà vẫn cố dồn chi (18/12)"
  },
  {
   "id": "che-logic-goc",
-  "loai": "chung",
+  "loai": "*",
   "che": 1,
   "y": "Hướng tia / vị trí nhân vật nhảy lung tung giữa các key (tia lúc tới từ trước mặt, lúc từ bên phải; tia bắn thẳng vào đầu Chill) → chốt TRỤC trước khi vẽ (Friend ở BẮC, tia đi về NAM; máy sau lưng Chill nhìn bắc; máy ngang thì bắc = trái) và ghi trục vào câu lệnh mọi key",
   "anh": "nhớ để ý logic các góc (18/12)"
@@ -252,7 +252,7 @@
  },
  {
   "id": "che-key-manga-trang-den",
-  "loai": "chung",
+  "loai": "*",
   "che": 1,
   "y": "Key cuối vẽ manga ĐEN TRẮNG (chỉ nhân vật có màu) → Kling KHÔNG tự tô, cuối clip trượt sang tranh đen trắng (thử 1F-1 18/12) → key vẽ NÉT manga nhưng TÔ MÀU ĐỦ theo bảng màu phim",
   "anh": "Claude tự soát clip thử 18/12"
