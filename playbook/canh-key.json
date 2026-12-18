@@ -285,5 +285,6 @@
   "y": "⭐ CÚ KẾT LIỄU LAO TỪ TRỜI (3A1 18/12): ảnh đầu = TOÀN THÂN đang tích lực giữa trời (mây toạc vòng xoáy, mục tiêu nhỏ xíu dưới hố) → cận mặt lật người → toàn cảnh lao sát xuống, vòng nổ âm thanh → CẮT CHỚP nhanh dần góc nhìn nạn nhân (nắm đấm to dần) ↔ cận mặt kẻ đánh (clip riêng, ảnh đầu = cận mặt đúng mẫu) → nắm đấm phủ kín → loé trắng → chèn ký ức 0.5s. Ghép thời gian MỘT CHIỀU (xa → gần), chỉ lấy đoạn cuối của clip cắt chớp",
   "anh": "hoàn thiện r, cảnh tiếp, tuyệt vời luôn m (18/12)",
   "mau": "chaos-battle-lab/tools/anime2d/fin2_1fg/kehoach_3a.py (3A1b, 3A1c) + ghep_3a.sh SEG · Lab f2-3a ghep bản 4"
- }
+ },
+{"id":"ke-giay","loai":"ke-chuyen","y":"SÂN KHẤU GIẤY TỐI cho mọi cảnh kể chuyện: nhà hát giấy nhiều lớp, meme ảnh gốc cắt giấy có viền, diễn như rối treo dây, nhịp 1/2–1/3, nét mực gothic u ám; mỗi lore 1 sân riêng theo chủ đề (Friend: sân trong miệng nó, màn = hàm răng, nó giật dây mọi thứ)","anh":"t muốn giống giấy diễn hoạt ấy · muốn nó kết hợp tăm tối hơn · từ h kể chuyện xài (18/12)","mau":"chaos-battle-lab/.claude/skills/san-khau-giay · tools/anime2d/canh_friend_bo_hoa.py"}
 ]

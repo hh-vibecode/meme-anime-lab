@@ -5,5 +5,10 @@
 {"ngay":"2026-12-17","canh":"f2-1g","muc":"clip","v":2,"ok":0,"loi":"Bỏ (anh 17/12)","hoc":["do-3"]},
 {"ngay":"2026-12-18","canh":"f2-1f","muc":"cuoi-1f2","v":1,"ok":0,"loi":"Khung cuối phải cinematic, không AI: đứng giữa, chính diện, dang tay đối xứng = phẳng, trông AI","hoc":["tu-1","tu-2","ban-1","ban-2","hau-1"]},
 {"ngay":"2026-12-18","canh":"f2-1g","muc":"mg-23","v":2,"ok":0,"loi":"Tư thế chắn xấu, không logic, không ai lấy khung này; mũi bốt quay ngược (thấy lưng mà mũi giày chĩa về máy)","hoc":["do-3"]},
-{"ngay":"2026-12-18","canh":"f2-1f","muc":"clip-1f2","v":2,"ok":1,"hoc":["tu-1","tu-2","ban-1","ban-2","hau-1"]}
+{"ngay":"2026-12-18","canh":"f2-1f","muc":"clip-1f2","v":2,"ok":1,"hoc":["tu-1","tu-2","ban-1","ban-2","hau-1"]},
+{"ngay":"2026-12-18","canh":"f2-3a","muc":"ghep","v":2,"ok":0,"loi":"Nối ngược: toàn cảnh lao gần chạm hố rồi lại quay lên cắt chớp; ký ức phải đến lúc lao gần xuống","hoc":["tu-1","tu-2","pha-3","pha-4"]},
+{"ngay":"2026-12-18","canh":"f2-3a","muc":"ghep","v":3,"ok":0,"loi":"Anh: chỉ dùng 3A1b + 1 đoạn nhỏ cuối 3A1c, phần đầu 3A1c không cần","hoc":["tu-1","tu-2","pha-3","pha-4"]},
+{"ngay":"2026-12-18","canh":"f2-3a","muc":"ghep","v":4,"ok":1,"hoc":["tu-1","tu-2","pha-3","pha-4"]},
+{"ngay":"2026-12-18","canh":"f2-3a","muc":"clip-3a1b","v":1,"ok":1,"hoc":["tu-1","tu-2","pha-3","pha-4"]},
+{"ngay":"2026-12-18","canh":"f2-3a","muc":"clip-3a1c","v":1,"ok":1,"hoc":["tu-1","tu-2","pha-3","pha-4"]}
 ]
