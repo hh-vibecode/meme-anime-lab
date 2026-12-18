@@ -68,6 +68,14 @@
   "mau": "clips/fight-1 A11, A20"
  },
  {
+  "id": "ban-3",
+  "loai": "ban-tia",
+  "y": "TRỌN 1 CLIP BẮN TIA 10s (1F-2 bản 2, anh 'đấy chính là cái t muốn'): góc giun cận quái khổng lồ chính diện → nón tia NGANG cực to + vòng xung kích → tia xé qua phố từ trên cao, nổ, mảnh vỡ văng về máy → quả cầu sáng lao THẲNG vào máy, trắng xoá → qua vai nạn nhân thấy tia ập tới → cận xích căng + giày trượt lùi → cực cận mặt nạn nhân nghiến răng. Mỗi nhịp 1–1.5s, hard cut, chỉ 2 nhân vật",
+  "giay": "10s, 8 nhịp: 1 · 1.5 · 1 · 1 · 1 · 1.5 · 1 · 2",
+  "mau": "chaos-battle-lab/tools/anime2d/ref/fin2/mau_1f2_duyet.webp · câu lệnh tools/anime2d/fin2_1fg/kehoach_1f_v2.py",
+  "anh": "t k biết m làm gì để ra đc như thế, nhưng t luv it · xuất sắc · đấy chính là cái t muốn (18/12)"
+ },
+ {
   "id": "pha-1",
   "loai": "pha-huy",
   "y": "TĨNH TRƯỚC PHÁ: toà tháp đứng nguyên trước trăng 0.4s, đuôi quái thò vào mép khung → cắt sang lúc tháp vỡ",

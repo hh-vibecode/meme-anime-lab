@@ -2,5 +2,8 @@
 {"ngay":"2026-12-17","canh":"f2-1g","muc":"key-01","v":2,"ok":1,"hoc":["do-3"]},
 {"ngay":"2026-12-17","canh":"f2-1e","muc":"clip","v":1,"ok":1,"hoc":["lo-1","lo-4","lo-5","trieu-1"]},
 {"ngay":"2026-12-17","canh":"f2-1c","muc":"clip","v":1,"ok":0,"loi":"Không ra chất, loại (anh 17/12): thả AI tự làm không được","hoc":["danh-1"]},
-{"ngay":"2026-12-17","canh":"f2-1g","muc":"clip","v":2,"ok":0,"loi":"Bỏ (anh 17/12)","hoc":["do-3"]}
+{"ngay":"2026-12-17","canh":"f2-1g","muc":"clip","v":2,"ok":0,"loi":"Bỏ (anh 17/12)","hoc":["do-3"]},
+{"ngay":"2026-12-18","canh":"f2-1f","muc":"cuoi-1f2","v":1,"ok":0,"loi":"Khung cuối phải cinematic, không AI: đứng giữa, chính diện, dang tay đối xứng = phẳng, trông AI","hoc":["tu-1","tu-2","ban-1","ban-2","hau-1"]},
+{"ngay":"2026-12-18","canh":"f2-1g","muc":"mg-23","v":2,"ok":0,"loi":"Tư thế chắn xấu, không logic, không ai lấy khung này; mũi bốt quay ngược (thấy lưng mà mũi giày chĩa về máy)","hoc":["do-3"]},
+{"ngay":"2026-12-18","canh":"f2-1f","muc":"clip-1f2","v":2,"ok":1,"hoc":["tu-1","tu-2","ban-1","ban-2","hau-1"]}
 ]
