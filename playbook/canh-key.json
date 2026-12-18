@@ -278,5 +278,12 @@
   "y": "⭐ CÁCH ĐẠT 18/12: mỗi lần tạo Kling 4.5 10s CHỈ ẢNH ĐẦU, câu lệnh tả chi tiết danh sách cảnh có mốc giây + hướng màn hình + nhân vật → Kling tự cắt cảnh, đẩy máy, impact frame; nối lần sau bằng khung cuối nếu chuẩn",
   "anh": "nó oke hơn đó, note lại hết cách làm nhé (18/12)",
   "mau": "chaos-battle-lab/tools/anime2d/fin2_1fg/mau-cau-1g-c1.txt · Lab cảnh 1G clip-c1"
+ },
+ {
+  "id": "lao-chop-ky-uc",
+  "loai": "danh",
+  "y": "⭐ CÚ KẾT LIỄU LAO TỪ TRỜI (3A1 18/12): ảnh đầu = TOÀN THÂN đang tích lực giữa trời (mây toạc vòng xoáy, mục tiêu nhỏ xíu dưới hố) → cận mặt lật người → toàn cảnh lao sát xuống, vòng nổ âm thanh → CẮT CHỚP nhanh dần góc nhìn nạn nhân (nắm đấm to dần) ↔ cận mặt kẻ đánh (clip riêng, ảnh đầu = cận mặt đúng mẫu) → nắm đấm phủ kín → loé trắng → chèn ký ức 0.5s. Ghép thời gian MỘT CHIỀU (xa → gần), chỉ lấy đoạn cuối của clip cắt chớp",
+  "anh": "hoàn thiện r, cảnh tiếp, tuyệt vời luôn m (18/12)",
+  "mau": "chaos-battle-lab/tools/anime2d/fin2_1fg/kehoach_3a.py (3A1b, 3A1c) + ghep_3a.sh SEG · Lab f2-3a ghep bản 4"
  }
 ]
