@@ -324,7 +324,13 @@ function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw'
   $('#tDet').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { tVer[b.dataset.k] = +b.dataset.v; tVe(); });
   $('#tDet').querySelectorAll('img').forEach(g => g.onclick = () => { $('#tZoom img').src = g.src; $('#tZoom').classList.add('on'); }); }
 $('#tZoom').onclick = () => $('#tZoom').classList.remove('on');
-setInterval(() => { if (tab === 'studio' && !document.hidden) loadStudio(); }, 10000);   // Claude đưa gì mới lên thì tự hiện
+setInterval(() => { if (tab === 'studio' && !document.hidden) loadStudio(); }, 5000);   // Claude đưa gì mới lên thì tự hiện
+// 🔄 (anh 18/12 "đỡ phải F5") trang Lab có bản mới (Claude sửa giao diện) → tự tải lại; không cắt ngang lúc anh đang xem video. Quay lại tab → cập nhật ngay.
+let _labVer = null;
+async function chkVer() { try { const t = await fetch('/', { cache: 'no-store' }).then(r => r.ok ? r.text() : null); if (!t || !t.includes('id="s-studio"')) return; let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+  if (_labVer !== null && h !== _labVer && ![...document.querySelectorAll('video')].some(v => !v.paused)) return location.reload(); _labVer = h; } catch (e) {} }
+chkVer(); setInterval(() => { if (!document.hidden) chkVer(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { chkVer(); if (tab === 'studio') loadStudio(); } });
 const QUIP = ['Stonks chỉ lên khi ở lại xem ≥ 72%', 'Huh? Cat.exe đã ngừng hoạt động… à không, vẫn chạy', 'Gigacat không cần hiệu ứng, hiệu ứng cần Gigacat', 'This is fine. Render chạy, quạt máy kêu.',
   'Pop Cat mở miệng = 1 view', 'Chill Guy: deadline là gì?', 'Impact frame: 1 khung, nhớ cả đời', 'Bánh mì Bread Cat nở 10 GB miễn phí trên R2', 'Mỗi meme 1 VFX riêng — YouTube ghét đồ lặp',
   'Video dưới 30s thôi anh nhé', 'Đánh nhau ở game, nấu phim ở lab'];
