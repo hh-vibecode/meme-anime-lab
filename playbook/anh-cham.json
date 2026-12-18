@@ -17,5 +17,7 @@
 {"ngay":"2026-12-18","canh":"f2-1a","muc":"ghep","v":1,"ok":1,"hoc":["ke-giay"]},
 {"ngay":"2026-12-18","canh":"f2-1b","muc":"ghep","v":1,"ok":1,"hoc":["ke-giay"]},
 {"ngay":"2026-12-18","canh":"f2-3b","muc":"ghep","v":5,"ok":1,"hoc":["ke-giay"]},
-{"ngay":"2026-12-18","canh":"f2-4b","muc":"doan-bo-hoa","v":2,"ok":1,"hoc":["ke-giay"]}
+{"ngay":"2026-12-18","canh":"f2-4b","muc":"doan-bo-hoa","v":2,"ok":1,"hoc":["ke-giay"]},
+{"ngay":"2026-12-18","canh":"f2-1c","muc":"clip-moi","v":1,"ok":1,"hoc":["danh-1","danh-2","danh-3","lao-chop-ky-uc"]},
+{"ngay":"2026-12-18","canh":"f2-1c","muc":"video","v":2,"ok":1,"hoc":["danh-1","danh-2","danh-3","lao-chop-ky-uc"]}
 ]
