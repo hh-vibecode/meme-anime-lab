@@ -304,7 +304,7 @@ function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw'
   $('#tTop').innerHTML = ph.map(p => `<button data-p="${esc(p)}" class="${p === tPhim ? 'on' : ''}">${esc(p)}</button>`).join('') + `<span>${C.filter(x => x.tt === 'xong').length}/${C.length} cảnh hoàn thiện</span>` + (T.viec && T.viec.t ? `<span class="viec">${esc(T.viec.t)}</span>` : '');
   $('#tTop').querySelectorAll('button').forEach(b => b.onclick = () => { tPhim = b.dataset.p; localStorage.setItem('labStudio', tPhim); tId = null; tVe(); });
   // 🎬 (anh 17/12) Kịch bản → Cảnh lớn (nhom) → Cảnh nhỏ (cảnh) → Phân đoạn 3–5s (c.kh). Cảnh xong ẩn xuống cuối, cảnh chưa xong gom theo cảnh lớn.
-  const dong = x => `<div class="it ${x === c ? 'on' : ''}" data-c="${x.id}"><i class="${x.tt}"></i>${esc(x.so)} · ${esc(x.ten)}</div>`;
+  const dong = x => `<div class="it ${x === c ? 'on' : ''}" data-c="${x.id}"><i class="${x.tt}"></i>${esc(x.so)} · ${esc(x.ten)}${x.tt === 'xong' && x.muc.some(m => /^(ghep|doan-)/.test(m.id) && m.ban[m.ban.length - 1].tt !== 'ok' && /\.mp4$/.test(m.ban[m.ban.length - 1].file)) ? ' <span class="pill y">bản sửa</span>' : ''}</div>`;
   const theoLon = L => { let h = '', g = null; for (const x of L) { if ((x.nhom || '') !== g) { g = x.nhom || ''; h += `<div class="lon">${esc(g || 'Khác')}</div>`; } h += dong(x); } return h; };
   // (anh 18/12) nút LỌC theo trạng thái: Tất cả · Hoàn thành · Đang làm · Chưa làm
   const ttOf = x => x.tt === 'xong' || x.tt === 'dang' ? x.tt : 'chua', LOC = [['', 'Tất cả'], ['xong', 'Hoàn thành'], ['dang', 'Đang làm'], ['chua', 'Chưa làm']];
@@ -337,8 +337,11 @@ function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw'
       + (TL.length && k.video && c.muc.some(m => m.id === k.video) ? `<div class="kf hai">${anh(k.video, 'Clip')}</div>` : `<div class="kf hai">${k.keys.length || k.noi ? dauH : ''}${coCuoi ? '<span class="mui">→</span>' + anh(cuoi, 'Ảnh cuối') : ''}${k.video ? ((k.keys.length || k.noi) ? '<span class="sep"></span>' : '') + anh(k.video, 'Clip') : ''}</div>`)
       + tlH + (k.ghi ? `<div class="gc">${esc(k.ghi)}</div>` : '') + '</div></div>'; };
   const s = TT[c.tt] || TT.chua, head = `<div class="bc">${esc(c.nhom || '')}</div><div class="ct"><h2 class="cap">${esc(c.so)} · ${esc(c.ten)}</h2><span class="pill ${s[1]}">${s[0]}</span></div>`;
-  if (c.tt === 'xong') { const V = c.muc.find(m => m.id === 'ghep' && moi(m).tt === 'ok') || c.muc.find(m => m.id === 'video') || [...c.muc].reverse().find(m => la(moi(m)));
-    $('#tDet').innerHTML = head + `<div class="card">${V ? `<video class="xong" src="${src(moi(V))}" controls playsinline preload="metadata"></video>` : '<p class="ke">Chưa đưa video hoàn thiện.</p>'}</div>`; }
+  if (c.tt === 'xong') { // (anh 19/12 "1b chưa thấy khung sửa đâu") cảnh xong mà có BẢN SỬA chưa duyệt → hiện bản sửa lên ĐẦU, bản đã duyệt nằm dưới; trước đây bản sửa bị giấu
+    const G = c.muc.find(m => m.id === 'ghep'), vm = c.muc.find(m => m.id === 'video'), okG = G && [...G.ban].reverse().find(b => b.tt === 'ok');
+    const V = okG || (vm && moi(vm)) || (G && moi(G)) || [...c.muc].reverse().map(moi).find(la), SUA = c.muc.filter(m => /^(ghep|doan-)/.test(m.id) && la(moi(m)) && moi(m).tt !== 'ok' && moi(m) !== V);
+    const vid = (b, t) => `<div class="card">${t ? `<h3>${t}</h3>` : ''}<video class="xong" src="${src(b)}" controls playsinline preload="metadata"></video></div>`;
+    $('#tDet').innerHTML = head + SUA.map(m => vid(moi(m), `Bản sửa, chờ anh duyệt · ${esc(m.ten)} (bản ${moi(m).v})`)).join('') + (V ? vid(V, SUA.length ? 'Bản đang dùng trong phim' : '') : '<div class="card"><p class="ke">Chưa đưa video hoàn thiện.</p></div>'); }
   else $('#tDet').innerHTML = head + `<div class="card"><h3>Kịch bản</h3><p class="ke">${esc(c.ke || '')}</p></div>`
     + (PD.length ? `<div class="card"><h3>Phân đoạn (${PD.length} đoạn · ${PD.reduce((t, k) => t + (+k.giay || 0), 0)}s)</h3>${PD.map(pd).join('')}</div>` : '<div class="card"><p class="ke">Chưa chia đoạn.</p></div>');
   $('#tDet').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { tVer[b.dataset.k] = +b.dataset.v; tVe(); });
