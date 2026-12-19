@@ -310,7 +310,10 @@ function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw'
   const ttOf = x => x.tt === 'xong' || x.tt === 'dang' ? x.tt : 'chua', LOC = [['', 'Tất cả'], ['xong', 'Hoàn thành'], ['dang', 'Đang làm'], ['chua', 'Chưa làm']];
   const locH = `<div class="loc">${LOC.map(([k, t]) => `<button data-l="${k}" class="${k === tLoc ? 'on' : ''}">${t} (${k ? C.filter(x => ttOf(x) === k).length : C.length})</button>`).join('')}</div>`;
   const CHUA = C.filter(x => x.tt !== 'xong'), XO = C.filter(x => x.tt === 'xong');
-  $('#tList').innerHTML = locH + (tLoc ? (theoLon(C.filter(x => ttOf(x) === tLoc)) || '<p class="ke">Không có cảnh nào.</p>')
+  // 🔴 (anh 19/12 "cái gì m sửa phải ở trên đó luôn, cần real time") VỪA SỬA: 6 cảnh có ảnh / video mới nhất trong 24 giờ, mới nhất đứng đầu, kèm giờ
+  const luc = x => Math.max(0, ...x.muc.flatMap(m => m.ban.map(b => b.at || 0))), MOI = C.filter(x => Date.now() - luc(x) < 864e5).sort((x, y) => luc(y) - luc(x)).slice(0, 6);
+  const moiH = MOI.length ? `<div class="lon">🔴 Vừa sửa</div>` + MOI.map(x => `<div class="it ${x === c ? 'on' : ''}" data-c="${x.id}"><i class="${x.tt}"></i>${new Date(luc(x)).toLocaleTimeString('vi', { hour: '2-digit', minute: '2-digit' })} · ${esc(x.so)} · ${esc(x.ten)}</div>`).join('') : '';
+  $('#tList').innerHTML = moiH + locH + (tLoc ? (theoLon(C.filter(x => ttOf(x) === tLoc)) || '<p class="ke">Không có cảnh nào.</p>')
     : theoLon(CHUA) + (XO.length ? `<details class="xo" ${XO.includes(c) ? 'open' : ''}><summary>Đã xong (${XO.length})</summary>${theoLon(XO)}</details>` : ''));
   $('#tList').querySelectorAll('.loc button').forEach(b => b.onclick = () => { tLoc = b.dataset.l; localStorage.setItem('labLoc', tLoc); tVe(); });
   $('#tList').querySelectorAll('.it').forEach(b => b.onclick = () => { tId = b.dataset.c; localStorage.setItem('labCanh', tId); tVe(); });
@@ -341,9 +344,14 @@ function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw'
     const G = c.muc.find(m => m.id === 'ghep'), vm = c.muc.find(m => m.id === 'video'), okG = G && [...G.ban].reverse().find(b => b.tt === 'ok');
     const V = okG || (vm && moi(vm)) || (G && moi(G)) || [...c.muc].reverse().map(moi).find(la), SUA = c.muc.filter(m => /^(ghep|doan-)/.test(m.id) && la(moi(m)) && moi(m).tt !== 'ok' && moi(m) !== V);
     const vid = (b, t) => `<div class="card">${t ? `<h3>${t}</h3>` : ''}<video class="xong" src="${src(b)}" controls playsinline preload="metadata"></video></div>`;
-    $('#tDet').innerHTML = head + SUA.map(m => vid(moi(m), `Bản sửa, chờ anh duyệt · ${esc(m.ten)} (bản ${moi(m).v})`)).join('') + (V ? vid(V, SUA.length ? 'Bản đang dùng trong phim' : '') : '<div class="card"><p class="ke">Chưa đưa video hoàn thiện.</p></div>'); }
-  else $('#tDet').innerHTML = head + `<div class="card"><h3>Kịch bản</h3><p class="ke">${esc(c.ke || '')}</p></div>`
-    + (PD.length ? `<div class="card"><h3>Phân đoạn (${PD.length} đoạn · ${PD.reduce((t, k) => t + (+k.giay || 0), 0)}s)</h3>${PD.map(pd).join('')}</div>` : '<div class="card"><p class="ke">Chưa chia đoạn.</p></div>');
+    // (anh 19/12 tối) bản nối MỚI HƠN mọi clip lẻ → đứng đầu; clip lẻ xuống dưới
+    const suaH = SUA.map(m => vid(moi(m), `${V && V.at > moi(m).at ? 'Clip lẻ' : 'Bản sửa, chờ anh duyệt'} · ${esc(m.ten)} (bản ${moi(m).v})`)).join(''), gio = V && V.at ? ' · sửa lúc ' + new Date(V.at).toLocaleString('vi', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '';
+    const vH = V ? vid(V, (SUA.length || Date.now() - (V.at || 0) < 864e5) ? (V.at > Math.max(0, ...SUA.map(m => moi(m).at)) ? 'Bản mới nhất, nối liền' : 'Bản đang dùng trong phim') + gio : '') : '<div class="card"><p class="ke">Chưa đưa video hoàn thiện.</p></div>';
+    $('#tDet').innerHTML = head + (V && SUA.length && V.at > Math.max(...SUA.map(m => moi(m).at)) ? vH + suaH : suaH + vH); }
+  else { // (anh 19/12 "có thấy gì đâu") cảnh CHƯA xong mà đã có VIDEO NỐI → hiện ngay TRÊN CÙNG; trước đây chỉ cảnh "xong" mới hiện → thẻ "Cả phần 6" trống trơn
+    const NV = c.muc.filter(m => /^(video|ghep)$/.test(m.id) && la(moi(m))).sort((p, q) => moi(q).at - moi(p).at)[0], nv = NV && moi(NV);
+    $('#tDet').innerHTML = head + (nv ? `<div class="card"><h3>${esc(NV.ten)} · bản ${nv.v} · ${new Date(nv.at).toLocaleString('vi', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}</h3><video class="xong" src="${src(nv)}" controls playsinline preload="metadata"></video>${nv.ghi ? `<p class="ke">${esc(nv.ghi)}</p>` : ''}</div>` : '') + `<div class="card"><h3>Kịch bản</h3><p class="ke">${esc(c.ke || '')}</p></div>`
+    + (PD.length ? `<div class="card"><h3>Phân đoạn (${PD.length} đoạn · ${PD.reduce((t, k) => t + (+k.giay || 0), 0)}s)</h3>${PD.map(pd).join('')}</div>` : nv ? '' : '<div class="card"><p class="ke">Chưa chia đoạn.</p></div>'); }
   $('#tDet').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { tVer[b.dataset.k] = +b.dataset.v; tVe(); });
   // clip đang chạy tới nhịp nào thì nhịp đó sáng; bấm nhịp = nhảy clip tới đó
   $('#tDet').querySelectorAll('.pd.ctl').forEach(d => { const v = d.querySelector('video'), L = [...d.querySelectorAll('li')]; if (!v) return;

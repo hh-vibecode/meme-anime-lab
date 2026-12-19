@@ -12,6 +12,7 @@
 //        dau / cuoi / anh = mã MỤC ảnh đã `dua` lên cảnh này (vd key-01, mau-giga). Đưa TRƯỚC khi tốn tiền tạo clip → anh xem câu lệnh + ảnh trên Lab rồi duyệt trong chat. Chạy lại = thay cả kế hoạch.
 //   node lab/studio.js xoa <canh> <mục>  |  xoa <canh> --ca-canh                              -> xoá 1 mục | xoá cả cảnh + file (17/12: từng xoá nhầm cả cảnh 1G vì lệnh cũ bỏ qua <mục>)
 const fs = require('fs'), path = require('path'), os = require('os');
+const _f = globalThis.fetch; globalThis.fetch = async (...x) => { for (let i = 0; ; i++) try { return await _f(...x); } catch (e) { if (i >= 4) throw e; await new Promise(r => setTimeout(r, 800 * (i + 1))); } };   // (19/12) rớt mạng → tự thử lại, khỏi hụt bước ghi cuối
 const GAME = [process.env.GAME_DIR, ...['chaos-battle-lab', '#chaos-battle-lab'].flatMap(n => [path.resolve(__dirname, '..', '..', n), path.join(os.homedir(), 'Projects', n)])].find(p => p && fs.existsSync(path.join(p, 'tools', 'x', 'r2.js')));
 const R2 = require(path.join(GAME, 'tools', 'x', 'r2.js')), a = process.argv.slice(2), opt = k => { const i = a.indexOf('--' + k); return i > 0 ? a[i + 1] : undefined; };
 const die = m => { console.log('❌ ' + m); process.exit(2); }; if (!R2.ok) die('máy này chưa có khoá R2');
