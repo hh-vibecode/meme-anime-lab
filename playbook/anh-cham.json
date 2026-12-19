@@ -20,5 +20,12 @@
 {"ngay":"2026-12-18","canh":"f2-4b","muc":"doan-bo-hoa","v":2,"ok":1,"hoc":["ke-giay"]},
 {"ngay":"2026-12-18","canh":"f2-1c","muc":"clip-moi","v":1,"ok":1,"hoc":["danh-1","danh-2","danh-3","lao-chop-ky-uc"]},
 {"ngay":"2026-12-18","canh":"f2-1c","muc":"video","v":2,"ok":1,"hoc":["danh-1","danh-2","danh-3","lao-chop-ky-uc"]},
-{"ngay":"2026-12-18","canh":"f2-1d","muc":"video","v":2,"ok":1,"hoc":["danh-1","lo-1"]}
+{"ngay":"2026-12-18","canh":"f2-1d","muc":"video","v":2,"ok":1,"hoc":["danh-1","lo-1"]},
+{"ngay":"2026-12-19","canh":"f2-4a","muc":"doan-giay","v":1,"ok":1,"hoc":["lo-1","danh-1","ban-3","bien-1"]},
+{"ngay":"2026-12-19","canh":"f2-4a","muc":"doan-1","v":1,"ok":1,"hoc":["lo-1","danh-1","ban-3","bien-1"]},
+{"ngay":"2026-12-19","canh":"f2-4a","muc":"doan-2","v":1,"ok":1,"hoc":["lo-1","danh-1","ban-3","bien-1"]},
+{"ngay":"2026-12-19","canh":"f2-4b","muc":"doan-giay","v":4,"ok":1,"hoc":["lo-1","danh-1","ban-3","bien-1"]},
+{"ngay":"2026-12-19","canh":"f2-4c","muc":"doan-1","v":1,"ok":1,"hoc":["lo-1","danh-1","ban-3","bien-1"]},
+{"ngay":"2026-12-19","canh":"f2-4c","muc":"doan-2","v":1,"ok":1,"hoc":["lo-1","danh-1","ban-3","bien-1"]},
+{"ngay":"2026-12-19","canh":"f2-4c","muc":"doan-3","v":1,"ok":1,"hoc":["lo-1","danh-1","ban-3","bien-1"]}
 ]
