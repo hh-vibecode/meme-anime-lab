@@ -351,6 +351,7 @@ function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw'
   else { // (anh 19/12 "có thấy gì đâu") cảnh CHƯA xong mà đã có VIDEO NỐI → hiện ngay TRÊN CÙNG; trước đây chỉ cảnh "xong" mới hiện → thẻ "Cả phần 6" trống trơn
     const NV = c.muc.filter(m => /^(video|ghep)$/.test(m.id) && la(moi(m))).sort((p, q) => moi(q).at - moi(p).at)[0], nv = NV && moi(NV);
     $('#tDet').innerHTML = head + (nv ? `<div class="card"><h3>${esc(NV.ten)} · bản ${nv.v} · ${new Date(nv.at).toLocaleString('vi', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}</h3><video class="xong" src="${src(nv)}" controls playsinline preload="metadata"></video>${nv.ghi ? `<p class="ke">${esc(nv.ghi)}</p>` : ''}</div>` : '') + `<div class="card"><h3>Kịch bản</h3><p class="ke">${esc(c.ke || '')}</p></div>`
+    + (() => { const MA = c.muc.filter(m => /^mau-/.test(m.id)); return MA.length ? `<div class="card"><h3>Mẫu nhân vật</h3><div class="kf hai">${MA.map(m => anh(m.id, m.ten)).join('')}</div></div>` : ''; })() // (anh 20/12 "ảnh trên lab đâu") ảnh mẫu mau-* trước đây bị ẩn khi đã chia đoạn
     + (PD.length ? `<div class="card"><h3>Phân đoạn (${PD.length} đoạn · ${PD.reduce((t, k) => t + (+k.giay || 0), 0)}s)</h3>${PD.map(pd).join('')}</div>` : nv ? '' : '<div class="card"><p class="ke">Chưa chia đoạn.</p></div>'); }
   $('#tDet').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { tVer[b.dataset.k] = +b.dataset.v; tVe(); });
   // clip đang chạy tới nhịp nào thì nhịp đó sáng; bấm nhịp = nhảy clip tới đó
