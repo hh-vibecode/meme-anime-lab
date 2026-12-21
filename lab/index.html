@@ -294,15 +294,16 @@ function playSnd(el) { const f = '/game/' + el.dataset.f, same = sAu.dataset.f =
   sAu.onended = () => { el.classList.remove('on'); el.querySelector('button').textContent = '▶'; }; }
 $('#sQ').oninput = () => S && drawSnd();
 // ===== 🎬 STUDIO =====
-let tLoc = localStorage.getItem('labLoc') || '', T = null, tPhim = localStorage.getItem('labStudio'), tId = localStorage.getItem('labCanh'), tVer = {}, tH = '';
+let tLoc = localStorage.getItem('labLoc') || '', T = null, tPhim = localStorage.getItem('labStudio'), tId = localStorage.getItem('labCanh'), tVer = {}, tH = '', tTuChon = false;
 const TT = { xong: ['Hoàn thiện', 'g'], dang: ['Đang làm', 'y'], chua: ['Chưa làm', ''] };
 async function loadStudio() {
   const r = await api('/api/studio').catch(() => null); if (!r || !r.canh) { if (!T) $('#tTop').textContent = 'Chưa tải được, thử lại sau.'; return; } T = r; tVe(); }
-function tVe() { const ph = [...new Set(T.canh.map(c => c.phim || ''))]; $('.sw').style.display = ph.length ? '' : 'none'; if (!ph.length) { $('#tTop').textContent = 'Chưa có cảnh nào.'; return; } if (!ph.includes(tPhim)) tPhim = ph[0];
+function tVe() { // (anh 21/12 "studio xử lý mấy cái chưa làm thôi") phim còn việc dở lên đầu + mở sẵn; phim xong hết lùi cuối, gắn nhãn xong
+  const XH = p => T.canh.every(c => (c.phim || '') !== p || c.tt === 'xong'), ph = [...new Set(T.canh.map(c => c.phim || ''))].sort((p, q) => XH(p) - XH(q)); $('.sw').style.display = ph.length ? '' : 'none'; if (!ph.length) { $('#tTop').textContent = 'Chưa có cảnh nào.'; return; } if (!ph.includes(tPhim) || (!tTuChon && XH(tPhim) && !XH(ph[0]))) tPhim = ph[0];
   const C = T.canh.filter(c => (c.phim || '') === tPhim), c = C.find(x => x.id === tId) || C.find(x => x.tt === 'dang') || C[0]; tId = c.id;
   const html = JSON.stringify([T.canh, tPhim, tId, tVer, T.viec, tLoc]); if (html === tH) return; tH = html;   // không có gì mới thì không vẽ lại (đang xem video không bị ngắt)
-  $('#tTop').innerHTML = ph.map(p => `<button data-p="${esc(p)}" class="${p === tPhim ? 'on' : ''}">${esc(p)}</button>`).join('') + `<span>${C.filter(x => x.tt === 'xong').length}/${C.length} cảnh hoàn thiện</span>` + (T.viec && T.viec.t ? `<span class="viec">${esc(T.viec.t)}</span>` : '');
-  $('#tTop').querySelectorAll('button').forEach(b => b.onclick = () => { tPhim = b.dataset.p; localStorage.setItem('labStudio', tPhim); tId = null; tVe(); });
+  $('#tTop').innerHTML = ph.map(p => `<button data-p="${esc(p)}" class="${p === tPhim ? 'on' : ''}">${esc(p)}${XH(p) ? ' · xong' : ''}</button>`).join('') + `<span>${C.filter(x => x.tt === 'xong').length}/${C.length} cảnh hoàn thiện</span>` + (T.viec && T.viec.t ? `<span class="viec">${esc(T.viec.t)}</span>` : '');
+  $('#tTop').querySelectorAll('button').forEach(b => b.onclick = () => { tPhim = b.dataset.p; tTuChon = true; localStorage.setItem('labStudio', tPhim); tId = null; tVe(); });
   // 🎬 (anh 17/12) Kịch bản → Cảnh lớn (nhom) → Cảnh nhỏ (cảnh) → Phân đoạn 3–5s (c.kh). Cảnh xong ẩn xuống cuối, cảnh chưa xong gom theo cảnh lớn.
   const dong = x => `<div class="it ${x === c ? 'on' : ''}" data-c="${x.id}"><i class="${x.tt}"></i>${esc(x.so)} · ${esc(x.ten)}${x.tt === 'xong' && x.muc.some(m => /^(ghep|doan-)/.test(m.id) && m.ban[m.ban.length - 1].tt !== 'ok' && /\.mp4$/.test(m.ban[m.ban.length - 1].file)) ? ' <span class="pill y">bản sửa</span>' : ''}</div>`;
   const theoLon = L => { let h = '', g = null; for (const x of L) { if ((x.nhom || '') !== g) { g = x.nhom || ''; h += `<div class="lon">${esc(g || 'Khác')}</div>`; } h += dong(x); } return h; };
