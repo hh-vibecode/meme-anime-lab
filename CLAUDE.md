@@ -18,7 +18,8 @@ Repo này giờ là LAB RIÊNG của anh: game (`chaos-battle-lab`) CHỈ CÒN �
   Claude chuẩn bị XONG HẾT mọi cảnh → anh + Claude duyệt từng cảnh trên Lab → anh bảo "làm video" → chạy clip 1 lượt. Anh chỉ XEM trên Lab, bàn + duyệt trong chat.
 - 🎴 (anh 17/12) KHO CẢNH KEY: `lab/canh-key.js <tình huống>` + `playbook/canh-key.json` = những gì anh đã dạy, xếp theo TÌNH HUỐNG, thẻ nào cũng trỏ tới ảnh mẫu. Tra + mở ảnh TRƯỚC khi vẽ key; `studio.js` chặn đẩy khung nếu cảnh chưa khai `hoc`. Anh gửi mẫu / duyệt / chê → thêm thẻ ngay trong phiên (lời duyệt / chê qua `duyet` / `sua` tự ghi vào `playbook/anh-cham.json`).
   CÒN PHẢI PHÂN TÍCH thành thẻ: ds-rengoku-akaza, fight-2, hxh-kurapika-uvogin, jjk-gojo-toji, jjk-todo-hanami, naruto-final-cr.
-- 4 tab: Studio · Phim · Kho VFX · Kho Sound (anh 07/12 BỎ tab YouTube + báo cáo kênh hằng tuần, không dùng nữa):
+- 🎆 (anh 23/12) TAB **VFX Skill Game** = kho hiệu ứng cho SKILL TRONG GAME, tách riêng khỏi Kho VFX của phim. Danh mục `lab/kho-vfx-game.json`, clip ở `D:\meme-anime-lab-videos\kho-vfx-game\` + R2 `kho/game/`, đẩy bằng `lab/kho-game.js` (sửa giao diện thì vẫn `day-len.js`). Cách lấy thêm / gắn vào game: repo game `docs/notes/vfx-cong-cu.md` mục 5.
+- 5 tab: Studio · Phim · Kho VFX · VFX Skill Game · Kho Sound (anh 07/12 BỎ tab YouTube + báo cáo kênh hằng tuần, không dùng nữa):
   **Phim** (rạp Final Part 1 + tiến độ xuất phim + phim vừa xuất) · **Kho VFX** (cảnh test, tiêu bản cutscene đã duyệt, kho khung VFX cắt từ video mẫu).
   · **Kho Sound** (anh 12/12: mọi tiếng của game, có tên — riêng từng meme · dùng chung theo nhóm hiệu ứng; đọc `/game/assets/audio/kho-sound.json`, danh mục sinh ở repo game bằng `tools/x/sfx-catalog.js && tools/x/kho-sound.js`).
 - NỐI VỚI GAME: lab tự tìm repo game (`GAME_DIR` → nằm cạnh repo này → `~/Projects/chaos-battle-lab`), đọc thẳng `video/films.json`, `out/status/film.json`,

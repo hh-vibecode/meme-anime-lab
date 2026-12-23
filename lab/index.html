@@ -142,6 +142,10 @@
   details.sg { background:var(--card); border:1px solid var(--line); border-radius:8px; box-shadow:none; }
   details.sg > summary { font-size:14px !important; font-weight:600; padding:10px 14px; } details.sg[open] > summary { border-bottom:1px solid var(--line); }
   .snd { border-bottom:1px solid var(--line); } .snd button { box-shadow:none; } .snd code { border:0; background:#0b0c0f; }
+  @media (max-width:1100px){ #s-game .player { order:-1; } }
+  .gloc { flex-wrap:wrap; gap:6px; margin:0 0 14px; } .ggrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; }
+  .gi { cursor:pointer; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#1c1d23; } .gi:hover { border-color:#3a3c46; } .gi.on { border-color:var(--ac); }
+  .gi img { display:block; width:100%; aspect-ratio:1; object-fit:cover; background:#4a4682; } .gi b { display:block; font-size:13px; font-weight:600; padding:7px 9px 0; } .gi small { display:block; color:var(--mu); font-size:11px; padding:1px 9px 8px; font-variant-numeric:tabular-nums; }
   /* Studio */
   .stop { font-weight:600; margin-bottom:14px; } .stop button { font-size:13px; }
   .sw { grid-template-columns:250px minmax(0,1fr); gap:20px; }
@@ -173,6 +177,7 @@
     <div class="tab" data-k="studio"><img src="/game/assets/avatars/chillguy/avatarUrl.webp" alt="">Studio</div>
     <div class="tab" data-k="phim"><img src="/game/assets/avatars/popcat/avatarUrl.webp" alt="">Phim</div>
     <div class="tab" data-k="vfx"><img src="/game/assets/avatars/gigachadcat/avatarUrl.webp" alt="">Kho VFX</div>
+    <div class="tab" data-k="game">VFX Skill Game</div>
     <div class="tab" data-k="snd"><img src="/game/assets/avatars/bongocat/avatarUrl.webp" alt="">Kho Sound</div>
   </div>
   <div class="ticker"><span id="tick"></span></div>
@@ -206,6 +211,14 @@
         <video class="v" id="vV" controls playsinline></video><p class="sub" id="vDesc"></p></div></div>
     </div>
   </section>
+  <!-- 🎆 VFX SKILL GAME (anh 23/12 "tạo kho vfx cho skill game, để tách riêng ra khỏi phim"): hiệu ứng nền trong suốt để gắn vào chiêu. Danh mục: kho-vfx-game.json → R2 kho/game/ (đẩy bằng lab/kho-game.js) -->
+  <section id="s-game">
+    <div class="two">
+      <div><div class="sbar"><input id="gQ" placeholder="Tìm: tên, mã số, nhóm…" autocomplete="off"><span class="sub" id="gSum"></span></div>
+        <div class="row gloc" id="gLoc"></div><div class="ggrid" id="gList"></div></div>
+      <div class="player"><div class="card"><h2 id="gNow">Chọn 1 hiệu ứng</h2><video class="v" id="gV" controls loop muted playsinline></video><p class="sub" id="gDesc"></p></div></div>
+    </div>
+  </section>
   <!-- 🔊 KHO SOUND (anh 12/12): mọi tiếng của game — riêng từng meme · dùng chung theo nhóm hiệu ứng. Danh mục sinh ở repo game: tools/x/kho-sound.js → assets/audio/kho-sound.json -->
   <section id="s-snd">
     <div class="sbar"><input id="sQ" placeholder="Tìm tiếng: tên, mã (vd punch, nổ, cy_), tên meme…" autocomplete="off"><span class="sub" id="sSum"></span></div>
@@ -218,9 +231,9 @@
 <script>
 const $ = s => document.querySelector(s), api = u => fetch(u).then(r => r.json());
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-let tab = localStorage.getItem('labTab'); if (!['studio', 'phim', 'vfx', 'snd'].includes(tab)) tab = 'phim';   // (anh 07/12) bỏ tab YouTube · (anh 12/12) thêm Kho Sound
+let tab = localStorage.getItem('labTab'); if (!['studio', 'phim', 'vfx', 'game', 'snd'].includes(tab)) tab = 'phim';   // (anh 07/12) bỏ tab YouTube · (anh 12/12) thêm Kho Sound
 function show() { document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.k === tab)); document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 's-' + tab));
-  if (tab === 'phim') loadPhim(); if (tab === 'vfx') loadVfx(); if (tab === 'snd') loadSnd(); if (tab === 'studio') loadStudio(); }
+  if (tab === 'phim') loadPhim(); if (tab === 'vfx') loadVfx(); if (tab === 'game') loadGame(); if (tab === 'snd') loadSnd(); if (tab === 'studio') loadStudio(); }
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => { tab = t.dataset.k; localStorage.setItem('labTab', tab); show(); });
 const card = (x, extra) => `<div class="item" data-id="${esc(x.id)}"><b>${esc(x.ic || '')} ${esc(x.name || x.ten)}</b>${extra || ''}<p>${esc(x.desc || x.chat || '')}</p></div>`;
 // ===== 🎬 PHIM =====
@@ -278,6 +291,17 @@ function pickVfx(el) { document.querySelectorAll('#s-vfx .item').forEach(e => e.
   if (k) { cur = k; $('#vSw').style.display = k.src['plate.mp4'] ? '' : 'none'; playKho('cat.mp4'); } else { cur = null; $('#vSw').style.display = 'none'; $('#vV').src = x.url || ''; if (x.url) $('#vV').play(); } }
 function playKho(f) { if (!cur || !cur.src[f]) return; document.querySelectorAll('#vSw button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); $('#vV').src = cur.src[f]; $('#vV').play(); }
 document.querySelectorAll('#vSw button').forEach(b => b.onclick = () => playKho(b.dataset.f));
+// ===== 🎆 VFX SKILL GAME =====
+let G = null, gN = localStorage.getItem('labGame') || '';
+async function loadGame() { if (!G) G = await api('/r2/kho/game/danh-muc.json?t=' + Math.floor(Date.now() / 60000)).catch(() => null); if (!G || !G.muc) { G = null; $('#gSum').textContent = 'Chưa tải được, thử lại sau.'; return; } drawGame(); }
+function drawGame() { const q = $('#gQ').value.trim().toLowerCase(), ten = Object.fromEntries(G.nhom.map(n => [n.k, n.ten])); if (gN && !ten[gN]) gN = '';
+  const hit = x => (!gN || x.nhom === gN) && (!q || (x.id + ' ' + x.ten + ' ' + x.goc + ' ' + ten[x.nhom]).toLowerCase().includes(q)), L = G.muc.filter(hit);
+  $('#gLoc').innerHTML = [{ k: '', ten: 'Tất cả' }, ...G.nhom].map(n => `<button data-n="${esc(n.k)}" class="${n.k === gN ? 'on' : ''}">${esc(n.ten)} ${n.k ? G.muc.filter(x => x.nhom === n.k).length : G.muc.length}</button>`).join('');
+  $('#gLoc').querySelectorAll('button').forEach(b => b.onclick = () => { gN = b.dataset.n; localStorage.setItem('labGame', gN); drawGame(); });
+  $('#gSum').textContent = L.length + ' hiệu ứng'; $('#gList').innerHTML = L.map(x => `<div class="gi" data-id="${x.id}"><img loading="lazy" src="/r2/kho/game/${x.id}.jpg" alt=""><b>${esc(x.ten)}</b><small>${x.id} · ${x.dai}s</small></div>`).join('') || '<span class="empty">Không có hiệu ứng nào khớp.</span>';
+  $('#gList').querySelectorAll('.gi').forEach(el => el.onclick = () => { const x = G.muc.find(m => m.id == el.dataset.id); $('#gList').querySelectorAll('.gi').forEach(e => e.classList.toggle('on', e === el));
+    $('#gNow').textContent = x.ten; $('#gDesc').textContent = `Mã ${x.id} · ${ten[x.nhom]} · ${x.dai}s · tên gốc: ${x.goc}${x.dung ? ' · đang dùng: ' + x.dung : ''}`; $('#gV').src = '/r2/kho/game/' + x.id + '.mp4'; $('#gV').play().catch(() => {}); if (innerWidth <= 1100) scrollTo({ top: 0, behavior: 'smooth' }); }); }
+$('#gQ').oninput = () => G && drawGame();
 // ===== 🔊 KHO SOUND =====
 let S = null; const sAu = new Audio(); sAu.preload = 'none';
 const sRow = t => `<div class="snd" data-f="${esc(t.file)}"><button title="nghe">▶</button><div class="t"><b>${esc(t.ten)}</b><small>${esc([t.loai, t.phu].filter(Boolean).join(' · '))}</small></div><code title="bấm để chép mã">${esc(t.k)}</code><span class="d">${t.dai ? t.dai.toFixed(2) + 's' : ''}</span></div>`;
