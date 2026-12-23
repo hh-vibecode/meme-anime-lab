@@ -1,4 +1,7 @@
 # Meme Anime Lab — thư viện cảnh anime cho Meme Cinema
+
+🙈 **(anh 23/12, LUẬT ĐẦU TIÊN, áp cho game · pod · phim) KHÔNG HIỆN GÌ LÊN MÀN HÌNH CỦA ANH.** Mọi thứ chạy NGẦM: không bật cửa sổ, không mở thư mục (Explorer / Finder), không mở trình duyệt / video / app, không giành tiêu điểm.
+   Trình duyệt luôn chạy headless; trang nào bắt buộc phải hiện cửa sổ → HỎI anh trước, chờ anh đồng ý mới mở. Làm xong thì trả lời + gắn LINK file ngay trong chat là được. CHỈ mở thư mục / cửa sổ khi anh nhắn yêu cầu mở.
 🎬 (anh 17/12) ĐỤNG TỚI PHIM / CẢNH / KEY / CLIP AI → đọc "CHECK TRƯỚC KHI LÀM PHIM" (10 dòng) ở đầu `../chaos-battle-lab/CLAUDE.md` TRƯỚC.
 
 Làm việc bằng tiếng Việt, gọi người dùng là **anh** (anh Hải). Repo `hh-vibecode/meme-anime-lab` (CÔNG KHAI — anh chọn 9/11/2026), nhánh `main`.
